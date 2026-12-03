@@ -1,0 +1,85 @@
+{
+ "id": "001_moon_sun",
+ "format": "pause",
+ "lines": [
+  {
+   "say": "Look at the moon tonight.",
+   "gap": 0.9
+  },
+  {
+   "say": "It doesn't try to shine like the sun.",
+   "gap": 0.6
+  },
+  {
+   "say": "It doesn't apologise for being softer.",
+   "gap": 0.6
+  },
+  {
+   "say": "It doesn't compare.",
+   "gap": 1.4
+  },
+  {
+   "say": "And still...",
+   "gap": 0.5
+  },
+  {
+   "say": "it moves entire oceans.",
+   "gap": 2.0
+  },
+  {
+   "say": "You don't have to be anyone else's light.",
+   "gap": 0.8
+  },
+  {
+   "say": "Shine the way only you can.",
+   "gap": 1.4
+  },
+  {
+   "say": "Quietly...",
+   "gap": 0.6
+  },
+  {
+   "say": "and fully.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 4,
+ "close": 8,
+ "cover": {
+  "title": "The moon doesn't\ncompete with the sun"
+ },
+ "sources": [
+  {
+   "claim": "The Moon makes no light of its own; moonlight is sunlight reflected off its surface",
+   "url": "https://science.nasa.gov/moon/moonlight/",
+   "fetched": "2026-12-03"
+  },
+  {
+   "claim": "The Moon's gravitational pull creates the tidal bulges that make Earth's high tides",
+   "url": "https://science.nasa.gov/moon/tides/",
+   "fetched": "2026-12-03"
+  }
+ ],
+ "math": [],
+ "post": {
+  "slot": "morning",
+  "post_at": "2026-12-04T08:00:00+05:30",
+  "instagram_caption": "The moon makes no light of its own. It doesn't try to be the sun.\n\nIt simply reflects, quietly. And still, its pull moves entire oceans.\n\nYou don't have to be anyone else's light. Shine the way only you can. 🌙\n\nWho do you keep comparing yourself to?\n\n#thecosmicpause #selflove #innerpeace #mindfulness #spirituality",
+  "youtube_title": "The Moon Doesn't Compete With the Sun 🌙",
+  "youtube_description": "The moon makes no light of its own. It reflects the sun, softly, and never compares. And still, its gravity moves entire oceans. You don't have to be anyone else's light.\n\nSources:\n• NASA Science, \"Moonlight\"\n• NASA Science, \"Tides\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#selflove #mindfulness #Shorts",
+  "youtube_tags": [
+   "moon",
+   "self love",
+   "comparison",
+   "inner peace",
+   "mindfulness",
+   "spirituality",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "enso",
+  "scribbles",
+  "figure"
+ ]
+}
