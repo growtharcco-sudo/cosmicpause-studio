@@ -119,8 +119,11 @@ At the end, ONE short SendUserMessage listing both: title, post time (IST), the 
 
 ---
 
-## A. Daily run (about 14:00 IST): evening + morning
-Make TWO Reels, one at a time, soonest first (steps 1 to 7 for each):
-1. **Evening Cosmic** (`slot` evening, post_at TODAY 20:00 IST).
-2. **Morning Pause** (`slot` morning, post_at TOMORROW 08:00 IST). A different theme from the evening Reel.
+## A. Daily run (about 14:00 IST): fill the next empty slots
+The slots are every evening 20:00 IST (cosmic) and every morning 08:00 IST (pause).
+1. List the slots in the next 36 hours, starting from now (never a time that has passed).
+2. A slot is taken if any `queue/*/post.json` has that exact `post_at`. Make a Reel for each EMPTY slot, at most
+   two, soonest first (steps 1 to 7 for each). Two Reels on different themes.
+3. If every slot is taken, make nothing: send ONE short SendUserMessage ("Queue is full until <last post_at>,
+   nothing to make today") and stop.
 If a build, render or push fails twice, stop and tell the owner in one line what failed.
