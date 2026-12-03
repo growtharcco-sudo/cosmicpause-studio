@@ -132,7 +132,7 @@ def main():
     end = tm["lines"][-1]["end"]
     cover_t = min(B3 + 2.6, total - 0.5)
     if "--sheet" in sys.argv:
-        ts = [0.3, B1 + 1.2, B2 - 0.3, B2 + 2.0, B3 + 0.8, cover_t, min(end + 1.6, total - 0.2)]
+        ts = [0.0, B1 + 1.2, B2 - 0.3, B2 + 2.0, B3 + 0.8, cover_t, min(end + 1.6, total - 0.2)]
         ts = [f"{t:.2f}" for t in ts]
         run([sys.executable, tpl, "still", *ts], work)
         from PIL import Image, ImageDraw
@@ -148,6 +148,7 @@ def main():
             sheet.paste(Image.open(f).convert("RGB").resize((360, 640)), (x, y + 20))
             d.text((x + 6, y + 2), f"{labels[i]}" + (f"  {ts[i]}s" if i < len(ts) else ""), font=font("regular", 15), fill=(0, 0, 0))
         sheet.save(os.path.join(out, "sheet.png"))
+        for f in files: os.remove(f)                     # only the one sheet is kept and read
         print(f"check sheet: {os.path.join(out, 'sheet.png')} ({total:.1f}s, combo {spec.get('combo')})"); return
     run([sys.executable, os.path.join(HERE, "music_gen.py")], work)
     mp4 = os.path.join(out, "video.mp4")

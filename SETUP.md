@@ -21,16 +21,17 @@ Claude guides each step one screen at a time.
    That token is `IG_TOKEN` (starts with EAA). Put it straight into GitHub Secrets (section D).
 5. `IG_USER_ID`: leave it out at first and run **Actions → Check keys**: it prints the ID to use.
 
-## C. YouTube key: your existing Google Cloud project, a NEW token for this channel
-1. console.cloud.google.com → your existing project → Google Auth Platform → Clients → your Desktop client →
-   download the JSON (the client secret file).
-2. On the Mac, in this folder:
+## C. YouTube key: its own Google Cloud project (cosmicpause-studio)
+1. console.cloud.google.com → New project `cosmicpause-studio` → enable **YouTube Data API v3**.
+2. Google Auth Platform: Branding (app name, support email), Audience **External** and **In production**
+   (otherwise the token expires every 7 days), Data access: the youtube.upload, youtube and youtube.force-ssl scopes.
+3. Clients → Create client → **Desktop app** → download the JSON (the client secret file).
+4. On the Mac, in this folder:
    `python3 tools/get_youtube_token.py ~/Downloads/client_secret_XXXX.json`
-   Sign in, and when Google asks which channel, choose **The Cosmic Pause**. The script checks the channel name and
-   saves `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` straight into GitHub Secrets. Nothing is printed.
-3. Quota: one project gives 10,000 units a day and each upload with its thumbnail costs about 1,650, so one
-   project holds about 6 uploads a day across ALL channels that use it. Cosmic Pause needs 2. If the project
-   already posts 5 or more a day for other channels, ask Google for more quota (free, same audit form).
+   Sign in and choose **The Cosmic Pause** channel. The script checks the channel name and saves `YT_CLIENT_ID`,
+   `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` straight into GitHub Secrets. Nothing is printed. Then delete the JSON file.
+5. Quota: 10,000 units a day for this project alone; each upload with its thumbnail costs about 1,650, and the
+   channel needs 2 a day. If YouTube ever locks new uploads as private, fill in the YouTube API Services Audit form.
 
 ## D. Secrets
 Repo → Settings → Secrets and variables → Actions → New repository secret:

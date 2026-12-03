@@ -1,0 +1,124 @@
+{
+ "_note": "Example brief: a copy of 002_starlight_memory (cosmic). Ids starting 000 never post and never count for combo rotation. Copy its shape; see the top of pipeline/kit.py for every field.",
+ "id": "000_kit_example",
+ "format": "cosmic",
+ "lines": [
+  {
+   "say": "When you look up at the night sky...",
+   "gap": 0.5
+  },
+  {
+   "say": "you're not seeing the stars as they are.",
+   "gap": 0.6
+  },
+  {
+   "say": "You're seeing light that left them long ago.",
+   "gap": 1.0
+  },
+  {
+   "say": "Some of that light...",
+   "gap": 0.4
+  },
+  {
+   "say": "is older than humanity itself.",
+   "gap": 1.4
+  },
+  {
+   "say": "The sky is a memory.",
+   "gap": 2.0
+  },
+  {
+   "say": "And maybe your past is the same.",
+   "gap": 0.8
+  },
+  {
+   "say": "Light that already left.",
+   "gap": 1.0
+  },
+  {
+   "say": "You don't have to live inside it.",
+   "gap": 1.2
+  },
+  {
+   "say": "Look up.",
+   "gap": 0.6
+  },
+  {
+   "say": "You are what's shining now.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 5,
+ "close": 9,
+ "cover": {
+  "title": "Every star you see\nis a memory"
+ },
+ "sources": [
+  {
+   "claim": "Andromeda (M31) is about 2.5 million light-years away and can be seen with the naked eye on a clear night",
+   "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/",
+   "fetched": "2026-12-03"
+  },
+  {
+   "claim": "Andromeda is 2.5 million light-years from the Sun, the closest large galaxy to the Milky Way",
+   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/",
+   "fetched": "2026-12-03"
+  },
+  {
+   "claim": "Homo sapiens arose at least 300,000 years ago (Jebel Irhoud fossils)",
+   "url": "https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago",
+   "fetched": "2026-12-03"
+  }
+ ],
+ "math": [
+  {
+   "expr": "2500000",
+   "expect": "2500000",
+   "note": "Andromeda distance in light-years = years its light travelled (NASA)"
+  },
+  {
+   "expr": "300000",
+   "expect": "300000",
+   "note": "age of Homo sapiens in years (Smithsonian)"
+  },
+  {
+   "expr": "round(2500000/300000,1)",
+   "expect": "8.3",
+   "note": "Andromeda's light is over 8 times older than our species"
+  }
+ ],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-03T21:00:00+05:30",
+  "instagram_caption": "The stars you see are light that left them long ago. The sky is a memory. ✨\n\nOn a clear night you can see the Andromeda galaxy with your own eyes. Its light left about 2.5 million years ago, long before the first humans, who appeared around 300,000 years ago (NASA, Smithsonian).\n\nYour past is light that already left. You are what's shining now.\n\nWhat old light are you ready to stop living inside?\n\n#thecosmicpause #spirituality #universe #letgo #consciousness",
+  "youtube_title": "Every Star You See Is a Memory ✨",
+  "youtube_description": "When you look at the night sky, you see light that left long ago. The Andromeda galaxy, visible to the naked eye on a clear night, is about 2.5 million light-years away, so its light is older than our species, which arose around 300,000 years ago. The sky is a memory. Maybe your past is too.\n\nSources:\n• NASA Science, \"Catch Andromeda Rising!\"\n• NASA Science, \"NASA's Hubble Traces Hidden History of Andromeda Galaxy\"\n• Smithsonian Human Origins, \"Our species arose at least 300,000 years ago\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#spirituality #universe #Shorts",
+  "youtube_tags": [
+   "stars",
+   "night sky",
+   "Andromeda",
+   "starlight",
+   "letting go",
+   "spirituality",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "swirl",
+  "galaxy",
+  "supernova",
+  "ocean"
+ ],
+ "palette": [
+  [
+   0.13,
+   0.07,
+   0.34
+  ],
+  [
+   0.03,
+   0.2,
+   0.34
+  ]
+ ]
+}

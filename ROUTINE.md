@@ -54,7 +54,7 @@ The Kokoro voice model (about 350 MB) downloads by itself on the first build.
 ## 4. Write a BRIEF (the Reel kit)
 Write `briefs/<NNN>_<slug>.json` (NNN = next number after the highest in `specs/`), then:
 `python3 pipeline/kit.py briefs/<id>.json`. Copy the shape of `briefs/001_moon_sun.json` (pause) or
-`briefs/002_starlight_memory.json` (cosmic). Every field is described at the top of `pipeline/kit.py`.
+`briefs/000_kit_example.json` (cosmic). Every field is described at the top of `pipeline/kit.py`.
 - The kit picks the scene combination itself (never the same as the last reels). Set `combo` only when the script
   clearly needs a scene (e.g. cosmic `supernova` for death and rebirth, pause `breath` for breathing).
 - `cover.title`: 2 short lines (the hook in 3 to 7 words), `\n` between them.
@@ -100,6 +100,8 @@ python3 pipeline/make_reel.py specs/<id>.json            # full render into queu
 Read `queue/<id>/sheet.png` once with the Read tool: captions readable and inside the frame, the turn and close
 look right, the cover title is clear. If something is wrong, fix the BRIEF and run kit.py and --sheet again.
 If LENGTH or PACING CHECK FAILED: change the script (add or remove a line, move `turn`/`close`), not the code.
+Never write or edit `specs/` by hand and never open single stills: the brief, kit.py and the one sheet are enough.
+After changing anything in `pipeline/`, run `python3 tools/test_kit.py` (one sheet per scene combination, all 17 scene kinds).
 
 ## 6. Queue it
 ```
