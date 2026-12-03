@@ -1,0 +1,13 @@
+# reel building (daily Claude task)
+numpy
+scipy
+opencv-python-headless
+Pillow
+kokoro-onnx
+soundfile
+pocketsphinx
+# posting (GitHub Actions)
+requests
+google-api-python-client
+google-auth
+google-auth-oauthlib
