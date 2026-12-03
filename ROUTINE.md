@@ -119,11 +119,19 @@ At the end, ONE short SendUserMessage listing both: title, post time (IST), the 
 
 ---
 
-## A. Daily run (about 14:00 IST): fill the next empty slots
-The slots are every evening 20:00 IST (cosmic) and every morning 08:00 IST (pause).
-1. List the slots in the next 36 hours, starting from now (never a time that has passed).
-2. A slot is taken if any `queue/*/post.json` has that exact `post_at`. Make a Reel for each EMPTY slot, at most
-   two, soonest first (steps 1 to 7 for each). Two Reels on different themes.
+## A. Batch run (13:30 IST on Tuesday, Wednesday and Friday): fill the queue ahead
+The posting slots are EVERY day, weekends included: 08:00 IST (pause) and 20:00 IST (cosmic). The task only runs on
+Tue, Wed and Fri (the other days the account's scheduled-run limit is used by other tasks), so each run fills ahead:
+| Run day | Fill every empty slot up to and including |
+|---|---|
+| Tuesday | Thursday 08:00 |
+| Wednesday | Saturday 20:00 |
+| Friday | next Tuesday 08:00 |
+(Any other day, e.g. a manual run: fill the empty slots in the next 36 hours.)
+1. List the slots from now (never a time that has passed) up to that limit.
+2. A slot is taken if any `queue/*/post.json` has that exact `post_at`. Make a Reel for each EMPTY slot, soonest
+   first, steps 1 to 6 for each, every one on a different theme. Push after EACH Reel, so a failure later never
+   loses the earlier ones. Step 7 (tell the owner) once at the end, listing all of them.
 3. If every slot is taken, make nothing: send ONE short SendUserMessage ("Queue is full until <last post_at>,
    nothing to make today") and stop.
-If a build, render or push fails twice, stop and tell the owner in one line what failed.
+If a build, render or push fails twice, stop and tell the owner in one line what failed and which slots are empty.
