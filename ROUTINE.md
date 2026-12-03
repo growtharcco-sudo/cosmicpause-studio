@@ -16,8 +16,11 @@ Two Reels a day (all times IST):
 ## 0. Get ready (every run)
 ```
 which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-pip install -r requirements.txt --break-system-packages -q
+python3 -m pip install -r requirements.txt --break-system-packages -q
+python3 -m pip install --ignore-installed Pillow --break-system-packages -q   # the cloud's system Pillow is broken
 ```
+Always use `python3` (and `python3 -m pip`): plain `pip` can belong to a different Python in the cloud.
+A full render takes about 2 minutes in the cloud (4 CPUs); the --sheet about 20 seconds.
 The Kokoro voice model (about 350 MB) downloads by itself on the first build.
 
 ## 1. Pick the topic
@@ -50,7 +53,7 @@ The Kokoro voice model (about 350 MB) downloads by itself on the first build.
 
 ## 4. Write a BRIEF (the Reel kit)
 Write `briefs/<NNN>_<slug>.json` (NNN = next number after the highest in `specs/`), then:
-`python pipeline/kit.py briefs/<id>.json`. Copy the shape of `briefs/001_moon_sun.json` (pause) or
+`python3 pipeline/kit.py briefs/<id>.json`. Copy the shape of `briefs/001_moon_sun.json` (pause) or
 `briefs/002_starlight_memory.json` (cosmic). Every field is described at the top of `pipeline/kit.py`.
 - The kit picks the scene combination itself (never the same as the last reels). Set `combo` only when the script
   clearly needs a scene (e.g. cosmic `supernova` for death and rebirth, pause `breath` for breathing).
@@ -89,10 +92,10 @@ Instagram: @thecosmicpause_daily
 
 ## 5. Build and check (read ONE image, not every still)
 ```
-python pipeline/kit.py briefs/<id>.json                  # brief -> specs/<id>.json + layout check
-python pipeline/make_reel.py specs/<id>.json --check    # channel rules only (captions, sources, math)
-python pipeline/make_reel.py specs/<id>.json --sheet    # ONE image: 7 key frames + the cover (about 30 s)
-python pipeline/make_reel.py specs/<id>.json            # full render into queue/<id>/ (several minutes)
+python3 pipeline/kit.py briefs/<id>.json                  # brief -> specs/<id>.json + layout check
+python3 pipeline/make_reel.py specs/<id>.json --check    # channel rules only (captions, sources, math)
+python3 pipeline/make_reel.py specs/<id>.json --sheet    # ONE image: 7 key frames + the cover (about 30 s)
+python3 pipeline/make_reel.py specs/<id>.json            # full render into queue/<id>/ (several minutes)
 ```
 Read `queue/<id>/sheet.png` once with the Read tool: captions readable and inside the frame, the turn and close
 look right, the cover title is clear. If something is wrong, fix the BRIEF and run kit.py and --sheet again.
@@ -100,8 +103,8 @@ If LENGTH or PACING CHECK FAILED: change the script (add or remove a line, move 
 
 ## 6. Queue it
 ```
-python poster/media_branch.py add <id> queue/<id>/video.mp4 queue/<id>/cover.png
-python poster/media_branch.py check <id>          # must print "on media branch"
+python3 poster/media_branch.py add <id> queue/<id>/video.mp4 queue/<id>/cover.png
+python3 poster/media_branch.py check <id>          # must print "on media branch"
 git add briefs specs queue IDEAS.md && git commit -m "queue <id>" && git pull --rebase && git push
 ```
 
