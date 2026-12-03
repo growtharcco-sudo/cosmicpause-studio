@@ -1,0 +1,106 @@
+{
+ "id": "004_stop_scrolling",
+ "format": "cosmic",
+ "combo": [
+  "orb",
+  "figure",
+  "supernova",
+  "ocean"
+ ],
+ "lines": [
+  {
+   "say": "Stop scrolling.",
+   "gap": 0.6
+  },
+  {
+   "say": "Just for a moment... take one slow breath.",
+   "gap": 1.3
+  },
+  {
+   "say": "Almost every heavy atom in you...",
+   "gap": 0.3
+  },
+  {
+   "say": "was forged inside a dying star, billions of years ago.",
+   "gap": 1.2
+  },
+  {
+   "say": "The iron in your blood.",
+   "gap": 0.5
+  },
+  {
+   "say": "The calcium in your bones.",
+   "gap": 0.5
+  },
+  {
+   "say": "The light in your eyes.",
+   "gap": 1.4
+  },
+  {
+   "say": "You are not living in the universe.",
+   "gap": 0.8
+  },
+  {
+   "say": "The universe is living through you.",
+   "gap": 1.8
+  },
+  {
+   "say": "So the next time you feel small... remember.",
+   "gap": 1.0
+  },
+  {
+   "say": "You are the cosmos, waking up,",
+   "gap": 0.4
+  },
+  {
+   "say": "and looking at itself.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 10,
+ "cover": {
+  "title": "Your blood's iron\ncame from a star"
+ },
+ "sources": [
+  {
+   "claim": "Most of the elements essential for life on Earth come from inside stars and the explosions that end some stars' lives; Cassiopeia A's debris holds silicon, sulfur, calcium and iron",
+   "url": "https://www.nasa.gov/image-article/chandra-reveals-elementary-nature-of-cassiopeia/",
+   "fetched": "2026-12-03"
+  },
+  {
+   "claim": "The iron in our blood and the calcium in our bones were formed in ancient supernova explosions",
+   "url": "https://imagine.gsfc.nasa.gov/observatories/learning/fermi/classroom/docs/supernova_poster_back.pdf",
+   "fetched": "2026-12-03"
+  }
+ ],
+ "math": [],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-04T20:00:00+05:30",
+  "instagram_caption": "Stop scrolling. Take one slow breath. ✨\n\nAlmost every heavy atom in you was forged inside a dying star, billions of years ago. NASA says the iron in your blood and the calcium in your bones were made in ancient supernova explosions.\n\nYou are not living in the universe. The universe is living through you.\n\nWhen did you last feel small, and what would change if you remembered this?\n\n#thecosmicpause #stardust #universe #spirituality #consciousness",
+  "youtube_title": "The Iron in Your Blood Came From a Dying Star ✨",
+  "youtube_description": "Almost every heavy atom in your body was forged inside stars and scattered by the explosions that end their lives. NASA notes that the iron in your blood and the calcium in your bones came from ancient supernovae. You are not living in the universe. The universe is living through you.\n\nSources:\n• NASA, \"Chandra Reveals the Elementary Nature of Cassiopeia A\"\n• NASA Imagine the Universe, \"Supernova\" educator poster\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#stardust #universe #Shorts",
+  "youtube_tags": [
+   "stardust",
+   "supernova",
+   "we are star stuff",
+   "universe",
+   "spirituality",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ },
+ "palette": [
+  [
+   0.13,
+   0.07,
+   0.34
+  ],
+  [
+   0.03,
+   0.2,
+   0.34
+  ]
+ ]
+}

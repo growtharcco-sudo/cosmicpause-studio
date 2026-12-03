@@ -50,7 +50,8 @@ def check_spec(spec, allow_old_sources=False):
     yt_tags = re.findall(r"#\w+", yt)
     if len(yt_tags) != 3 or "#Shorts" not in yt_tags: errs.append("YouTube description must have exactly 3 hashtags including #Shorts")
     src = spec.get("sources", [])
-    if not src: errs.append("spec.sources is empty: every fact needs a source")
+    if not src and not spec.get("reflection"): errs.append("spec.sources is empty: every fact needs a source")
+    if spec.get("reflection") and not src and "no factual claims" not in yt: errs.append("a reflection without sources must say 'no factual claims' under Sources:")
     today = dt.datetime.now(IST).date().isoformat()
     for i, s in enumerate(src):
         if not s.get("url", "").startswith("http"): errs.append(f"sources[{i}] has no url")

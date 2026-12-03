@@ -52,7 +52,7 @@ The Kokoro voice model (about 350 MB) downloads by itself on the first build.
 - If the hero fact can't be verified, pick another idea. Never queue an unverified claim.
 
 ## 4. Write a BRIEF (the Reel kit)
-Write `briefs/<NNN>_<slug>.json` (NNN = next number after the highest in `specs/`), then:
+Write `briefs/<NNN>_<slug>.json` (NNN = next number after the highest in `specs/`, `queue/` and `posted/`), then:
 `python3 pipeline/kit.py briefs/<id>.json`. Copy the shape of `briefs/001_moon_sun.json` (pause) or
 `briefs/000_kit_example.json` (cosmic). Every field is described at the top of `pipeline/kit.py`.
 - The kit picks the scene combination itself (never the same as the last reels). Set `combo` only when the script
