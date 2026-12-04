@@ -21,8 +21,8 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
              option "memory": "woman" (default) or "words"
   today_desk  "you, today": an office; a sharp remark flies from a colleague at "hit" (default at+1) into a thought bubble
              over the person at the desk; the colleague leaves at "gone" (default at+2)
-  today_cafe  "you, today": asking a friend for advice and cutting in with "...but"; each "but" bubble drops into your
-             coffee cup until it overflows. options: "ask" line (default at+1), "buts" line (default at+2; the 2nd and 3rd
+  today_cafe  "you, today": asking a friend for advice and cutting in with "...but"; each "but" bubble fills your
+             coffee cup to the brim, then the friend's advice falls as golden drops and spills over: nothing more fits. options: "ask" line (default at+1), "buts" line (default at+2; the 2nd and 3rd
              come on the next line), "but_words" (3 short texts)
   today_night 2 a.m.: lying awake in bed, phone glowing, the remark still in the thought bubble
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
@@ -526,10 +526,20 @@ def sc_today_cafe(t, al, cv, a, b):
     bl = sc.get("buts", sc["at"] + 2)                                                             # each bubble pops as the voice says "...but"
     times = [w["t"] - 0.35 for w in WORDS if w["line"] in (bl, bl + 1) and w["w"].lower().startswith("but")][:3] or [b1 + 0.2, b2 + 0.1, b2 + 1.0]
     fill_ = sum(float(sm(tb + 0.6, tb + 1.0, t)) for tb in times) / len(times)
-    over = float(sm(times[-1] + 1.0, times[-1] + 2.0, t))
+    pour0 = times[-1] + 1.2                                                                        # then the friend's advice pours in...
+    over = float(sm(pour0 + 0.5, pour0 + 2.2, t))                                                 # ...and spills: nothing more fits
     coffee_cup(cv, 630, TY, 1.4, 0.15 + 0.85 * fill_, over, al)                                   # your cup
     coffee_cup(cv, 450, TY, 1.4, 0.5, 0, al)
     speech(cv, 720, 560, 1.0, al * float(sm(ask - 0.1, ask + 0.3, t) * (1 - sm(min(ask + 2.6, times[0] - 0.9), min(ask + 3.0, times[0] - 0.6), t))), "What do I do?", (0.6, 1))
+    speech(cv, 260, 600, 1.0, al * float(sm(pour0 - 0.5, pour0 - 0.3, t)), "...", (-0.4, 1))   # the friend speaks again
+    if t > pour0:                                                                                  # their words fall as golden drops
+        m = np.zeros((H, W), np.uint8)
+        for j in range(9):
+            u = ((t - pour0) * 0.9 + j / 9) % 1
+            if t - pour0 < 0.6 and u > (t - pour0) / 0.6: continue
+            px_ = 300 + (630 - 300) * u; py_ = 650 - 160 * math.sin(math.pi * u) + (TY - 110 - 650) * u
+            cv2.circle(m, (int(px_), int(py_)), 9, 255, -1, cv2.LINE_AA)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 1.5).astype(np.float32) / 255, 0.85 * al)
     for k, tb in enumerate(times):                                                                # the friend starts, you cut in
         f0 = tb - 0.9
         speech(cv, 260, 600, 1.0, al * float(sm(f0, f0 + 0.2, t) * (1 - sm(tb - 0.05, tb + 0.15, t))), "...", (-0.4, 1))
