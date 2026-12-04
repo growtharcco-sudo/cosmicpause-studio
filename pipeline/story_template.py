@@ -132,10 +132,33 @@ def draw_figure(cv, cx, cy, s, al, p=1.0, heart=False):
 # ---------- scenes ----------
 RIDGE = curve((-30, 1180), (150, 900), (330, 560), (430, 690), (560, 800), (700, 560), (800, 430), (900, 600), (1110, 980), n=260)
 RIDGE2 = curve((-30, 1060), (200, 940), (420, 980), (640, 900), (860, 960), (1110, 900), n=160)
-PATH = curve((120, 1150), (260, 1010), (380, 1040), (520, 900), (640, 860), (720, 650), (780, 470), n=200)
+PATH = curve((150, 1175), (330, 1100), (520, 1050), (650, 1005), (770, 950), (640, 870), (760, 790), (680, 700),
+             (765, 615), (725, 545), (790, 480), n=600)          # switchback trail on the peak's face, up to the hut door
+_seg = np.r_[0, np.cumsum(np.hypot(*np.diff(PATH, axis=0).T))]; PATH_S = _seg / _seg[-1]
+def path_at(u):
+    """point and walking direction at arc-length fraction u."""
+    i = int(np.clip(np.searchsorted(PATH_S, u), 1, len(PATH) - 1))
+    return PATH[i], (1 if PATH[i][0] >= PATH[i - 1][0] else -1), i
+
+def fill(canvas, poly, al):
+    cv2.fillPoly(canvas, [np.round(np.asarray(poly) * 4).astype(np.int32)], int(255 * min(al, 1)), cv2.LINE_AA, 2)
+def traveller(cv, x, y, s, d, ph, al):
+    """an ink traveller: straw hat, robe, bundle, staff. feet at (x, y), facing d (+1 right), step phase ph."""
+    sw = math.sin(ph); bob = 2.5 * abs(math.cos(ph))
+    def P_(pts): return np.array([[x + d * px * s, y + (py - bob * (py < -20)) * s] for px, py in pts])
+    fill(cv["line"], P_([(-12, -80), (12, -80), (20, -24), (-18, -24)]), al)                     # robe
+    fill(cv["line"], P_([(-36, -90), (0, -114), (36, -90), (0, -84)]), al)                       # straw hat
+    c = P_([(-17, -66)])[0]; cv2.circle(cv["line"], (int(c[0] * 4), int(c[1] * 4)), int(11 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)   # bundle
+    for k in (1, -1):                                                                           # legs, one step apart
+        fx = 10 * sw * k
+        stroke(cv["line"], P_([(3 * k, -26), (fx, -2)]), al, max(2, 5 * s))
+        stroke(cv["line"], P_([(fx, -2), (fx + 6, -1)]), al, max(2, 4 * s))
+    hand = P_([(12, -60)])[0]; foot = P_([(30 + 6 * sw, 0)])[0]                                  # staff swings with the step
+    stroke(cv["line"], [hand + (foot - hand) * -0.35, foot], al, max(2, 3 * s))
+
 HUT = np.array([[742, 440], [790, 398], [838, 440]], np.float64)
 def sc_mountain(t, al, cv, a, b):
-    p = float(sm(-2.6, 2.0, t - a))                           # well over half drawn at frame 0
+    p = float(sm(-3.6, 1.2, t - a))                           # almost fully drawn at frame 0
     stroke(cv["line"], RIDGE, al, 7, 3, p)
     wash(cv["A"], np.vstack([RIDGE, [[1110, 1300], [-30, 1300]]]), 0.07 * al * p)
     stroke(cv["thin"], RIDGE2, 0.7 * al, 3, 2, float(sm(-1.0, 2.6, t - a)))
@@ -146,14 +169,13 @@ def sc_mountain(t, al, cv, a, b):
     ha = al * float(sm(-0.6, 1.2, t - a))
     stroke(cv["line"], HUT, ha, 5)
     stroke(cv["line"], [(752, 440), (752, 476), (828, 476), (828, 440)], ha, 4)
-    u = float(sm(a + 0.3, b - 0.3, t)) ** 0.9                  # the traveller climbs
-    i = int(u * (len(PATH) - 1)); x, y = PATH[i]
-    stroke(cv["thin"], PATH[: i + 1], 0.35 * al, 2)
-    bob = 3 * math.sin(t * 9)
-    stroke(cv["line"], [(x, y - 30 + bob), (x, y - 6)], al, 4)
-    cv2.circle(cv["line"], (int(x * 4), int((y - 40 + bob) * 4)), 8 * 4, int(255 * al), -1, cv2.LINE_AA, 2)
-    stroke(cv["line"], [(x, y - 6), (x - 7 - 4 * math.sin(t * 9), y + 8)], al, 3)
-    stroke(cv["line"], [(x, y - 6), (x + 7 + 4 * math.sin(t * 9), y + 8)], al, 3)
+    u = 0.42 + 0.58 * float(np.clip((t - a - 0.2) / max(1.0, b - a - 0.6), 0, 1))   # starts part-way up, reaches the door
+    (x, y), d, i = path_at(u)
+    j0 = int(np.searchsorted(PATH_S, 0.30))                                    # the trail, drawn ahead as a faint line
+    stroke(cv["thin"], PATH[j0:], 0.30 * al * float(sm(-1.0, 1.0, t - a)), 2)
+    stroke(cv["thin"], PATH[j0:i + 1], 0.55 * al, 3)                            # and darker where he has walked
+    s_ = 0.95 - 0.45 * float(np.clip((1150 - y) / 700, 0, 1))                    # smaller as he climbs
+    traveller(cv, x, y, s_, d, (t - a) * 7.5, al * float(1 - sm(b - 0.6, b - 0.2, t)))
 
 CURLS = [(kr.random() * 3.0, kr.random() * 6.28, (kr.random() - 0.5) * 90) for _ in range(14)]
 def sc_meeting(t, al, cv, a, b):
