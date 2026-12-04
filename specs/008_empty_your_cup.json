@@ -1,0 +1,116 @@
+{
+ "id": "008_empty_your_cup",
+ "format": "story",
+ "lines": [
+  {
+   "say": "A professor went to a Zen master, to learn about Zen.",
+   "gap": 0.8
+  },
+  {
+   "say": "The master welcomed him, and made tea.",
+   "gap": 0.7
+  },
+  {
+   "say": "He talked about everything he already knew.",
+   "gap": 0.7
+  },
+  {
+   "say": "The master just kept pouring.",
+   "gap": 0.6
+  },
+  {
+   "say": "The cup filled to the brim...",
+   "gap": 0.4
+  },
+  {
+   "say": "and still, he poured.",
+   "gap": 1.0
+  },
+  {
+   "say": "Stop! said the professor. It's full! No more will go in!",
+   "cap": "\"Stop!\" said the professor. \"It's full! No more will go in!\"",
+   "gap": 1.0
+  },
+  {
+   "say": "Like this cup, said the master,",
+   "cap": "\"Like this cup,\" said the master,",
+   "gap": 0.4
+  },
+  {
+   "say": "you are full of your own ideas.",
+   "cap": "\"you are full of your own ideas.\"",
+   "gap": 1.2
+  },
+  {
+   "say": "How can I show you anything... until you empty your cup?",
+   "cap": "\"How can I show you anything... until you empty your cup?\"",
+   "gap": 1.8
+  },
+  {
+   "say": "Maybe today, you don't need more.",
+   "gap": 0.8
+  },
+  {
+   "say": "Just a little more space.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 10,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "mountain"
+  },
+  {
+   "at": 1,
+   "kind": "meeting"
+  },
+  {
+   "at": 3,
+   "kind": "pour"
+  },
+  {
+   "at": 7,
+   "kind": "empty"
+  }
+ ],
+ "cover": {
+  "title": "Empty\nyour cup"
+ },
+ "sources": [
+  {
+   "claim": "'A Cup of Tea', the first of the 101 Zen Stories (first published 1919, transcribed by Nyogen Senzaki and Paul Reps): the Meiji-era master Nan-in pours a visiting university professor's cup until it overflows, then says the professor is full of his own opinions and must first empty his cup",
+   "url": "https://archive.org/stream/ZenFleshZenBones/zen_djvu.txt",
+   "fetched": "2026-12-04"
+  },
+  {
+   "claim": "101 Zen Stories is a 1919 compilation of Zen koans",
+   "url": "https://en.wikipedia.org/wiki/101_Zen_Stories",
+   "fetched": "2026-12-04"
+  }
+ ],
+ "math": [
+  {
+   "expr": "101",
+   "expect": "101",
+   "note": "the collection's title, 101 Zen Stories (Internet Archive text)"
+  }
+ ],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-08T20:00:00+05:30",
+  "instagram_caption": "A professor visited a Zen master to learn about Zen. The master poured him tea... and kept pouring. 🍵\n\nThis is \"A Cup of Tea\", the first tale in the classic collection 101 Zen Stories, told of the Japanese master Nan-in.\n\nSometimes we don't need more answers. We need a little more space to receive them.\n\nWhat is filling your cup right now?\n\n#thecosmicpause #zenstories #wisdom #mindfulness #spirituality",
+  "youtube_title": "Empty Your Cup: A Zen Story 🍵",
+  "youtube_description": "A professor visits a Zen master to learn about Zen, but talks the whole time about what he already knows. The master pours his tea until it overflows. \"Like this cup, you are full of your own ideas. How can I show you anything until you empty your cup?\" A retelling of \"A Cup of Tea\", the first of the 101 Zen Stories, told of the Japanese master Nan-in.\n\nSources:\n• 101 Zen Stories, \"A Cup of Tea\" (Nyogen Senzaki and Paul Reps), text at the Internet Archive\n• Wikipedia, \"101 Zen Stories\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #wisdom #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "empty your cup",
+   "Nan-in",
+   "zen",
+   "wisdom story",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}

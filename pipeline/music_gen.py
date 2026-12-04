@@ -13,14 +13,14 @@ tr.add(SIGNATURE(), 0.0, 1.0)
 thud_t = np.arange(int(0.6 * SR)) / SR
 THUD = np.sin(2 * np.pi * np.cumsum(90 + 80 * np.exp(-thud_t * 30)) / SR) * np.exp(-thud_t / 0.08)
 
-if TOPIC["format"] == "pause":
+if TOPIC["format"] in ("pause", "story"):
     PENT = [-7, -5, -3, 0, 2, 5, 7]
     melody(tr, 1.0, B2 - 0.8, PENT, gap=(1.2, 2.0), vel=(0.3, 0.25))
     p = pad(tr, [-31, -24, -19, -15, -12], sm(B2 - 0.5, B2 + 2.5, t) * (1 - sm(DUR - 3.5, DUR, t)))
     for i, s_ in enumerate([-19, -7, -3, 0]): tr.add(kalimba(note(s_), 0.45, 6), B2 + 0.05 + i * 0.22)
     melody(tr, B2 + 2.4, T_END - 0.5, PENT, gap=(1.6, 2.4), vel=(0.28, 0.22), octave_after=B3)
     tr.add(bowl(note(-19)), B3, 0.6)
-    if TOPIC["combo"][2] == "breath":
+    if (TOPIC.get("combo") or ["", "", ""])[2] == "breath":
         air = sosfilt(butter(2, [300, 2200], 'bandpass', fs=SR, output='sos'), tr.rng.standard_normal(tr.n))
         air *= sm(B2, B2 + 1.5, t) * (1 - sm(B2 + 2.5, B2 + 4.2, t))
         p = p + 0.3 * air / np.abs(air).max()

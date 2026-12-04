@@ -40,7 +40,7 @@ COSMIC_COMBOS = [["orb", "figure", "mandala", "eye"], ["swirl", "galaxy", "super
 PALETTES = [[[0.13, 0.07, 0.34], [0.03, 0.20, 0.34]], [[0.30, 0.06, 0.22], [0.05, 0.12, 0.35]],
             [[0.05, 0.16, 0.30], [0.18, 0.05, 0.30]], [[0.20, 0.10, 0.04], [0.06, 0.08, 0.30]]]
 # caption geometry, identical to the renderers (inklib.caption_layer / cosmic_template.caption_layer)
-CAPTION = {"pause": ("semibold", 74, 880), "cosmic": ("semibold", 80, 900)}
+CAPTION = {"pause": ("semibold", 74, 880), "cosmic": ("semibold", 80, 900), "story": ("semibold", 74, 880)}
 MAX_ROWS = 3
 COVER = ("semibold", 84, 960)
 
@@ -87,6 +87,13 @@ def layout_check(spec):
         if len(cap.split()) > 16: probs.append(f"line {i} has {len(cap.split())} words: keep each line under 16")
         g, top = float(ln.get("gap", 0.6)), (3.5 if i == len(L) - 1 else 2.5)
         if not 0.3 <= g <= top: probs.append(f"line {i} gap {g}: use 0.3 to {top} s")
+    if fmt == "story":
+        kinds = {"mountain", "meeting", "pour", "empty"}
+        sc = spec.get("scenes") or []
+        if not sc or sc[0].get("at") != 0: probs.append("story: scenes must start with one at line 0")
+        for s_ in sc:
+            if s_.get("kind") not in kinds: probs.append(f"story: unknown scene kind {s_.get('kind')!r} (have {sorted(kinds)})")
+            if not isinstance(s_.get("at"), int) or not 0 <= s_["at"] < len(L): probs.append(f"story: scene at {s_.get('at')!r} is not a line index")
     t, c = spec.get("turn"), spec.get("close")
     if not isinstance(t, int) or not 3 <= t < len(L) - 1: probs.append("turn must be a line index from 3 to the second-to-last line")
     if not isinstance(c, int) or not (isinstance(t, int) and t < c <= len(L) - 1): probs.append("close must be a line index after turn")

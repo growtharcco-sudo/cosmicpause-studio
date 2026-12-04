@@ -13,8 +13,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BRAND_TAG = "#thecosmicpause"
-VOICES = {"pause": ("af_heart", 0.86), "cosmic": ("am_michael", 0.86)}     # Kokoro voice, speed
-LENGTH = {"pause": (24, 42), "cosmic": (26, 48)}
+VOICES = {"pause": ("af_heart", 0.86), "cosmic": ("am_michael", 0.86), "story": ("af_heart", 0.92)}     # Kokoro voice, speed
+LENGTH = {"pause": (24, 42), "cosmic": (26, 48), "story": (35, 62)}
 SLOT_FORMAT = {"morning": "pause", "evening": "cosmic"}
 W, H = 1080, 1920
 
@@ -26,7 +26,7 @@ def check_spec(spec, allow_old_sources=False):
     for k in ("post_at", "slot", "instagram_caption", "youtube_title", "youtube_description"):
         if not post.get(k): errs.append(f"post.{k} is missing")
     if post.get("slot") not in SLOT_FORMAT: errs.append(f"post.slot must be one of {list(SLOT_FORMAT)}")
-    elif SLOT_FORMAT[post["slot"]] != spec.get("format"): errs.append(f"slot {post['slot']} is for {SLOT_FORMAT[post['slot']]} reels")
+    elif spec.get("format") != "story" and SLOT_FORMAT[post["slot"]] != spec.get("format"): errs.append(f"slot {post['slot']} is for {SLOT_FORMAT[post['slot']]} reels")
     try:
         when = dt.datetime.fromisoformat(post.get("post_at", ""))
         if when.tzinfo is None: errs.append("post.post_at needs a timezone, like 2026-12-04T20:00:00+05:30")
@@ -129,7 +129,7 @@ def main():
     L = [l["start"] for l in tm["lines"]]; B1, B2, B3 = L[2], L[spec["turn"]], L[spec["close"]]
     if B2 - B1 < 3.5 or B3 - B2 < 4.0:
         raise SystemExit(f"PACING CHECK FAILED: need 3.5 s or more from line 2 to the turn ({B2 - B1:.1f}s) and 4 s or more from the turn to the close ({B3 - B2:.1f}s): move turn/close or add a line")
-    tpl = os.path.join(HERE, "ink_template.py" if fmt == "pause" else "cosmic_template.py")
+    tpl = os.path.join(HERE, {"pause": "ink_template.py", "cosmic": "cosmic_template.py", "story": "story_template.py"}[fmt])
     end = tm["lines"][-1]["end"]
     cover_t = min(B3 + 2.6, total - 0.5)
     if "--sheet" in sys.argv:
