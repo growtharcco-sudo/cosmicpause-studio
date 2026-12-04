@@ -1,0 +1,97 @@
+{
+ "id": "010_passing_through",
+ "format": "cosmic",
+ "lines": [
+  {
+   "say": "Right now, something is passing through you.",
+   "gap": 0.5
+  },
+  {
+   "say": "Tiny particles from the Sun, called neutrinos.",
+   "gap": 0.8
+  },
+  {
+   "say": "Tens of trillions of them, every second.",
+   "gap": 0.9
+  },
+  {
+   "say": "Through your skin, your bones, your heart...",
+   "gap": 0.5
+  },
+  {
+   "say": "and out the other side.",
+   "gap": 1.0
+  },
+  {
+   "say": "You can't feel them. But they never stop.",
+   "gap": 1.4
+  },
+  {
+   "say": "The universe isn't somewhere out there.",
+   "gap": 0.4
+  },
+  {
+   "say": "It's moving through you, all the time.",
+   "gap": 1.6
+  },
+  {
+   "say": "You were never separate from it.",
+   "gap": 1.2
+  },
+  {
+   "say": "Close your eyes for a moment...",
+   "gap": 0.6
+  },
+  {
+   "say": "and feel how connected you are.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 9,
+ "cover": {
+  "title": "The Sun is passing\nthrough you"
+ },
+ "sources": [
+  {
+   "claim": "Neutrinos almost never interact with other matter; tens of trillions of neutrinos from the sun stream through your body every second, but you can't feel them",
+   "url": "https://www.energy.gov/science/doe-explainsneutrinos",
+   "fetched": "2026-12-05"
+  }
+ ],
+ "math": [],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-07T20:00:00+05:30",
+  "instagram_caption": "Right now, something from the Sun is passing straight through you. ☀️\n\nThey're called neutrinos. The US Department of Energy says tens of trillions of them from the Sun stream through your body every second, and you can't feel a thing.\n\nThe universe isn't somewhere out there. It's moving through you, all the time.\n\nWhen do you feel most connected to something bigger than you?\n\n#thecosmicpause #universe #sun #consciousness #spirituality",
+  "youtube_title": "Something From the Sun Is Passing Through You Right Now ☀️",
+  "youtube_description": "Tiny particles called neutrinos stream from the Sun and pass straight through your body, tens of trillions every second, without you feeling a thing. The universe isn't somewhere out there. It's moving through you, all the time.\n\nSources:\n• U.S. Department of Energy, \"DOE Explains...Neutrinos\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#universe #sun #Shorts",
+  "youtube_tags": [
+   "neutrinos",
+   "the sun",
+   "universe",
+   "physics",
+   "connection",
+   "spirituality",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "orb",
+  "galaxy",
+  "mandala",
+  "ocean"
+ ],
+ "palette": [
+  [
+   0.3,
+   0.06,
+   0.22
+  ],
+  [
+   0.05,
+   0.12,
+   0.35
+  ]
+ ]
+}

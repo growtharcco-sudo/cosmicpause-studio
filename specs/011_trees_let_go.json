@@ -1,0 +1,84 @@
+{
+ "id": "011_trees_let_go",
+ "format": "pause",
+ "combo": [
+  "line",
+  "scribbles",
+  "release"
+ ],
+ "lines": [
+  {
+   "say": "Look at a tree in autumn.",
+   "gap": 0.9
+  },
+  {
+   "say": "When the days grow shorter...",
+   "gap": 0.4
+  },
+  {
+   "say": "it slowly lets its leaves go.",
+   "gap": 1.0
+  },
+  {
+   "say": "It doesn't panic. It doesn't hold on.",
+   "gap": 0.8
+  },
+  {
+   "say": "It seals each place where a leaf once was...",
+   "gap": 0.4
+  },
+  {
+   "say": "and rests.",
+   "gap": 1.6
+  },
+  {
+   "say": "It trusts that spring will come.",
+   "gap": 1.6
+  },
+  {
+   "say": "Maybe you're in a season of letting go.",
+   "gap": 0.8
+  },
+  {
+   "say": "That's not the end of you.",
+   "gap": 1.2
+  },
+  {
+   "say": "It's how you make room...",
+   "gap": 0.4
+  },
+  {
+   "say": "for what's coming next.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 9,
+ "cover": {
+  "title": "Even trees\nlet go"
+ },
+ "sources": [
+  {
+   "claim": "When the days grow shorter, broadleaf trees grow a layer of scar tissue at the bottom of each leaf's stem until wind or gravity pulls the leaf down; trees wait out the cold until warmer weather returns in the spring",
+   "url": "https://www.nps.gov/articles/how-do-trees-change-in-the-fall.htm",
+   "fetched": "2026-12-05"
+  }
+ ],
+ "math": [],
+ "post": {
+  "slot": "morning",
+  "post_at": "2026-12-08T08:00:00+05:30",
+  "instagram_caption": "Look at a tree in autumn. It doesn't rush. It doesn't panic. 🍂\n\nWhen the days grow shorter, a tree grows a thin layer of scar tissue at the base of each leaf, and lets it fall (National Park Service). Then it rests, until spring.\n\nMaybe you're in a season of letting go. That's not the end of you. It's how you make room.\n\nWhat are you ready to let fall this season?\n\n#thecosmicpause #lettinggo #nature #healing #innerpeace",
+  "youtube_title": "Even Trees Let Go 🍂",
+  "youtube_description": "When the days grow shorter, a tree seals the base of each leaf and lets it fall, then rests until spring. Maybe you're in a season of letting go too. That's not the end of you. It's how you make room for what's coming next.\n\nSources:\n• National Park Service, \"How do trees change in the fall?\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#lettinggo #nature #Shorts",
+  "youtube_tags": [
+   "letting go",
+   "autumn",
+   "trees",
+   "healing",
+   "mindfulness",
+   "nature",
+   "the cosmic pause"
+  ]
+ }
+}

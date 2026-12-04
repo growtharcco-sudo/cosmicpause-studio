@@ -1,0 +1,110 @@
+{
+ "id": "009_never_still",
+ "format": "cosmic",
+ "lines": [
+  {
+   "say": "Right now, you feel completely still.",
+   "gap": 0.8
+  },
+  {
+   "say": "But the Earth beneath you is spinning,",
+   "gap": 0.3
+  },
+  {
+   "say": "and racing around the Sun at nearly thirty kilometres every second.",
+   "cap": "and racing around the Sun at nearly 30 km every second.",
+   "gap": 0.9
+  },
+  {
+   "say": "And the Sun is carrying all of us around the galaxy...",
+   "gap": 0.3
+  },
+  {
+   "say": "at about two hundred and twenty kilometres a second.",
+   "cap": "at about 220 km a second.",
+   "gap": 1.1
+  },
+  {
+   "say": "You have never been still.",
+   "gap": 1.4
+  },
+  {
+   "say": "Not for one moment of your life.",
+   "gap": 1.0
+  },
+  {
+   "say": "So when life feels stuck...",
+   "gap": 0.5
+  },
+  {
+   "say": "remember, you are always moving.",
+   "gap": 1.6
+  },
+  {
+   "say": "Even now...",
+   "gap": 0.6
+  },
+  {
+   "say": "you are on your way somewhere.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 5,
+ "close": 9,
+ "cover": {
+  "title": "You have never\nbeen still"
+ },
+ "sources": [
+  {
+   "claim": "Earth orbits the Sun at nearly 30 kilometres per second; the solar system circles the centre of the galaxy at some 220 kilometres per second; the equator spins at about 460 metres per second",
+   "url": "https://www.scientificamerican.com/article/how-fast-is-the-earth-mov/",
+   "fetched": "2026-12-05"
+  }
+ ],
+ "math": [
+  {
+   "expr": "30",
+   "expect": "30",
+   "note": "Earth's orbital speed, km/s (Scientific American: nearly 30)"
+  },
+  {
+   "expr": "220",
+   "expect": "220",
+   "note": "solar system around the galaxy, km/s (Scientific American)"
+  }
+ ],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-06T20:00:00+05:30",
+  "instagram_caption": "Right now, you feel completely still. You're not. 🌍\n\nThe Earth spins beneath you and races around the Sun at nearly 30 km every second, while the Sun carries us around the galaxy at about 220 km a second (Scientific American).\n\nWhen life feels stuck, remember: you have never been still. Not for one moment.\n\nWhere do you feel stuck right now, and what might already be moving?\n\n#thecosmicpause #universe #earth #spirituality #mindset",
+  "youtube_title": "You Have Never Been Still, Not for One Moment 🌍",
+  "youtube_description": "You feel still, but the Earth is spinning and racing around the Sun at nearly 30 km every second, and the Sun carries us around the galaxy at about 220 km a second. You have never been still. When life feels stuck, remember you are always moving.\n\nSources:\n• Scientific American, \"How fast is the earth moving?\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#universe #space #Shorts",
+  "youtube_tags": [
+   "how fast is earth moving",
+   "space",
+   "universe",
+   "earth",
+   "motivation",
+   "spirituality",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "orb",
+  "figure",
+  "mandala",
+  "eye"
+ ],
+ "palette": [
+  [
+   0.05,
+   0.16,
+   0.3
+  ],
+  [
+   0.18,
+   0.05,
+   0.3
+  ]
+ ]
+}
