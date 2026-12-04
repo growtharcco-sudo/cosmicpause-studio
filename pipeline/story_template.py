@@ -165,8 +165,12 @@ def sc_meeting(t, al, cv, a, b):
     draw_figure(cv, 250, 860, 0.42, al, fp, heart=True)                                        # teacher
     draw_figure(cv, 830, 860, 0.42, al, fp)                                                    # visitor
     pot_t = sm(a + 2.5, a + 3.5, t) * (1 - sm(b - 1.0, b, t))                                 # teapot tilts to pour
-    draw_teapot(cv, 505, 925, 0.30, -0.55 * pot_t, al * float(sm(0.8, 1.6, e)))
-    draw_bowl(cv, 610, 952, 0.17, 0.5 * float(sm(a + 3.2, b, t)), al * float(sm(0.8, 1.6, e)))
+    pot_x = 625 - 74 * pot_t; pot_y = 960 - 90 * pot_t                                                                    # lifted off the table to pour
+    draw_teapot(cv, pot_x, pot_y, 0.30, -0.55 * pot_t, al * float(sm(0.8, 1.6, e)))
+    draw_bowl(cv, 470, 952, 0.17, 0.5 * float(sm(a + 3.2, b, t)), al * float(sm(0.8, 1.6, e)))
+    if pot_t > 0.6:                                                                            # small stream into the bowl
+        tip = spout_tip(pot_x, pot_y, 0.30, -0.55 * pot_t)
+        stroke(cv["line"], curve(tip, (tip[0] - 4, (tip[1] + 948) / 2), (478, 950), n=20), al * float(sm(0.6, 1.0, pot_t)), 2)
     for ts, ph, xo in CURLS:                                                                   # the visitor's words
         k = t - (a + 1.2 + ts * max(1.0, (b - a - 2) / 3))
         if 0 < k < 3.2:
