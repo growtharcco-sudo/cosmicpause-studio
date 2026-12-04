@@ -7,11 +7,13 @@ Two looks, both built by the Reel kit (step 4), never by hand:
 - **Cosmic** (stardust particles, nebula, galaxies): one real cosmic fact and what it means for you. Voice Kokoro `am_michael`.
 GitHub Actions posts every queued Reel at its `post_at`. You never post directly.
 
-Two Reels a day (all times IST):
+Three Reels a day (all times IST). The midday Story is built by hand with the owner (new stories need new scenes);
+the batch run never makes stories and never fills the midday slot.
 | Slot | Format | post_at | Length |
 |---|---|---|---|
 | `evening` | cosmic | 20:00 | 26 to 48 s |
 | `morning` | pause | 08:00 | 24 to 42 s |
+| `midday` | story | 14:00 | 35 to 62 s (built by hand, see `pipeline/story_template.py`) |
 
 ## 0. Get ready (every run)
 ```

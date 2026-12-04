@@ -15,7 +15,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 BRAND_TAG = "#thecosmicpause"
 VOICES = {"pause": ("af_heart", 0.86), "cosmic": ("am_michael", 0.86), "story": ("af_heart", 0.92)}     # Kokoro voice, speed
 LENGTH = {"pause": (24, 42), "cosmic": (26, 48), "story": (35, 62)}
-SLOT_FORMAT = {"morning": "pause", "evening": "cosmic"}
+SLOT_FORMAT = {"morning": "pause", "midday": "story", "evening": "cosmic"}
 W, H = 1080, 1920
 
 
