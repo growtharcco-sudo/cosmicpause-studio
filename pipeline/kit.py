@@ -6,7 +6,7 @@ Brief (briefs/<id>.json):
 {
   "id": "012_moon_sun",
   "format": "pause" | "cosmic",          # pause = ink on paper, morning;  cosmic = stardust, evening
-  "lines": [                             # one line = one spoken phrase = one caption (6 to 12 lines)
+  "lines": [                             # one line = one spoken phrase = one caption (6 to 12 lines; a story up to 16)
     {"say": "Look at the moon tonight.", "gap": 0.9},      # gap = silence AFTER the line (0.3 to 2.5 s; last line up to 3.5)
     {"say": "Every atom in you is thirteen point eight billion years old.",
      "cap": "Every atom in you is 13.8 billion years old."},   # cap only when it differs from say
@@ -25,7 +25,7 @@ Scene combinations (hook, develop, turn[, close]):
 Fit the turn to the script: figure = "you are...", breath = breathing / calm, release = letting go,
 mandala = unity / sacred, supernova = death, rebirth, origin, eye = awareness, ocean = vastness / belonging.
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -75,7 +75,8 @@ def layout_check(spec):
     fmt = spec.get("format")
     if fmt not in CAPTION: return [f"format must be pause or cosmic, not {fmt!r}"]
     L = spec.get("lines", [])
-    if not 6 <= len(L) <= 12: probs.append(f"{len(L)} lines: write 6 to 12")
+    mx = 16 if fmt == "story" else 12                    # a story = the tale + a short "you, today" part
+    if not 6 <= len(L) <= mx: probs.append(f"{len(L)} lines: write 6 to {mx}")
     style, size, width = CAPTION[fmt]; f = font(style, size)
     for i, ln in enumerate(L):
         if not ln.get("say"): probs.append(f"line {i} has no say"); continue
@@ -88,7 +89,7 @@ def layout_check(spec):
         g, top = float(ln.get("gap", 0.6)), (3.5 if i == len(L) - 1 else 2.5)
         if not 0.3 <= g <= top: probs.append(f"line {i} gap {g}: use 0.3 to {top} s")
     if fmt == "story":
-        kinds = {"mountain", "meeting", "pour", "empty"}
+        kinds = set(re.findall(r'"(\w+)": sc_', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "story_template.py")).read()))
         sc = spec.get("scenes") or []
         if not sc or sc[0].get("at") != 0: probs.append("story: scenes must start with one at line 0")
         for s_ in sc:

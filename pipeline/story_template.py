@@ -11,6 +11,20 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
              options: "full": line where the bowl is full (default at+1), "stop": line where pouring stops (default at+3)
   empty      close-up: the same bowl, still full, then it empties and a soft light rises (the lesson)
              option: "drain": line where it empties (default at+2)
+  rain_road  two hatted monks walk a muddy road in heavy rain
+  crossing   they stop at a muddy crossing where a young woman (red umbrella) cannot get over
+  carry      one monk lifts her, carries her across the mud, sets her down; the other watches
+  walk_on    the monks walk on while the sun crosses the sky to the moon; a knot of thought grows over the second
+  temple     night at a temple: two seated figures; the second bursts out (jagged strokes) until "calm"
+             (default topic["turn"]); a faint ghost of the woman on his back from "ghost" (default turn+1)
+  letgo      a seated figure alone; the thought bubble dissolves into rising red petals from "release" (default at+1)
+             option "memory": "woman" (default) or "words"
+  today_desk  "you, today": an office; a sharp remark flies from a colleague at "hit" (default at+1) into a thought bubble
+             over the person at the desk; the colleague leaves at "gone" (default at+2)
+  today_cafe  "you, today": asking a friend for advice and cutting in with "...but"; each "but" bubble drops into your
+             coffee cup until it overflows. options: "ask" line (default at+1), "buts" line (default at+2; the 2nd and 3rd
+             come on the next line), "but_words" (3 short texts)
+  today_night 2 a.m.: lying awake in bed, phone glowing, the remark still in the thought bubble
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -255,7 +269,319 @@ def sc_empty(t, al, cv, a, b):
     lg = float(sm(d0 + 2.0, d0 + 4.5, t)) * al                             # a soft light rises from the empty bowl
     if lg > 0: gold_add(cv, LIGHT, 0.16 * lg)
 
-KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty}
+# ---------- "Muddy Road": two monks, the rain, the woman at the crossing, the temple at night ----------
+ROAD_Y = 1130
+def woman(cv, x, y, s, al, rot=0.0, umbrella=True, ink="line"):
+    """a young woman in a kimono with a red paper umbrella. feet at (x, y); rot turns her about her middle."""
+    if al <= 0: return
+    T = lambda pts: xf(pts, x, y - 45 * s, s, rot, 0, -45)
+    fill(cv[ink], T([(-11, -74), (11, -74), (17, -30), (24, -2), (-24, -2), (-17, -30)]), al)   # kimono
+    stroke(cv["red"], T([(-14, -46), (14, -46)]), 0.8 * al, max(2, 7 * s))                       # obi (sash)
+    for c_, r_ in (((0, -86), 10), ((5, -99), 6)):                                                 # head, hair bun
+        c = T([c_])[0]; cv2.circle(cv[ink], (int(c[0] * 4), int(c[1] * 4)), int(r_ * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    if umbrella:                                                                                    # stays upright even when carried
+        top = T([(10, -60)])[0] + np.array([0, -62 * s])
+        dome = np.array([[top[0] + 46 * s * math.cos(q), top[1] - 26 * s * math.sin(q)] for q in np.linspace(0, math.pi, 30)])
+        fill(cv["red"], np.vstack([dome, [[top[0] - 46 * s, top[1] + 4 * s]]]), 0.85 * al)
+        stroke(cv[ink], [top + [0, -26 * s], T([(10, -50)])[0]], al, max(2, 3 * s))
+
+def memory(cv, x, y, s, al, content="woman"):
+    """a thought bubble over a head at (x, y) holding what is still on the mind: "woman" (red umbrella) or "words" (a sharp remark)."""
+    if al <= 0: return
+    cy = y - 150 * s
+    stroke(cv["thin"], np.stack([x + 120 * s * np.cos(ANG), cy + 105 * s * np.sin(ANG)], 1), 0.8 * al, 3)
+    for k, r in ((0, 16), (1, 10)):
+        c = (x - 30 * s - 22 * k * s, y - 30 * s + 26 * k * s)
+        stroke(cv["thin"], np.stack([c[0] + r * s * np.cos(ANG), c[1] + r * s * np.sin(ANG)], 1), 0.8 * al, 3)
+    if content == "words": sharp(cv, x, cy, 0.85 * s, al)
+    else: woman(cv, x, cy + 70 * s, 1.15 * s, al, ink="thin")
+
+def rain(cv, t, al, n=90):
+    for k in range(n):
+        x = (kr_rain[k, 0] * 1300 - 100 + t * 60) % 1300 - 110; y = (kr_rain[k, 1] * 2000 + t * 900) % 2000 - 60
+        stroke(cv["thin"], [(x, y), (x - 9, y + 46)], 0.45 * al * kr_rain[k, 2], 2)
+kr_rain = np.random.default_rng(SEED + 7).random((120, 3)) * [1, 1, 0.6] + [0, 0, 0.4]
+
+MUD = (590, 820)                                                    # the muddy crossing, x from .. to
+def road(cv, t, al, e, mud=0.0, ripples=True):
+    stroke(cv["line"], [(-20, ROAD_Y), (1100, ROAD_Y)], al, 5, 3, float(sm(-3.0, 0.5, e)))
+    stroke(cv["thin"], [(-20, ROAD_Y + 70), (1100, ROAD_Y + 58)], 0.5 * al, 3)
+    for k, (px, w) in enumerate(((140, 60), (360, 90), (930, 70))):                  # puddles with rain rings
+        stroke(cv["thin"], np.stack([px + w * np.cos(ANG), ROAD_Y + 30 + 8 * np.sin(ANG)], 1), 0.45 * al, 2)
+        if ripples:
+            r = (t * 0.9 + k * 0.37) % 1
+            stroke(cv["thin"], np.stack([px + w * 0.6 * r * np.cos(ANG), ROAD_Y + 30 + 5 * r * np.sin(ANG)], 1), 0.5 * al * (1 - r), 2)
+    if mud > 0:
+        cx, rx = (MUD[0] + MUD[1]) / 2, (MUD[1] - MUD[0]) / 2
+        fill(cv["thin"], np.stack([cx + rx * np.cos(ANG), ROAD_Y + 4 + 22 * np.abs(np.sin(ANG)) * (np.sin(ANG) > 0)], 1), 0.5 * al * mud)
+        for k in range(4): stroke(cv["thin"], [(MUD[0] + 30 + k * 55, ROAD_Y + 8 + k * 4), (MUD[0] + 90 + k * 55 + 30 * (k % 2), ROAD_Y + 8 + k * 4)], 0.75 * al * mud, 3)
+        for k in range(5): stroke(cv["thin"], curve((MUD[0] + 20 + k * 48, ROAD_Y + 2), (MUD[0] + 34 + k * 48, ROAD_Y - 8 - 4 * (k % 2)), (MUD[0] + 50 + k * 48, ROAD_Y + 2), n=12), 0.8 * al * mud, 3)
+
+MONK_S = 1.6
+def sc_rain_road(t, al, cv, a, b):
+    e = t - a; u = float(np.clip(e / max(1.0, b - a - 0.4), 0, 1))
+    road(cv, t, al, e); rain(cv, t, al)
+    for x0, x1 in ((210, 400), (60, 250)):                       # Tanzan ahead, Ekido behind, walking right
+        traveller(cv, x0 + (x1 - x0) * u, ROAD_Y, MONK_S, 1, e * 6.5, al)
+
+def sc_crossing(t, al, cv, a, b):
+    e = t - a
+    road(cv, t, al, e + 3, mud=float(sm(0, 1.2, e))); rain(cv, t, al)
+    stop = float(sm(0, 0.8, e))                                    # the monks walk the last steps and stop
+    traveller(cv, 400 + 20 * stop, ROAD_Y, MONK_S, 1, 0 if stop > 0.99 else e * 6.5, al)
+    traveller(cv, 250 + 10 * stop, ROAD_Y, MONK_S, 1, 0 if stop > 0.99 else e * 6.5, al)
+    woman(cv, 545, ROAD_Y, MONK_S, al * float(sm(0.2, 1.2, e)))
+
+def sc_carry(t, al, cv, a, b):
+    e = t - a; D = max(2.0, b - a - 0.4)
+    road(cv, t, al, e + 3, mud=1.0); rain(cv, t, al)
+    traveller(cv, 260, ROAD_Y, MONK_S, 1, 0, al)                    # Ekido watches
+    lift = float(sm(0.3, 1.1, e)); go = float(sm(1.1, D - 1.0, e)); down = float(sm(D - 1.0, D - 0.3, e))
+    x = 450 + 390 * go
+    traveller(cv, x, ROAD_Y, MONK_S, 1, e * 5.5 if 0 < go < 1 else 0, al)
+    if lift < 1: woman(cv, 545, ROAD_Y, MONK_S, al * (1 - lift))                     # she stands at the edge of the mud...
+    held = lift * (1 - down)
+    if held > 0: carried(cv, x + 24 * MONK_S, ROAD_Y - 52 * MONK_S, MONK_S, al * held)   # ...is carried across...
+    if down > 0: woman(cv, x + 75, ROAD_Y, MONK_S, al * down)                         # ...and set down on the far side
+
+def carried(cv, x, y, s, al):
+    """the woman held in his arms: sitting across them, legs over his arm, umbrella still up. hip at (x, y)."""
+    T = lambda pts: np.asarray(pts, np.float64) * s + [x, y]
+    fill(cv["line"], T([(-7, 2), (7, 2), (-2, -38), (-16, -36)]), al)                          # upper body, leaning on him
+    fill(cv["line"], T([(-6, -8), (26, -12), (36, 22), (25, 25), (19, 6), (-6, 10)]), al)      # kimono over his arm
+    stroke(cv["red"], T([(-12, -16), (3, -16)]), 0.8 * al, max(2, 6 * s))                      # obi
+    for c_, r_ in (((-12, -48), 10), ((-19, -59), 6)):
+        c = T([c_])[0]; cv2.circle(cv["line"], (int(c[0] * 4), int(c[1] * 4)), int(r_ * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    top = T([(-2, -98)])[0]
+    dome = np.array([[top[0] + 46 * s * math.cos(q), top[1] - 26 * s * math.sin(q)] for q in np.linspace(0, math.pi, 30)])
+    fill(cv["red"], np.vstack([dome, [[top[0] - 46 * s, top[1] + 4 * s]]]), 0.85 * al)
+    stroke(cv["line"], [top + [0, -26 * s], T([(-4, -30)])[0]], al, max(2, 3 * s))
+
+def sc_walk_on(t, al, cv, a, b):
+    e = t - a; u = float(np.clip(e / max(1.0, b - a - 0.3), 0, 1))
+    stroke(cv["line"], curve((-20, 1180), (300, 1150), (700, 1165), (1100, 1140), n=60), al, 4, 3)
+    q = math.pi * (0.95 - 0.9 * u)                                   # sun crosses the sky... and the moon follows
+    sx, sy = 540 + 430 * math.cos(q), 820 - 420 * math.sin(q)
+    cv2.circle(cv["thin"], (int(sx * 4), int(sy * 4)), 50 * 4, int(255 * 0.65 * al * (1 - u)), 3, cv2.LINE_AA, 2)
+    mx, my = 160 + 120 * u, 420 - 60 * u
+    cv2.circle(cv["thin"], (int(mx * 4), int(my * 4)), 46 * 4, int(255 * 0.65 * al * float(sm(0.55, 0.95, u))), 3, cv2.LINE_AA, 2)
+    wash(cv["A"], np.array([[-20, -20], [1100, -20], [1100, 1150], [-20, 1150]]), 0.05 * al * u)       # evening falls
+    for k, (x0, x1) in enumerate(((260, 860), (110, 680))):
+        x = x0 + (x1 - x0) * u; y = 1158 - 10 * (x / 1080)
+        traveller(cv, x, y, 1.1, 1, e * 6.5, al)
+        if k == 1:                                                   # Ekido's thoughts: a knot that keeps growing
+            th = np.linspace(0, 7 * np.pi * (0.3 + 0.7 * u), 160); r = 6 + (10 + 26 * u) * np.sin(th * 1.7 + 1) ** 2
+            knot = np.stack([x + r * np.cos(th * 2.3), y - 175 - (8 + 18 * u) + r * np.sin(th * 3.1)], 1)
+            stroke(cv["thin"], knot, 0.8 * al, 2)
+
+ROOF = curve((150, 500), (330, 420), (540, 370), (750, 420), (930, 500), n=120)
+def sc_temple(t, al, cv, a, b):
+    e = t - a; sc = scene("temple")
+    turn = line_t(sc.get("calm", TOPIC.get("turn", sc["at"] + 2))); ghost_t = line_t(sc.get("ghost", TOPIC.get("turn", sc["at"] + 2) + 1))
+    stroke(cv["line"], ROOF, al, 8, 5, float(sm(0, 1.0, e)))                                  # the lodging temple
+    stroke(cv["line"], [(200, 510), (880, 510)], al * float(sm(0.3, 1.2, e)), 5)
+    for x in (230, 850): stroke(cv["line"], [(x, 510), (x, 1060)], al * float(sm(0.6, 1.4, e)), 6)
+    stroke(cv["line"], [(80, 1060), (1000, 1060)], al, 5, 3, float(sm(0, 1.0, e)))
+    cv2.circle(cv["thin"], (900 * 4, 250 * 4), 48 * 4, int(255 * 0.6 * al), 3, cv2.LINE_AA, 2)   # night
+    fp = float(sm(0.3, 1.8, e))
+    draw_figure(cv, 380, 905, 0.38, al, fp, heart=t > turn)                                   # Tanzan, calm
+    draw_figure(cv, 720, 905, 0.38, al, fp)                                                   # Ekido
+    rage = float(sm(a + 0.8, a + 1.6, t) * (1 - sm(turn, turn + 1.0, t)))                     # his outburst: jagged strokes
+    for k in range(9):
+        ph = (t * 1.6 + k / 9) % 1; ang = -math.pi / 2 + (k - 4) * 0.28
+        r0 = 95 + 60 * ph; zig = [(720 + (r0 + 9 * j) * math.cos(ang) + (7 if j % 2 else -7) * math.sin(ang),
+                                   850 + (r0 + 9 * j) * math.sin(ang) * 0.8) for j in range(5)]
+        stroke(cv["thin"], zig, 0.85 * al * rage * (1 - ph), 3)
+    g = float(sm(ghost_t - 0.2, ghost_t + 1.2, t))                                             # "are you still carrying her?"
+    if g > 0: memory(cv, 735, 805, 0.8, al * g)
+
+# ---------- "you, today": the same lesson in a modern life ----------
+SPIKES = np.array([[math.cos(q) * (1.0 if k % 2 == 0 else 0.62), math.sin(q) * (0.72 if k % 2 == 0 else 0.45)]
+                   for k, q in enumerate(np.linspace(0, 2 * np.pi, 19)[:-1])])
+def sharp(cv, x, y, s, al):
+    """a jagged speech bubble with a red scribble inside: one sharp remark."""
+    if al <= 0: return
+    pts = SPIKES * 70 * s + [x, y]
+    fill(cv["red"], SPIKES * 52 * s + [x, y], 0.25 * al)
+    stroke(cv["line"], np.vstack([pts, pts[:1]]), al, max(2, 4 * s))
+    stroke(cv["red"], [(x - 34 * s, y - 4 * s), (x - 18 * s, y - 16 * s), (x - 4 * s, y + 6 * s), (x + 12 * s, y - 14 * s), (x + 30 * s, y + 2 * s)], al, max(2, 5 * s))
+
+def person_sit(cv, x, y, s, al, slump=0.0, d=1, desk=True):
+    """a modern person on a chair (at a desk with a laptop if desk), side view facing d (+1 right), feet at (x, y)."""
+    if al <= 0: return
+    T = lambda pts: np.array([[x + d * px * s, y + py * s] for px, py in pts])
+    lean = 10 * slump
+    stroke(cv["line"], T([(-34, -62), (12, -62)]), al, max(2, 4 * s))                                  # chair
+    stroke(cv["line"], T([(-34, -62), (-40, -140)]), al, max(2, 4 * s))
+    for cx_ in (-30, 8): stroke(cv["line"], T([(cx_, -62), (cx_, 0)]), al, max(2, 3 * s))
+    fill(cv["line"], T([(-24, -66), (10, -66), (8 + lean, -128), (-18 + lean, -132)]), al)           # body
+    fill(cv["line"], T([(-20, -78), (36, -78), (36, -64), (-20, -64)]), al)                            # thighs
+    fill(cv["line"], T([(26, -74), (37, -74), (39, -2), (28, -2)]), al)                                # shins
+    stroke(cv["line"], T([(28, -2), (46, -2)]), al, max(2, 5 * s))
+    h = T([(-2 + lean * 1.4, -150 + 6 * slump)])[0]
+    cv2.circle(cv["line"], (int(h[0] * 4), int(h[1] * 4)), int(17 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    stroke(cv["line"], T([(0 + lean, -122), (34, -98), (62, -102)]), al, max(2, 6 * s))               # arm on the table
+    if not desk: return
+    stroke(cv["line"], T([(52, -104), (190, -104)]), al, max(2, 6 * s))                                # desk
+    stroke(cv["line"], T([(180, -104), (180, 0)]), al, max(2, 5 * s))
+    stroke(cv["line"], T([(72, -106), (126, -106)]), al, max(2, 4 * s))                                # laptop
+    stroke(cv["line"], T([(126, -106), (110, -152)]), al, max(2, 4 * s))
+
+def person_stand(cv, x, y, s, d, al):
+    """a modern person standing, facing d (-1 = left), one arm out as they speak."""
+    if al <= 0: return
+    T = lambda pts: np.array([[x + d * px * s, y + py * s] for px, py in pts])
+    fill(cv["line"], T([(-15, -136), (15, -136), (17, -62), (-17, -62)]), al)
+    for k in (-1, 1): stroke(cv["line"], T([(8 * k, -64), (9 * k, -2)]), al, max(2, 7 * s))
+    h = T([(0, -156)])[0]
+    cv2.circle(cv["line"], (int(h[0] * 4), int(h[1] * 4)), int(17 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    stroke(cv["line"], T([(10, -126), (34, -108), (52, -116)]), al, max(2, 6 * s))
+
+def sc_today_desk(t, al, cv, a, b):
+    """an office: a remark flies from a colleague (right) to a person at a desk (left), then lands in their head."""
+    e = t - a; sc = scene("today_desk")
+    hit = line_t(sc.get("hit", sc["at"] + 1)) + 0.4; gone = line_t(sc.get("gone", sc["at"] + 2))
+    stroke(cv["line"], [(40, 1120), (1040, 1120)], al, 5, 3, float(sm(0, 0.8, e)))
+    stroke(cv["thin"], [(620, 520), (960, 520), (960, 760), (620, 760), (620, 520)], 0.5 * al, 3, None, float(sm(0.2, 1.4, e)))  # office window
+    stroke(cv["thin"], [(790, 520), (790, 760)], 0.5 * al, 2)
+    person_sit(cv, 250, 1120, 1.7, al, slump=float(sm(hit + 0.3, hit + 1.5, t)))
+    person_stand(cv, 840, 1120, 1.7, -1, al * float(sm(0.3, 1.0, e)) * (1 - float(sm(gone, gone + 1.2, t))))
+    fly = float(sm(hit - 0.2, hit + 0.8, t)); hx, hy = 250 + 2 * 1.7, 1120 - 150 * 1.7
+    if 0 < fly < 1 or t < hit:                                                   # the remark flies across...
+        if t > hit - 0.6:
+            sx = 790 + (hx + 40 - 790) * fly; sy = 860 - 40 * math.sin(math.pi * fly) + (hy - 860) * fly * 0.3
+            sharp(cv, sx, sy, 1.0 - 0.4 * fly, al * float(sm(hit - 0.6, hit - 0.2, t)))
+    if fly >= 1 or t > hit + 0.8:                                                # ...and stays with them
+        memory(cv, hx + 20, hy - 10, 0.8, al * float(sm(hit + 0.6, hit + 1.2, t)), "words")
+
+from fonts import font as _font
+_TXT = {}
+def text_mask(txt, size):
+    """ink text (Libre Baskerville italic) as a float mask, cached."""
+    k = (txt, size)
+    if k not in _TXT:
+        f = _font("semibold-italic", size); x0, y0, x1, y1 = f.getbbox(txt)
+        im = Image.new("L", (x1 - x0 + 4, y1 - y0 + 4), 0); ImageDraw.Draw(im).text((2 - x0, 2 - y0), txt, font=f, fill=255)
+        _TXT[k] = np.asarray(im)
+    return _TXT[k]
+def put_text(canvas, txt, cx, cy, size, al):
+    m = text_mask(txt, size); h, w = m.shape; x0, y0 = int(cx - w / 2), int(cy - h / 2)
+    if al <= 0 or x0 < 0 or y0 < 0 or x0 + w > W or y0 + h > H: return
+    np.maximum(canvas[y0:y0 + h, x0:x0 + w], (m * min(al, 1)).astype(np.uint8), out=canvas[y0:y0 + h, x0:x0 + w])
+
+def speech(cv, x, y, s, al, txt=None, tail=(0, 1), jag=False):
+    """a speech bubble centred at (x, y), sized to its text; tail points toward the speaker (dx, dy); jag = an outburst."""
+    if al <= 0: return
+    size = int(44 * s)
+    tw = text_mask(txt, size).shape[1] if txt and txt != "..." else 90 * s
+    rx, ry = tw / 2 + 30 * s, 46 * s
+    if jag:
+        q = np.linspace(0, 2 * np.pi, 29)[:-1]; r = np.where(np.arange(28) % 2 == 0, 1.32, 1.0)
+        pts = np.stack([x + rx * r * np.cos(q), y + ry * r * np.sin(q)], 1)
+    else: pts = np.stack([x + rx * np.cos(ANG), y + ry * np.sin(ANG)], 1)
+    stroke(cv["line"], np.vstack([pts, pts[:1]]), al, max(2, 4 * s))
+    tx, ty = tail; base = np.array([x + 0.4 * rx * tx, y + ry * ty * (1.25 if jag else 0.95)])
+    stroke(cv["line"], [base - [12 * s, 0], base + [24 * s * tx, 28 * s * ty], base + [12 * s, 0]], al, max(2, 4 * s))
+    if txt == "...":
+        for k in (-1, 0, 1): cv2.circle(cv["line"], (int((x + 26 * k * s) * 4), int(y * 4)), int(6 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    elif txt: put_text(cv["red" if jag else "line"], txt, x, y, size, al)
+
+def coffee_cup(cv, x, y, s, level, over, al):
+    """a café cup on the table (base at y): fills with coffee (gold), then overflows onto the table."""
+    body = np.array([(-34, -70), (-28, -6), (28, -6), (34, -70)], np.float64)
+    if level > 0.01:
+        top = -6 - 62 * min(level, 1)
+        poly = np.array([(-30 + 4 * (1 - min(level, 1)), top), (-28, -6), (28, -6), (30 - 4 * (1 - min(level, 1)), top)])
+        m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(poly * s + [x, y]).astype(np.int32)], 255)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 1.5).astype(np.float32) / 255, 0.7 * al)
+    if over > 0:
+        m = np.zeros((H, W), np.uint8)
+        for sx in (-1, 1):
+            k = float(sm(0, 0.4, over)); cv2.line(m, (int(x + sx * 37 * s), int(y - 70 * s)), (int(x + sx * (37 - 6 * k) * s), int(y - 70 * s + 64 * s * k)), 255, max(2, int(7 * s)), cv2.LINE_AA)
+        rx = (40 + 150 * over) * s
+        cv2.ellipse(m, (int(x), int(y - 3)), (int(rx), int(8 + 10 * over)), 0, 0, 360, 255, -1, cv2.LINE_AA)
+        k2 = float(sm(0.4, 1.0, over)); ex = x + rx                                                 # and drips off the table edge
+        if k2 > 0: cv2.line(m, (int(ex - 4), int(y)), (int(ex - 2), int(y + 160 * k2)), 255, max(2, int(6 * s)), cv2.LINE_AA)
+        cv2.ellipse(m, (int(x), int(y - 70 * s)), (int(36 * s), int(8 * s)), 0, 0, 360, 255, -1, cv2.LINE_AA)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 2).astype(np.float32) / 255, 0.85 * al)
+        stroke(cv["thin"], np.stack([x + rx * np.cos(ANG), y - 3 + (8 + 10 * over) * np.sin(ANG)], 1), 0.7 * al, 2)
+    stroke(cv["line"], body * s + [x, y], al, max(2, 5 * s))
+    stroke(cv["line"], np.stack([x + 34 * s * np.cos(ANG), y - 70 * s + 7 * s * np.sin(ANG)], 1), al, max(2, 4 * s))
+    stroke(cv["line"], curve((30, -58), (52, -52), (50, -26), (29, -20), n=20) * s + [x, y], al, max(2, 5 * s))
+    stroke(cv["line"], [(x - 50 * s, y), (x + 50 * s, y)], al, max(2, 4 * s))
+
+def sc_today_cafe(t, al, cv, a, b):
+    """you ask a friend for advice, then answer every reply with "...but" - each "but" pours into your cup until it overflows."""
+    e = t - a; sc = scene("today_cafe")
+    ask = line_t(sc.get("ask", sc["at"] + 1)); b1 = line_t(sc.get("buts", sc["at"] + 2)); b2 = line_t(sc.get("buts", sc["at"] + 2) + 1)
+    buts = sc.get("but_words", ["Yeah, but...", "I know, but...", "No, but..."])
+    stroke(cv["line"], [(40, 1120), (1040, 1120)], al, 5, 3, float(sm(-1.0, 0.8, e)))
+    stroke(cv["thin"], np.stack([880 + 46 * np.cos(ANG), 470 + 46 * np.sin(ANG)], 1), 0.5 * al, 3)   # café lamp
+    stroke(cv["thin"], [(880, 300), (880, 424)], 0.5 * al, 2)
+    S_ = 2.4; TY = 1120 - 104 * S_                                                              # bigger: people fill the frame
+    stroke(cv["line"], [(380, TY), (700, TY)], al, 8, 6)                                          # round table
+    stroke(cv["line"], [(540, TY), (540, 1118)], al, 7); stroke(cv["line"], [(460, 1118), (620, 1118)], al, 7)
+    person_sit(cv, 230, 1120, S_, al, d=1, desk=False)                                            # the friend (left)
+    person_sit(cv, 850, 1120, S_, al, d=-1, desk=False, slump=-0.3)                               # you (right)
+    bl = sc.get("buts", sc["at"] + 2)                                                             # each bubble pops as the voice says "...but"
+    times = [w["t"] - 0.35 for w in WORDS if w["line"] in (bl, bl + 1) and w["w"].lower().startswith("but")][:3] or [b1 + 0.2, b2 + 0.1, b2 + 1.0]
+    fill_ = sum(float(sm(tb + 0.6, tb + 1.0, t)) for tb in times) / len(times)
+    over = float(sm(times[-1] + 1.0, times[-1] + 2.0, t))
+    coffee_cup(cv, 630, TY, 1.4, 0.15 + 0.85 * fill_, over, al)                                   # your cup
+    coffee_cup(cv, 450, TY, 1.4, 0.5, 0, al)
+    speech(cv, 720, 560, 1.0, al * float(sm(ask - 0.1, ask + 0.3, t) * (1 - sm(min(ask + 2.6, times[0] - 0.9), min(ask + 3.0, times[0] - 0.6), t))), "What do I do?", (0.6, 1))
+    for k, tb in enumerate(times):                                                                # the friend starts, you cut in
+        f0 = tb - 0.9
+        speech(cv, 260, 600, 1.0, al * float(sm(f0, f0 + 0.2, t) * (1 - sm(tb - 0.05, tb + 0.15, t))), "...", (-0.4, 1))
+        u = float(sm(tb + 0.55, tb + 1.1, t))                                                     # each "but" drops into your cup
+        if t > tb - 0.1 and u < 1:
+            bx = 760 + (630 - 760) * u; by = 620 + (TY - 110 - 620) * u
+            speech(cv, bx, by, 1.0 - 0.8 * u, al * float(sm(tb - 0.1, tb + 0.1, t)) * (1 - u), buts[k % len(buts)], (0.4, 1), jag=True)
+
+def sc_today_night(t, al, cv, a, b):
+    """2 a.m.: lying in bed, phone glowing, the remark still in a thought bubble."""
+    e = t - a
+    stroke(cv["line"], [(120, 1050), (960, 1050)], al, 6, 4, float(sm(-0.4, 0.8, e)))            # bed
+    stroke(cv["line"], [(140, 1110), (140, 880)], al, 6)
+    stroke(cv["line"], [(940, 1110), (940, 990)], al, 6)
+    stroke(cv["line"], np.stack([250 + 80 * np.cos(ANG), 985 + 22 * np.sin(ANG)], 1), al, 4)     # pillow
+    cv2.circle(cv["line"], (262 * 4, 950 * 4), 26 * 4, int(255 * al), -1, cv2.LINE_AA, 2)        # head, awake
+    blanket = curve((290, 1000), (420, 950), (620, 960), (800, 975), (930, 1000), n=80)
+    fill(cv["thin"], np.vstack([blanket, [[930, 1050], [290, 1050]]]), 0.35 * al)
+    stroke(cv["line"], blanket, al, 5, 4)
+    ph = np.array([[316, 930], [350, 916], [356, 930], [322, 944]], np.float64)                  # phone, glowing
+    fill(cv["line"], ph, al)
+    gold_add(cv, PHONE_GLOW, 0.5 * al * (0.85 + 0.15 * math.sin(t * 3)))
+    stroke(cv["thin"], [(700, 360), (940, 360), (940, 640), (700, 640), (700, 360)], 0.6 * al, 3)  # window, night
+    stroke(cv["thin"], [(820, 360), (820, 640)], 0.6 * al, 2); stroke(cv["thin"], [(700, 500), (940, 500)], 0.6 * al, 2)
+    cv2.circle(cv["thin"], (880 * 4, 430 * 4), 34 * 4, int(255 * 0.6 * al), 3, cv2.LINE_AA, 2)
+    memory(cv, 300, 900, 0.85, al, "words")
+
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+PHONE_GLOW = np.exp(-(((_xx - 336) / 90) ** 2 + ((_yy - 930) / 70) ** 2)).astype(np.float32); del _yy, _xx
+
+PETALS = np.random.default_rng(SEED + 3).random((40, 4))
+def sc_letgo(t, al, cv, a, b):
+    e = t - a; sc = scene("letgo"); d0 = line_t(sc.get("release", sc["at"] + 1)) - 0.2
+    draw_figure(cv, 540, 880, 0.6, al, 1.0, heart=False)
+    rel = float(sm(d0, d0 + 2.5, t))
+    if rel < 1: memory(cv, 565, 750, 0.72, al * (1 - rel), sc.get("memory", "woman"))                                     # what he still carries
+    for k, (px, py, sp, ph) in enumerate(PETALS):                                             # ...dissolves into petals, rising
+        k_ = (t - d0) - px * 0.8
+        if 0 < k_ < 4.5:
+            x = 490 + 150 * px + 40 * math.sin(k_ * 1.5 + ph * 6); y = 570 + 90 * py - (45 + 60 * sp) * k_
+            cv2.ellipse(cv["red"], (int(x * 4), int(y * 4)), (int(7 * 4), int(4 * 4)), (k_ * 90 + ph * 360) % 360, 0, 360,
+                        int(255 * al * 0.8 * sm(0, 0.4, k_) * (1 - sm(2.8, 4.5, k_))), -1, cv2.LINE_AA, 2)
+    if rel > 0.6: gold_add(cv, LIGHT_FIG, 0.14 * al * float(sm(0.6, 1.0, rel)))
+
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+LIGHT_FIG = np.exp(-(((_xx - 540) / 300) ** 2 + ((_yy - 860) / 300) ** 2)).astype(np.float32); del _yy, _xx
+
+KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
+         "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
+         "temple": sc_temple, "letgo": sc_letgo,
+         "today_desk": sc_today_desk, "today_night": sc_today_night, "today_cafe": sc_today_cafe}
+CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
 def render(f):
     t = f / FPS; z = 1 + 0.04 * t / DUR
@@ -268,7 +594,8 @@ def render(f):
     if t > B3 - 0.3:                                                         # close: ensō around the bowl + red dot
         enso(cv["A"], t, 345, 44, math.radians(215), math.radians(330), float(sm(B3 - 0.1, B3 + 2.2, t)), 1.0, 4.1)
         dr = 11 * sm(B3 + 0.6, B3 + 1.0, t)
-        cv2.circle(cv["red"], (int(CUP[0] * 4), int((CUP[1] + 120) * 4)), int(dr * 4), 255, -1, cv2.LINE_AA, 2)
+        dot = CLOSE_DOT.get(SCENES[-1]["kind"], CLOSE_DOT["empty"])
+        cv2.circle(cv["red"], (int(dot[0] * 4), int(dot[1] * 4)), int(dr * 4), 255, -1, cv2.LINE_AA, 2)
     # camera: a slow push-in, applied to every layer
     M = np.float32([[z, 0, C[0] * (1 - z)], [0, z, C[1] * (1 - z)]])
     for k in ("thin", "line", "red"): cv[k] = cv2.warpAffine(cv[k], M, (W, H))
