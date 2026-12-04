@@ -1,0 +1,159 @@
+{
+ "id": "012_muddy_road",
+ "format": "story",
+ "lines": [
+  {
+   "say": "Two monks walked a muddy road, in heavy rain.",
+   "gap": 0.8
+  },
+  {
+   "say": "Around a bend, they met a young woman in a silk kimono...",
+   "gap": 0.3
+  },
+  {
+   "say": "who could not get across the mud.",
+   "gap": 0.8
+  },
+  {
+   "say": "Tanzan lifted her in his arms, and carried her over.",
+   "gap": 1.0
+  },
+  {
+   "say": "Ekido, the other monk, did not say a word, for hours.",
+   "gap": 0.8
+  },
+  {
+   "say": "That night, at the temple, he could not hold it in.",
+   "gap": 0.5
+  },
+  {
+   "say": "We monks don't go near women! Why did you do that?",
+   "cap": "\"We monks don't go near women! Why did you do that?\"",
+   "gap": 1.2
+  },
+  {
+   "say": "I left her back there, said Tanzan.",
+   "cap": "\"I left her back there,\" said Tanzan.",
+   "gap": 0.6
+  },
+  {
+   "say": "Are you still carrying her?",
+   "cap": "\"Are you still carrying her?\"",
+   "gap": 1.0
+  },
+  {
+   "say": "One monk carried her for a minute. The other, for hours.",
+   "gap": 1.0
+  },
+  {
+   "say": "For you, maybe it's one sharp comment from this morning.",
+   "gap": 0.7
+  },
+  {
+   "say": "It lasted ten seconds. You've replayed it all day.",
+   "gap": 0.7
+  },
+  {
+   "say": "In the shower. In traffic. In bed, at 2 a.m.",
+   "gap": 0.7
+  },
+  {
+   "say": "They put it down hours ago.",
+   "gap": 1.0
+  },
+  {
+   "say": "Are you still carrying it?",
+   "gap": 1.4
+  },
+  {
+   "say": "Maybe it's time to set it down.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 14,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "rain_road"
+  },
+  {
+   "at": 1,
+   "kind": "crossing"
+  },
+  {
+   "at": 3,
+   "kind": "carry"
+  },
+  {
+   "at": 4,
+   "kind": "walk_on"
+  },
+  {
+   "at": 5,
+   "kind": "temple"
+  },
+  {
+   "at": 10,
+   "kind": "today_desk",
+   "hit": 10,
+   "hit_word": "comment",
+   "gone": 11,
+   "remark": "Is this your best?"
+  },
+  {
+   "at": 12,
+   "kind": "today_night",
+   "split": 13
+  },
+  {
+   "at": 14,
+   "kind": "letgo",
+   "memory": "words",
+   "release": 15
+  }
+ ],
+ "cover": {
+  "title": "Are you still\ncarrying her?"
+ },
+ "sources": [
+  {
+   "claim": "'Muddy Road', story 14 of the 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): Tanzan and Ekido travel a muddy road in heavy rain; Tanzan carries a girl in a silk kimono over the mud; that night at a lodging temple Ekido says monks don't go near females and asks why he did it; Tanzan answers 'I left the girl there. Are you still carrying her?'",
+   "url": "https://archive.org/stream/ZenFleshZenBones/zen_djvu.txt",
+   "fetched": "2026-12-05"
+  },
+  {
+   "claim": "101 Zen Stories is a 1919 compilation of Zen koans",
+   "url": "https://en.wikipedia.org/wiki/101_Zen_Stories",
+   "fetched": "2026-12-05"
+  }
+ ],
+ "math": [
+  {
+   "expr": "101",
+   "expect": "101",
+   "note": "the collection's title, 101 Zen Stories (Internet Archive text)"
+  },
+  {
+   "expr": "14",
+   "expect": "14",
+   "note": "'Muddy Road' is story number 14 in the Internet Archive text"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-07T14:00:00+05:30",
+  "instagram_caption": "Two monks. A muddy road. A woman who could not get across. 🌧️\n\nOne monk carried her over and put her down. The other carried her in his mind all day.\n\nThis is \"Muddy Road\", story 14 of the classic 101 Zen Stories, told of the monks Tanzan and Ekido. And most of us are Ekido more often than we think: one sharp comment, replayed for hours.\n\nWhat are you still carrying that you could set down today?\n\n#thecosmicpause #zenstories #lettinggo #wisdom #mindfulness",
+  "youtube_title": "Are You Still Carrying Her? A Zen Story 🌧️",
+  "youtube_description": "Two monks, Tanzan and Ekido, walk a muddy road in the rain. Tanzan carries a young woman across the mud and sets her down. Hours later Ekido bursts out: monks don't go near women, why did you do that? \"I left her back there,\" says Tanzan. \"Are you still carrying her?\" Then the same story, today: one sharp comment, replayed all day. A retelling of \"Muddy Road\", story 14 of the 101 Zen Stories.\n\nSources:\n• 101 Zen Stories, \"Muddy Road\" (Nyogen Senzaki and Paul Reps), text at the Internet Archive\n• Wikipedia, \"101 Zen Stories\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #lettinggo #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "muddy road",
+   "Tanzan",
+   "letting go",
+   "zen",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}

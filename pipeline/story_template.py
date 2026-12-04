@@ -24,7 +24,9 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
   today_cafe  "you, today": asking a friend for advice and cutting in with "...but"; each "but" bubble fills your
              coffee cup to the brim, then the friend's advice falls as golden drops and spills over: nothing more fits. options: "ask" line (default at+1), "buts" line (default at+2; the 2nd and 3rd
              come on the next line), "but_words" (3 short texts)
-  today_night 2 a.m.: lying awake in bed, phone glowing, the remark still in the thought bubble
+  today_night the remark follows them: shower, traffic, then awake in bed at 2 a.m. (shots change on the words
+             "traffic" and "bed" of its line); from "split" (default at+1) the one who said it sleeps peacefully above
+  today_desk options: "remark" (the words, default "Is this your best?"), "hit_word" (default "comment")
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -286,15 +288,34 @@ def woman(cv, x, y, s, al, rot=0.0, umbrella=True, ink="line"):
         stroke(cv[ink], [top + [0, -26 * s], T([(10, -50)])[0]], al, max(2, 3 * s))
 
 def memory(cv, x, y, s, al, content="woman"):
-    """a thought bubble over a head at (x, y) holding what is still on the mind: "woman" (red umbrella) or "words" (a sharp remark)."""
+    """a thought bubble over a head at (x, y) holding what is still on the mind: "woman" (red umbrella) or "words" (the remark)."""
     if al <= 0: return
-    cy = y - 150 * s
-    stroke(cv["thin"], np.stack([x + 120 * s * np.cos(ANG), cy + 105 * s * np.sin(ANG)], 1), 0.8 * al, 3)
+    cy = y - 150 * s; rx = 120 * s
+    if content == "words":
+        ws = 0.75 * s; rx = max(rx, (text_mask(REMARK(), int(44 * ws)).shape[1] / 2 + 30 * ws) * 1.32 + 24 * s)
+    stroke(cv["thin"], np.stack([x + rx * np.cos(ANG), cy + 105 * s * np.sin(ANG)], 1), 0.8 * al, 3)
     for k, r in ((0, 16), (1, 10)):
         c = (x - 30 * s - 22 * k * s, y - 30 * s + 26 * k * s)
         stroke(cv["thin"], np.stack([c[0] + r * s * np.cos(ANG), c[1] + r * s * np.sin(ANG)], 1), 0.8 * al, 3)
-    if content == "words": sharp(cv, x, cy, 0.85 * s, al)
+    if content == "words": speech(cv, x, cy, 0.75 * s, al, REMARK(), None, jag=True)
     else: woman(cv, x, cy + 70 * s, 1.15 * s, al, ink="thin")
+
+def REMARK():
+    """the sharp remark in the "you, today" scenes (option "remark" on today_desk)."""
+    sc = next((x for x in SCENES if x["kind"] == "today_desk"), {})
+    return sc.get("remark", "Is this your best?")
+
+def word_t(line, prefix, default=None):
+    """when the voice says the first word of `line` starting with `prefix` (falls back to the line start)."""
+    for w in WORDS:
+        if w["line"] == line and w["w"].lower().strip('"\'.,!?').startswith(prefix): return w["t"]
+    return line_t(line) if default is None else default
+
+def eye(cv, hx, hy, s, d, open_=True):
+    """a face for the round ink heads: an open eye (a paper-coloured dot) or a closed one (a small curve)."""
+    ex, ey = hx + d * 7 * s, hy - 3 * s
+    if open_: cv2.circle(cv["line"], (int(ex * 4), int(ey * 4)), int(3.6 * s * 4), 0, -1, cv2.LINE_AA, 2)
+    else: cv2.ellipse(cv["line"], (int(ex * 4), int(ey * 4)), (int(5 * s * 4), int(3 * s * 4)), 0, 10, 170, 0, max(1, int(2.2 * s)), cv2.LINE_AA, 2)
 
 def rain(cv, t, al, n=90):
     for k in range(n):
@@ -420,6 +441,7 @@ def person_sit(cv, x, y, s, al, slump=0.0, d=1, desk=True):
     stroke(cv["line"], T([(28, -2), (46, -2)]), al, max(2, 5 * s))
     h = T([(-2 + lean * 1.4, -150 + 6 * slump)])[0]
     cv2.circle(cv["line"], (int(h[0] * 4), int(h[1] * 4)), int(17 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    eye(cv, h[0], h[1], s, d)
     stroke(cv["line"], T([(0 + lean, -122), (34, -98), (62, -102)]), al, max(2, 6 * s))               # arm on the table
     if not desk: return
     stroke(cv["line"], T([(52, -104), (190, -104)]), al, max(2, 6 * s))                                # desk
@@ -435,24 +457,25 @@ def person_stand(cv, x, y, s, d, al):
     for k in (-1, 1): stroke(cv["line"], T([(8 * k, -64), (9 * k, -2)]), al, max(2, 7 * s))
     h = T([(0, -156)])[0]
     cv2.circle(cv["line"], (int(h[0] * 4), int(h[1] * 4)), int(17 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    eye(cv, h[0], h[1], s, d)
     stroke(cv["line"], T([(10, -126), (34, -108), (52, -116)]), al, max(2, 6 * s))
 
 def sc_today_desk(t, al, cv, a, b):
-    """an office: a remark flies from a colleague (right) to a person at a desk (left), then lands in their head."""
-    e = t - a; sc = scene("today_desk")
-    hit = line_t(sc.get("hit", sc["at"] + 1)) + 0.4; gone = line_t(sc.get("gone", sc["at"] + 2))
-    stroke(cv["line"], [(40, 1120), (1040, 1120)], al, 5, 3, float(sm(0, 0.8, e)))
-    stroke(cv["thin"], [(620, 520), (960, 520), (960, 760), (620, 760), (620, 520)], 0.5 * al, 3, None, float(sm(0.2, 1.4, e)))  # office window
-    stroke(cv["thin"], [(790, 520), (790, 760)], 0.5 * al, 2)
-    person_sit(cv, 250, 1120, 1.7, al, slump=float(sm(hit + 0.3, hit + 1.5, t)))
-    person_stand(cv, 840, 1120, 1.7, -1, al * float(sm(0.3, 1.0, e)) * (1 - float(sm(gone, gone + 1.2, t))))
-    fly = float(sm(hit - 0.2, hit + 0.8, t)); hx, hy = 250 + 2 * 1.7, 1120 - 150 * 1.7
-    if 0 < fly < 1 or t < hit:                                                   # the remark flies across...
-        if t > hit - 0.6:
-            sx = 790 + (hx + 40 - 790) * fly; sy = 860 - 40 * math.sin(math.pi * fly) + (hy - 860) * fly * 0.3
-            sharp(cv, sx, sy, 1.0 - 0.4 * fly, al * float(sm(hit - 0.6, hit - 0.2, t)))
-    if fly >= 1 or t > hit + 0.8:                                                # ...and stays with them
-        memory(cv, hx + 20, hy - 10, 0.8, al * float(sm(hit + 0.6, hit + 1.2, t)), "words")
+    """an office: a colleague's remark (real words) flies to the person at the desk, then stays in a thought bubble."""
+    e = t - a; sc = scene("today_desk"); hl = sc.get("hit", sc["at"] + 1)
+    hit = word_t(hl, sc.get("hit_word", "comment")) + 0.2; gone = line_t(sc.get("gone", sc["at"] + 2))
+    say = hit - 1.4                                                                # the colleague says it, then it flies
+    stroke(cv["line"], [(40, 1120), (1040, 1120)], al, 5, 3, float(sm(-1.0, 0.8, e)))
+    stroke(cv["thin"], [(620, 470), (960, 470), (960, 710), (620, 710), (620, 470)], 0.5 * al, 3, None, float(sm(-0.6, 1.0, e)))  # office window
+    stroke(cv["thin"], [(790, 470), (790, 710)], 0.5 * al, 2)
+    person_sit(cv, 230, 1120, 2.0, al, slump=float(sm(hit + 0.3, hit + 1.5, t)))
+    person_stand(cv, 860, 1120, 2.0, -1, al * float(sm(-0.6, 0.4, e)) * (1 - float(sm(gone, gone + 1.2, t))))
+    fly = float(sm(hit - 0.2, hit + 0.8, t)); hx, hy = 230 + 2 * 2.0, 1120 - 150 * 2.0
+    if say - 0.2 < t and fly < 1:                                                  # the remark: spoken, then flying across
+        sx = 690 + (hx + 120 - 690) * fly; sy = 700 - 60 * math.sin(math.pi * fly) + (hy - 190 - 700) * fly
+        speech(cv, sx, sy, 1.0 - 0.25 * fly, al * float(sm(say - 0.2, say + 0.1, t)) * (1 - float(sm(0.8, 1.0, fly))), REMARK(), (0.6, 1) if fly < 0.05 else None, jag=True)
+    if t > hit + 0.5:                                                              # ...and stays with them
+        memory(cv, hx + 20, hy - 10, 0.9, al * float(sm(hit + 0.5, hit + 1.0, t)), "words")
 
 from fonts import font as _font
 _TXT = {}
@@ -480,8 +503,9 @@ def speech(cv, x, y, s, al, txt=None, tail=(0, 1), jag=False):
         pts = np.stack([x + rx * r * np.cos(q), y + ry * r * np.sin(q)], 1)
     else: pts = np.stack([x + rx * np.cos(ANG), y + ry * np.sin(ANG)], 1)
     stroke(cv["line"], np.vstack([pts, pts[:1]]), al, max(2, 4 * s))
-    tx, ty = tail; base = np.array([x + 0.4 * rx * tx, y + ry * ty * (1.25 if jag else 0.95)])
-    stroke(cv["line"], [base - [12 * s, 0], base + [24 * s * tx, 28 * s * ty], base + [12 * s, 0]], al, max(2, 4 * s))
+    if tail is not None:
+        tx, ty = tail; base = np.array([x + 0.4 * rx * tx, y + ry * ty * (1.25 if jag else 0.95)])
+        stroke(cv["line"], [base - [12 * s, 0], base + [24 * s * tx, 28 * s * ty], base + [12 * s, 0]], al, max(2, 4 * s))
     if txt == "...":
         for k in (-1, 0, 1): cv2.circle(cv["line"], (int((x + 26 * k * s) * 4), int(y * 4)), int(6 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
     elif txt: put_text(cv["red" if jag else "line"], txt, x, y, size, al)
@@ -548,24 +572,76 @@ def sc_today_cafe(t, al, cv, a, b):
             bx = 760 + (630 - 760) * u; by = 620 + (TY - 110 - 620) * u
             speech(cv, bx, by, 1.0 - 0.8 * u, al * float(sm(tb - 0.1, tb + 0.1, t)) * (1 - u), buts[k % len(buts)], (0.4, 1), jag=True)
 
-def sc_today_night(t, al, cv, a, b):
-    """2 a.m.: lying in bed, phone glowing, the remark still in a thought bubble."""
-    e = t - a
-    stroke(cv["line"], [(120, 1050), (960, 1050)], al, 6, 4, float(sm(-0.4, 0.8, e)))            # bed
-    stroke(cv["line"], [(140, 1110), (140, 880)], al, 6)
-    stroke(cv["line"], [(940, 1110), (940, 990)], al, 6)
-    stroke(cv["line"], np.stack([250 + 80 * np.cos(ANG), 985 + 22 * np.sin(ANG)], 1), al, 4)     # pillow
-    cv2.circle(cv["line"], (262 * 4, 950 * 4), 26 * 4, int(255 * al), -1, cv2.LINE_AA, 2)        # head, awake
-    blanket = curve((290, 1000), (420, 950), (620, 960), (800, 975), (930, 1000), n=80)
-    fill(cv["thin"], np.vstack([blanket, [[930, 1050], [290, 1050]]]), 0.35 * al)
+def bed(cv, t, al, dy=0.0, awake=True):
+    """a bed, side view, someone lying in it: awake with a glowing phone, or asleep with a closed eye and drifting z's."""
+    if al <= 0: return
+    Y = lambda v: v + dy
+    stroke(cv["line"], [(120, Y(1050)), (960, Y(1050))], al, 6, 4)
+    stroke(cv["line"], [(140, Y(1110)), (140, Y(880))], al, 6); stroke(cv["line"], [(940, Y(1110)), (940, Y(990))], al, 6)
+    stroke(cv["line"], np.stack([250 + 80 * np.cos(ANG), Y(985) + 22 * np.sin(ANG)], 1), al, 4)       # pillow
+    cv2.circle(cv["line"], (262 * 4, int(Y(950) * 4)), 26 * 4, int(255 * al), -1, cv2.LINE_AA, 2)    # head
+    eye(cv, 262, Y(950), 1.5, 1, awake)
+    blanket = curve((290, Y(1000)), (420, Y(950)), (620, Y(960)), (800, Y(975)), (930, Y(1000)), n=80)
+    fill(cv["thin"], np.vstack([blanket, [[930, Y(1050)], [290, Y(1050)]]]), 0.35 * al)
     stroke(cv["line"], blanket, al, 5, 4)
-    ph = np.array([[316, 930], [350, 916], [356, 930], [322, 944]], np.float64)                  # phone, glowing
-    fill(cv["line"], ph, al)
-    gold_add(cv, PHONE_GLOW, 0.5 * al * (0.85 + 0.15 * math.sin(t * 3)))
-    stroke(cv["thin"], [(700, 360), (940, 360), (940, 640), (700, 640), (700, 360)], 0.6 * al, 3)  # window, night
-    stroke(cv["thin"], [(820, 360), (820, 640)], 0.6 * al, 2); stroke(cv["thin"], [(700, 500), (940, 500)], 0.6 * al, 2)
-    cv2.circle(cv["thin"], (880 * 4, 430 * 4), 34 * 4, int(255 * 0.6 * al), 3, cv2.LINE_AA, 2)
-    memory(cv, 300, 900, 0.85, al, "words")
+    if awake:
+        fill(cv["line"], np.array([[316, Y(930)], [350, Y(916)], [356, Y(930)], [322, Y(944)]]), al)   # phone, glowing
+        gold_add(cv, np.roll(PHONE_GLOW, int(dy), axis=0), 0.5 * al * (0.85 + 0.15 * math.sin(t * 3)))
+    else:
+        for k in range(3):                                                                            # z z z
+            u = (t * 0.35 + k / 3) % 1
+            put_text(cv["thin"], "z", 320 + 50 * u + 14 * k, Y(900) - 110 * u, 34 + 10 * k, al * float(sm(0, 0.2, u) * (1 - sm(0.7, 1, u))))
+
+def shower(cv, t, al):
+    stroke(cv["line"], [(40, 1120), (1040, 1120)], al, 5, 3)
+    for k in range(4): stroke(cv["thin"], [(760, 300 + 200 * k), (1040, 300 + 200 * k)], 0.35 * al, 2)  # tiles
+    stroke(cv["thin"], [(760, 300), (760, 1120)], 0.35 * al, 2)
+    stroke(cv["line"], [(840, 300), (840, 420), (650, 450)], al, 6)                                        # pipe + shower head
+    stroke(cv["line"], np.stack([625 + 70 * np.cos(ANG), 462 + 14 * np.sin(ANG)], 1), al, 5)
+    for k in range(30):                                                                                     # water
+        u = (t * 1.6 + k / 30) % 1; x0 = 562 + (k * 7 % 9) * 15 + 10 * u
+        stroke(cv["thin"], [(x0, 480 + 620 * u), (x0 - 6, 530 + 620 * u)], 0.8 * al, 3)
+    person_stand(cv, 600, 1120, 2.3, 1, al)
+    memory(cv, 470, 760, 0.9, al, "words")
+
+def traffic(cv, t, al):
+    stroke(cv["line"], [(40, 1120), (1040, 1120)], al, 5, 3)
+    body = [(170, 1060), (190, 990), (330, 960), (410, 880), (650, 880), (740, 960), (900, 980), (915, 1060), (170, 1060)]
+    stroke(cv["line"], body, al, 6)
+    stroke(cv["line"], [(430, 960), (450, 900), (630, 900), (700, 960), (430, 960)], al, 4)                # window
+    for wx in (300, 770):
+        stroke(cv["line"], np.stack([wx + 52 * np.cos(ANG), 1070 + 52 * np.sin(ANG)], 1), al, 6)
+        cv2.circle(cv["line"], (wx * 4, 1070 * 4), 14 * 4, int(255 * al), -1, cv2.LINE_AA, 2)
+    cv2.circle(cv["line"], (560 * 4, 930 * 4), 25 * 4, int(255 * al), -1, cv2.LINE_AA, 2); eye(cv, 560, 930, 1.45, 1)   # the driver
+    stroke(cv["line"], [(612, 935), (630, 965)], al, 5)                                                       # steering wheel
+    stroke(cv["thin"], [(1080, 900), (990, 905), (960, 980), (960, 1060)], 0.6 * al, 4)                       # the car ahead
+    stroke(cv["thin"], [(960, 330), (1010, 330), (1010, 500), (960, 500), (960, 330)], 0.6 * al, 3)           # traffic light: red
+    cv2.circle(cv["red"], (985 * 4, 370 * 4), 17 * 4, int(255 * al), -1, cv2.LINE_AA, 2)
+    stroke(cv["thin"], [(985, 500), (985, 1120)], 0.5 * al, 3)
+    memory(cv, 575, 905, 0.9, al, "words")
+
+def sc_today_night(t, al, cv, a, b):
+    """the remark follows them all day: in the shower, in traffic, then awake in bed at 2 a.m.
+    The shots change on the words "shower", "traffic", "bed" of the scene's first line. From "split" (default at+1) the
+    frame splits: the one who said it, asleep and at peace (top), and you, still awake (bottom)."""
+    sc = scene("today_night"); ln = sc["at"]
+    t_tr = word_t(ln, "traffic", a + 1.5) - 0.15; t_bed = word_t(ln, "bed", a + 3.0) - 0.15
+    w_sh = 1 - float(sm(t_tr - 0.15, t_tr + 0.15, t)); w_tr = float(sm(t_tr - 0.15, t_tr + 0.15, t)) * (1 - float(sm(t_bed - 0.15, t_bed + 0.15, t)))
+    w_bed = float(sm(t_bed - 0.15, t_bed + 0.15, t))
+    if w_sh > 0.003: shower(cv, t, al * w_sh)
+    if w_tr > 0.003: traffic(cv, t, al * w_tr)
+    if w_bed > 0.003:
+        sp = float(sm(line_t(sc.get("split", ln + 1)) - 0.3, line_t(sc.get("split", ln + 1)) + 0.5, t))
+        bed(cv, t, al * w_bed, 0, True)
+        memory(cv, 300, 900, 0.9, al * w_bed, "words")
+        wa = al * w_bed * (1 - sp)                                                                           # window, night
+        if wa > 0.003:
+            stroke(cv["thin"], [(700, 360), (940, 360), (940, 640), (700, 640), (700, 360)], 0.6 * wa, 3)
+            stroke(cv["thin"], [(820, 360), (820, 640)], 0.6 * wa, 2); stroke(cv["thin"], [(700, 500), (940, 500)], 0.6 * wa, 2)
+            cv2.circle(cv["thin"], (880 * 4, 430 * 4), 34 * 4, int(255 * 0.6 * wa), 3, cv2.LINE_AA, 2)
+        if sp > 0:                                                                                           # they sleep fine
+            bed(cv, t, al * w_bed * sp, -610, False)
+            stroke(cv["thin"], [(60, 650), (1020, 650)], 0.6 * al * w_bed * sp, 3)
 
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 PHONE_GLOW = np.exp(-(((_xx - 336) / 90) ** 2 + ((_yy - 930) / 70) ** 2)).astype(np.float32); del _yy, _xx
