@@ -1,0 +1,179 @@
+{
+ "id": "016_blind_men_elephant",
+ "format": "story",
+ "lines": [
+  {
+   "say": "Once, a king gathered people who had been blind from birth.",
+   "gap": 0.5
+  },
+  {
+   "say": "And he had them shown an elephant.",
+   "gap": 0.5
+  },
+  {
+   "say": "Each one touched a different part.",
+   "gap": 0.8
+  },
+  {
+   "say": "Then the king asked, what is an elephant like?",
+   "cap": "Then the king asked, \"What is an elephant like?\"",
+   "gap": 0.6
+  },
+  {
+   "say": "Like a jar, said the one at the head.",
+   "cap": "\"Like a jar,\" said the one at the head.",
+   "gap": 0.4
+  },
+  {
+   "say": "Like a winnowing basket, said the one at the ear.",
+   "cap": "\"Like a winnowing basket,\" said the one at the ear.",
+   "gap": 0.4
+  },
+  {
+   "say": "Like a post! Like a broom! cried the others.",
+   "cap": "\"Like a post!\" \"Like a broom!\" cried the others.",
+   "gap": 0.4
+  },
+  {
+   "say": "It's like this, not like that!",
+   "cap": "\"It's like this, not like that!\"",
+   "gap": 0.4
+  },
+  {
+   "say": "And they struck one another with their fists.",
+   "gap": 1.0
+  },
+  {
+   "say": "Seeing only one side, said the Buddha, people quarrel.",
+   "cap": "\"Seeing only one side,\" said the Buddha, \"people quarrel.\"",
+   "gap": 1.2
+  },
+  {
+   "say": "Today, it might be an argument at dinner.",
+   "gap": 0.5
+  },
+  {
+   "say": "Each of you is sure. Each of you holds one piece.",
+   "gap": 0.7
+  },
+  {
+   "say": "Before you prove you're right,",
+   "gap": 0.3
+  },
+  {
+   "say": "ask: what part of the elephant can't I see?",
+   "cap": "ask: \"What part of the elephant can't I see?\"",
+   "gap": 0.8
+  },
+  {
+   "say": "Maybe you're both touching the truth.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 9,
+ "close": 13,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "elephant",
+   "touch": 2,
+   "fight": 7,
+   "whole": 9,
+   "says": [
+    {
+     "part": "head",
+     "x": 150,
+     "d": 1,
+     "line": 4,
+     "word": "jar",
+     "text": "A jar!",
+     "shout": "It's a jar!"
+    },
+    {
+     "part": "ear",
+     "x": 360,
+     "d": 1,
+     "line": 5,
+     "word": "basket",
+     "text": "A basket!",
+     "shout": "No, a basket!"
+    },
+    {
+     "part": "foot",
+     "x": 610,
+     "d": 1,
+     "line": 6,
+     "word": "post",
+     "text": "A post!",
+     "shout": "A post!"
+    },
+    {
+     "part": "tail",
+     "x": 985,
+     "d": -1,
+     "line": 6,
+     "word": "broom",
+     "text": "A broom!",
+     "shout": "A broom!"
+    }
+   ]
+  },
+  {
+   "at": 10,
+   "kind": "today_dinner",
+   "pieces": 11,
+   "join": 12,
+   "shout": [
+    "You're wrong!",
+    "No, you are!"
+   ],
+   "remark": "I'm right.",
+   "join_word": "piece",
+   "pieces_word": "holds"
+  },
+  {
+   "at": 13,
+   "kind": "letgo",
+   "release": 14,
+   "memory": "words"
+  }
+ ],
+ "cover": {
+  "title": "What can't\nyou see?"
+ },
+ "sources": [
+  {
+   "claim": "Tittha Sutta (Udana 6.4): near Savatthi, the Buddha tells of a king who had all the people blind from birth gathered and shown an elephant, each a different part (head, ear, tusk, trunk, body, foot, hindquarters, tail, tuft). Asked what an elephant is like, those shown the head said a jar, the ear a winnowing basket, the foot a post, the tail-tuft a broom; saying 'The elephant is like this, it's not like that', they struck one another with their fists. The Buddha's verse: they quarrel and fight, people seeing one side (Thanissaro Bhikkhu translation)",
+   "url": "https://www.accesstoinsight.org/tipitaka/kn/ud/ud.6.04.than.html",
+   "fetched": "2026-12-06"
+  }
+ ],
+ "math": [
+  {
+   "expr": "6",
+   "expect": "6",
+   "note": "Udana chapter 6, sutta 4 (Ud 6.4), Access to Insight"
+  },
+  {
+   "expr": "4",
+   "expect": "4",
+   "note": "sutta number 4 in chapter 6 of the Udana"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-11T14:00:00+05:30",
+  "instagram_caption": "A king had people blind from birth shown an elephant, each a different part. \"It's a jar!\" \"A basket!\" \"A post!\" \"A broom!\" Each was sure, and they ended up fighting. 🐘\n\nThe Buddha told this story in the Udana (6.4): people who see only one side quarrel and fight.\n\nToday it might be an argument at dinner. Each of you is sure. Each of you holds one piece.\n\nIn your last argument, what part of the elephant couldn't you see?\n\n#thecosmicpause #buddha #buddhism #wisdom #mindfulness",
+  "youtube_title": "The Blind Men and the Elephant: Are You Only Seeing One Side? 🐘",
+  "youtube_description": "A king has people blind from birth shown an elephant, each a different part. One says it's like a jar, another a basket, a post, a broom. Each is sure, and they come to blows. The Buddha's lesson: people who see only one side quarrel and fight. Then the same story, today: an argument at the dinner table where each person holds one piece. A retelling of the Tittha Sutta (Udana 6.4) from the Pali Canon.\n\nSources:\n• Access to Insight, \"Tittha Sutta: Sectarians\" (Ud 6.4), translated by Thanissaro Bhikkhu\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#buddhism #wisdom #Shorts",
+  "youtube_tags": [
+   "blind men and the elephant",
+   "udana",
+   "buddha",
+   "buddhist story",
+   "perspective",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}

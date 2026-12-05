@@ -25,6 +25,9 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
              back to the brahman (use the kind again later in the story for the return)
   offer       a host offers food to guests, who decline ("refuse" line); it stays the host's
   today_comment "you, today": a cruel comment (option "remark") from the phone stops short; from "refuse" it drifts away
+  elephant    blind people each touch one part of a faint elephant ("touch" line), each says what it is ("says"),
+             they shout and fight ("fight"), then the whole elephant appears ("whole")
+  today_dinner "you, today": two people argue at dinner; each holds half a circle ("pieces"); halves join ("join")
   nap         the sage asleep under a willow; a butterfly rises from his sleep at "dream" (default at+1)
   dream       he is a butterfly over a sunlit meadow of flowers
   wake        he wakes; a butterfly settles on the willow; thought bubbles at "ask" and "ask2" (default at+2, at+3)
@@ -1021,6 +1024,93 @@ def sc_today_comment(t, al, cv, a, b):
         x = px + (560 - px) * f + 520 * g; y = py + (620 - py) * f - 120 * g
         speech(cv, x, y, 1.0, al * (1 - g), REMARK(), None, jag=True)
 
+# ---------- "Blind men and the elephant" (Udana 6.4): each touches one part ----------
+def _ell(cx, cy, rx, ry, a0=0.0, a1=2 * math.pi, n=60):
+    q = np.linspace(a0, a1, n); return np.stack([cx + rx * np.cos(q), cy + ry * np.sin(q)], 1)
+ELEPHANT = {                                                     # side view facing left, feet at (0, 0): one outline in parts
+    "body": [curve((230, -250), (200, -330), (100, -370), (0, -375), (-100, -360), n=50),
+             np.array([[-105, -110], [-40, -115]], float), np.array([[15, -115], [105, -118]], float)],
+    "head": [curve((-100, -360), (-170, -385), (-235, -355), (-265, -295), (-272, -230), n=40),
+             np.array([[-208, -218], [-190, -200]], float)],
+    "ear":  [curve((-150, -335), (-90, -330), (-68, -262), (-92, -190), (-140, -182), (-162, -235), (-150, -335), n=50)],
+    "trunk": [curve((-272, -230), (-272, -140), (-258, -60), (-238, -22), (-214, -30), (-222, -58), (-238, -130), (-232, -200), (-208, -218), n=60)],
+    "tusk": [curve((-215, -212), (-245, -180), (-282, -168), (-294, -182), n=20)],
+    "foot": [np.array([[-190, -200], [-165, -130], [-165, 0], [-105, 0], [-105, -110]], float),
+             np.array([[-40, -115], [-40, 0], [15, 0], [15, -115]], float),
+             np.array([[105, -118], [105, 0], [162, 0], [170, -120], [212, -160], [230, -205], [230, -250]], float)],
+    "tail": [curve((226, -240), (246, -200), (250, -150), n=20), np.array([[244, -152], [236, -118]]), np.array([[250, -152], [250, -114]]), np.array([[256, -152], [264, -118]])],
+}
+ELE_EYE = (-205, -300)
+TOUCH = {"head": (-268, -300), "ear": (-100, -245), "foot": (135, -60), "tail": (250, -125), "trunk": (-262, -140), "tusk": (-294, -182)}
+
+def gold_stroke(cv, pts, w, al):
+    m = np.zeros((H, W), np.uint8); stroke(m, pts, 1.0, w); gold_add(cv, cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 9), al)
+
+def sc_elephant(t, al, cv, a, b):
+    """an elephant (faint: they can't see it) and blind people each touching one part. options: "touch" (line they
+    reach out), "says": [{"part", "x", "d", "line", "word", "text"}], "fight" (line: shouting, shaking), "whole"
+    (line: the whole elephant appears)."""
+    e = t - a; sc = scene("elephant"); S, X0, Y0 = 1.2, 560, 1150
+    tt = line_t(sc.get("touch", 2)); tf = line_t(sc.get("fight", 7)); tw = line_t(sc.get("whole", 9))
+    whole = float(sm(tw, tw + 1.8, t))
+    stroke(cv["line"], [(40, Y0), (1040, Y0)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    T = lambda pts: xf(pts, X0, Y0, S)
+    says = sc.get("says", [])
+    lit = {}
+    for m in says:
+        ts = word_t(m["line"], m.get("word", ""), line_t(m["line"])) - 0.1
+        lit[m["part"]] = float(sm(ts, ts + 0.5, t))
+    for part, polys in ELEPHANT.items():
+        on = max(lit.get(part, 0.0), whole)
+        for pl in polys:
+            stroke(cv["thin"], T(pl), 0.55 * al * float(sm(-1.0, 1.0, e)), 5)
+            if on > 0: stroke(cv["line"], T(pl), al * on, 6, 5)
+            if lit.get(part, 0) > 0 and whole < 1: gold_stroke(cv, T(pl), 14, 0.5 * al * lit[part] * (1 - whole))
+    ex, ey = T([ELE_EYE])[0]; fill(cv["line"], _ell(ex, ey, 7, 7, n=16), al * whole)
+    fight = float(sm(tf - 0.2, tf + 0.3, t)) * (1 - float(sm(tw - 0.3, tw + 0.5, t)))
+    for k, m in enumerate(says):
+        x, d = m["x"], m.get("d", 1); sh = 7 * math.sin(t * 38 + k * 2) * fight
+        villager(cv, x + sh, Y0, 2.0, d, al)
+        tx, ty = T([TOUCH[m["part"]]])[0]; sx, sy = x + sh + d * 12, Y0 - 66 * 2.0
+        reach = float(sm(tt + 0.25 * k, tt + 0.8 + 0.25 * k, t)) * (1 - fight)
+        stroke(cv["line"], [(sx, sy), (sx + (tx - sx) * reach, sy + (ty - sy) * reach)], al, 7, 5)
+        ts = word_t(m["line"], m.get("word", ""), line_t(m["line"])) - 0.1
+        sa = float(sm(ts, ts + 0.3, t)) * (1 - float(sm(tw - 0.4, tw, t)))
+        if sa > 0:
+            by = 520 + 70 * (k % 2); bx = min(max(x, 190), 890)
+            if t < tf - 0.2: speech(cv, bx, by, 0.9, al * sa, m["text"], (0, 1))
+            else: speech(cv, bx, by, 0.9, al * sa, m.get("shout", "Like this!"), None, jag=True)
+    if fight > 0:
+        for k in range(3):
+            u = (t * 1.7 + k * 0.37) % 1
+            sharp(cv, 260 + 230 * k + 30 * math.sin(t * 5 + k), 980 - 40 * u, 0.35 + 0.2 * u, al * fight * math.sin(math.pi * u))
+
+def sc_today_dinner(t, al, cv, a, b):
+    """"you, today": two people argue across a dinner table, each sure. From "pieces" (line) each holds half a circle;
+    from "join" (line) the halves slide together into one whole and the shouting fades. options: "shout": [left, right]."""
+    e = t - a; sc = scene("today_dinner"); tp = line_t(sc.get("pieces", sc["at"] + 1)); tj = line_t(sc.get("join", sc["at"] + 2))
+    if "join_word" in sc: tj = word_t(sc["pieces"], sc["join_word"], tj)
+    if "pieces_word" in sc: tp = word_t(sc["pieces"], sc["pieces_word"], tp)
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.0, 0.8, e)))
+    stroke(cv["line"], [(395, 960), (685, 960)], al, 8, 6); stroke(cv["line"], [(540, 960), (540, 1148)], al, 7)   # the table
+    for k, cx in enumerate((470, 610)):                                                             # two plates
+        stroke(cv["line"], _ell(cx, 948, 38, 7, 0, math.pi), al, 4)
+    person_sit(cv, 210, 1150, 2.3, al, d=1, desk=False)
+    person_sit(cv, 870, 1150, 2.3, al, d=-1, desk=False)
+    j = float(sm(tj, tj + 1.6, t)); calm = float(sm(tj - 0.2, tj + 0.6, t))
+    sh = sc.get("shout", ["You're wrong!", "No, you are!"])
+    for k, (x, txt) in enumerate(zip((300, 780), sh)):
+        ts = a + 0.5 + 0.7 * k
+        if t > ts: speech(cv, x, 330 + 60 * k, 1.0, al * float(sm(ts, ts + 0.3, t)) * (1 - calm), txt, None, jag=True)
+    p = float(sm(tp, tp + 0.8, t))
+    if p > 0:
+        R = 95
+        for k, (x0, a0) in enumerate(((300, math.pi / 2), (780, -math.pi / 2))):
+            cx = x0 + (540 - x0) * j + (-6 if k == 0 else 6) * (1 - j); cy = 580 + (520 - 580) * j
+            arc = _ell(cx, cy, R, R, a0, a0 + math.pi, 40)
+            stroke(cv["line"], arc, al * p, 9, 7)
+            gold_stroke(cv, arc, 18, 0.6 * al * p)
+
 PETALS = np.random.default_rng(SEED + 3).random((40, 4))
 def sc_letgo(t, al, cv, a, b):
     e = t - a; sc = scene("letgo"); d0 = line_t(sc.get("release", sc["at"] + 1)) - 0.2
@@ -1065,7 +1155,8 @@ KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty
          "today_desk": sc_today_desk, "today_night": sc_today_night, "today_cafe": sc_today_cafe,
          "saiweng": sc_saiweng, "today_news": sc_today_news,
          "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
-         "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment}
+         "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
+         "elephant": sc_elephant, "today_dinner": sc_today_dinner}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
 ZOOM = {"saiweng": (1.22, 540.0, 1150.0)}                                  # wide scenes drawn closer: scale about a point
