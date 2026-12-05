@@ -21,6 +21,11 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
              option "memory": "woman" (default) or "words"
   today_desk  "you, today": an office; a sharp remark flies from a colleague at "hit" (default at+1) into a thought bubble
              over the person at the desk; the colleague leaves at "gone" (default at+2)
+  nap         the sage asleep under a willow; a butterfly rises from his sleep at "dream" (default at+1)
+  dream       he is a butterfly over a sunlit meadow of flowers
+  wake        he wakes; a butterfly settles on the willow; thought bubbles at "ask" and "ask2" (default at+2, at+3)
+  today_labels "you, today": a person at a mirror; "labels" [{"text", "word"}] stick to them on "labels_line"
+  letgo       option "petal": "butterfly" releases butterflies instead of petals
   saiweng     "The old man lost his horse" (Huainanzi 18) in one frontier scene: options "runs", "back", "ride" (the son
              falls on the word "fell"), "war", "dead", "safe" (line indices) and "talk" (speech bubbles)
   today_news  "you, today": bad news on a laptop, then the verdict (option "remark") in a thought bubble
@@ -811,18 +816,170 @@ def sc_today_news(t, al, cv, a, b):
     speech(cv, 560, 720, 1.0, al * float(sm(t2, t2 + 0.25, t) * (1 - sm(tv + 0.6, tv + 1.0, t))), news[1], (-0.6, 1))
     if t > tv: memory(cv, 254, 810, 0.9, al * float(sm(tv, tv + 0.4, t)), "words")
 
+# ---------- "The Butterfly Dream" (Zhuangzi, chapter 2) ----------
+WING_U = curve((0, -4), (18, -40), (52, -48), (60, -20), (32, -2), (0, 0), n=40)
+WING_L = curve((0, 2), (30, 6), (46, 30), (26, 46), (6, 26), (0, 4), n=30)
+def butterfly(cv, x, y, s, al, flap, ang=0.0, ink="line", spots=True):
+    """a butterfly seen from above: wings open and close with flap; turned by ang (radians)."""
+    if al <= 0: return
+    k = 0.2 + 0.8 * abs(math.cos(flap))
+    for sx in (1, -1):
+        for wing in (WING_U, WING_L):
+            fill(cv[ink], xf(wing * [sx * k, 1], x, y, s, ang), al)
+    stroke(cv[ink], xf([(0, -14), (0, 30)], x, y, s, ang), al, max(2, 5 * s))
+    for sx in (1, -1): stroke(cv[ink], xf(curve((0, -14), (sx * 8, -30), (sx * 14, -36), n=10), x, y, s, ang), al, max(1, 2 * s))
+    if spots and ink == "line":
+        for sx in (1, -1):
+            c = xf([(sx * 36 * k, -24)], x, y, s, ang)[0]
+            cv2.circle(cv["red"], (int(c[0] * 4), int(c[1] * 4)), int(6 * s * 4 * max(k, 0.3)), int(255 * al), -1, cv2.LINE_AA, 2)
+
+def sage(cv, x, y, s, al, awake=True, lean=0.0):
+    """the sage sitting on the ground, back to a tree, facing right; lean 1 = slumped asleep."""
+    if al <= 0: return
+    T = lambda pts: xf(pts, x, y, s, -0.22 * lean, 0, 0)
+    fill(cv["line"], T([(-24, 0), (-28, -88), (-8, -96), (6, -60), (14, 0)]), al)                 # robe, seated
+    fill(cv["line"], T([(0, -2), (58, -26), (70, -12), (66, 0)]), al)                              # knees up
+    stroke(cv["line"], T([(60, -14), (80, 0)]), al, max(2, 6 * s))
+    h = T([(-12, -114)])[0]
+    cv2.circle(cv["line"], (int(h[0] * 4), int(h[1] * 4)), int(16 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    kn = T([(-20, -132)])[0]; cv2.circle(cv["line"], (int(kn[0] * 4), int(kn[1] * 4)), int(6 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    stroke(cv["line"], T([(-2, -104), (6, -78), (2, -64)]), al, max(2, 4 * s), max(1, 2 * s))   # long beard
+    eye(cv, h[0], h[1], s, 1, awake)
+    stroke(cv["line"], T([(-6, -76), (30, -52), (58, -30)]), al, max(2, 6 * s))                    # arm over the knee
+
+TREE = curve((300, 1210), (315, 1000), (300, 820), (340, 640), n=80)
+BRANCHES = [curve((340, 640), (450 + 60 * k, 560 + 20 * k), (570 + 90 * k, 600 + 40 * k), n=30) for k in range(3)] + \
+           [curve((325, 760), (220, 690), (110, 720), n=30)]
+def willow(cv, t, al):
+    stroke(cv["line"], TREE, al, 22, 12)
+    for br in BRANCHES:
+        stroke(cv["line"], br, al, 8, 3)
+        for j in range(5, len(br), 6):                                                         # hanging willow strands, swaying
+            x0, y0 = br[j]; sw = 12 * math.sin(t * 1.3 + j * 0.4); ln_ = 110 + 90 * ((j * 37) % 7) / 6
+            stroke(cv["thin"], curve((x0, y0), (x0 + 6 + sw * 0.4, y0 + ln_ * 0.5), (x0 + 2 + sw, y0 + ln_), n=16), 0.6 * al, 3, 1)
+
+def meadow(cv, t, al, y0=1210):
+    stroke(cv["line"], [(-20, y0), (1100, y0)], al, 5, 3)
+    for k in range(40):                                                                         # grass tufts
+        x = 15 + k * 27; h = 18 + 14 * ((k * 7) % 5)
+        stroke(cv["thin"], [(x, y0), (x + 4 * math.sin(t + k), y0 - h)], 0.6 * al, 2)
+
+def sc_nap(t, al, cv, a, b):
+    """the sage dozing under a willow; at "dream" (default at+1) a butterfly rises from his sleep."""
+    e = t - a; sc = scene("nap"); td = line_t(sc.get("dream", sc["at"] + 1))
+    meadow(cv, t, al); willow(cv, t, al)
+    sage(cv, 385, 1210, 1.9, al, awake=False, lean=float(sm(0.3, 2.0, e)))
+    for k in range(3):                                                                          # z z z
+        u = (t * 0.35 + k / 3) % 1
+        put_text(cv["thin"], "z", 420 + 60 * u + 14 * k, 940 - 130 * u, 40 + 10 * k, al * float(sm(0, 0.2, u) * (1 - sm(0.7, 1, u))))
+    if t > td - 0.5:                                                                            # the dream begins
+        u = float(sm(td - 0.5, td + 2.5, t))
+        gold_add(cv, DREAM_GLOW, 0.22 * al * u)
+        butterfly(cv, 420 + 300 * u, 930 - 380 * u + 30 * math.sin(t * 3), 0.6 + 0.6 * u, al * u, t * 11, 0.5 * math.sin(t * 2))
+
+BF_PATH = lambda t: (540 + 300 * math.sin(t * 0.55) + 70 * math.sin(t * 1.7), 760 + 180 * math.sin(t * 0.8 + 1) + 50 * math.sin(t * 2.3))
+def sc_dream(t, al, cv, a, b):
+    """the dream: he is a butterfly over a sunlit meadow of flowers, free."""
+    e = t - a
+    gold_add(cv, DREAM_GLOW2, 0.20 * al)
+    meadow(cv, t, al, 1250)
+    for k, (fx, fh) in enumerate(((140, 150), (300, 110), (470, 170), (640, 120), (800, 160), (960, 130))):   # flowers
+        stroke(cv["line"], curve((fx, 1250), (fx + 8, 1250 - fh * 0.6), (fx + 4 * math.sin(t + k), 1250 - fh), n=12), al, 4)
+        cx, cy = fx + 4 * math.sin(t + k), 1250 - fh
+        for j in range(5):
+            q = j * 2 * math.pi / 5 + k
+            cv2.circle(cv["red" if k % 2 == 0 else "line"], (int((cx + 15 * math.cos(q)) * 4), int((cy + 15 * math.sin(q)) * 4)), 10 * 4, int(255 * al * (0.85 if k % 2 == 0 else 0.9)), -1, cv2.LINE_AA, 2)
+    x, y = BF_PATH(t); x2, y2 = BF_PATH(t + 0.05)
+    butterfly(cv, x, y, 1.6, al, t * 10, 0.6 * math.atan2(y2 - y, x2 - x + 1e-6) * 0 + 0.35 * math.sin(t * 1.4))
+    for k in range(10):                                                                           # a dotted trail of where he flew
+        px, py = BF_PATH(t - 0.12 * (k + 1))
+        cv2.circle(cv["thin"], (int(px * 4), int(py * 4)), int((5 - 0.4 * k) * 4), int(255 * al * 0.5 * (1 - k / 10)), -1, cv2.LINE_AA, 2)
+
+def sc_wake(t, al, cv, a, b):
+    """he wakes, solid Zhuang Zhou; a butterfly flutters by and settles on the willow. From "ask" (default at+2)
+    his thought bubble holds the butterfly; from "ask2" (default at+3) the butterfly's bubble holds him."""
+    e = t - a; sc = scene("wake"); ta = line_t(sc.get("ask", sc["at"] + 2)); tb = line_t(sc.get("ask2", sc["at"] + 3))
+    meadow(cv, t, al); willow(cv, t, al)
+    sage(cv, 385, 1210, 1.9, al, awake=True, lean=1 - float(sm(0, 0.4, e)))
+    u = float(sm(0.6, 4.0, e)); bx = 1000 + (690 - 1000) * u; by = 420 + (588 - 420) * u + 40 * math.sin(t * 3) * (1 - u)
+    butterfly(cv, bx, by, 0.9, al, t * (11 - 9 * u) if u < 1 else 0.6 + 0.4 * math.sin(t * 2), 0.3 * (1 - u))
+    if t > ta - 0.2:                                                                              # a man who dreamed of a butterfly?
+        aa = al * float(sm(ta - 0.2, ta + 0.4, t))
+        cy = 700
+        cx_, cy = 600, 800
+        stroke(cv["thin"], np.stack([cx_ + 120 * np.cos(ANG), cy + 95 * np.sin(ANG)], 1), 0.8 * aa, 3)
+        for k, r in ((0, 16), (1, 10)): stroke(cv["thin"], np.stack([(500 - 30 * k) + r * np.cos(ANG), (905 + 24 * k) + r * np.sin(ANG)], 1), 0.8 * aa, 3)
+        butterfly(cv, cx_, cy, 0.9, aa, t * 9, 0, ink="thin", spots=False)
+    if t > tb - 0.2:                                                                              # ...or a butterfly dreaming of a man?
+        ab = al * float(sm(tb - 0.2, tb + 0.4, t))
+        cx_, cy = 860, 400
+        stroke(cv["thin"], np.stack([cx_ + 110 * np.cos(ANG), cy + 85 * np.sin(ANG)], 1), 0.8 * ab, 3)
+        for k, r in ((0, 12), (1, 8)): stroke(cv["thin"], np.stack([(770 - 16 * k) + r * np.cos(ANG), (500 + 24 * k) + r * np.sin(ANG)], 1), 0.8 * ab, 3)
+        tmp = {"line": np.zeros((H, W), np.uint8), "red": np.zeros((H, W), np.uint8)}
+        sage(tmp, cx_ - 30, cy + 60, 0.75, 1.0, awake=False, lean=0.6)
+        np.maximum(cv["thin"], (tmp["line"].astype(np.float32) * ab).astype(np.uint8), out=cv["thin"])
+
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+DREAM_GLOW = np.exp(-(((_xx - 520) / 360) ** 2 + ((_yy - 700) / 320) ** 2)).astype(np.float32)
+DREAM_GLOW2 = np.exp(-(((_xx - 540) / 520) ** 2 + ((_yy - 820) / 520) ** 2)).astype(np.float32); del _yy, _xx
+
+def sc_today_labels(t, al, cv, a, b):
+    """"you, today": a person at a mirror; labels stick to them one by one ("labels": [{"text", "word"}] on line
+    "labels_line", default at+1)."""
+    e = t - a; sc = scene("today_labels"); ln = sc.get("labels_line", sc["at"] + 1)
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.0, 0.8, e)))
+    stroke(cv["line"], [(720, 560), (940, 560), (940, 1060), (720, 1060), (720, 560)], al, 5)       # the mirror
+    person_stand(cv, 470, 1150, 2.4, 1, al)
+    tmp = {"line": np.zeros((H, W), np.uint8), "red": np.zeros((H, W), np.uint8)}
+    person_stand(tmp, 830, 1060, 1.5, -1, 1.0)                                                    # the reflection, faint
+    refl = tmp["line"].astype(np.float32); refl[1058:] = 0                                        # (kept inside the mirror frame)
+    np.maximum(cv["thin"], (refl * al * 0.8).astype(np.uint8), out=cv["thin"])
+    for k, lb in enumerate(sc.get("labels", [])):
+        tl = word_t(ln, lb["word"]) - 0.2
+        la = al * float(sm(tl, tl + 0.2, t))
+        if la <= 0.003: continue
+        pop = 1 + 0.25 * math.exp(-max(0, t - tl) * 12)
+        cx, cy = 470 + (-40, 50, -20)[k % 3] * 1.0, 1150 - (300, 230, 150)[k % 3]
+        rot = (-0.12, 0.10, -0.06)[k % 3]
+        m = text_mask(lb["text"], 34); w_, h_ = m.shape[1] / 2 + 16, 30
+        box = xf([(-w_, -h_), (w_, -h_), (w_, h_), (-w_, h_)], cx, cy, pop, rot)
+        cv2.fillPoly(cv["line"], [np.round(box * 4).astype(np.int32)], 0, cv2.LINE_AA, 2)          # a paper label over the body
+        stroke(cv["line"], np.vstack([box, box[:1]]), la, 3)
+        put_text(cv["red"], lb["text"], cx, cy, 34, la)
+
 PETALS = np.random.default_rng(SEED + 3).random((40, 4))
 def sc_letgo(t, al, cv, a, b):
     e = t - a; sc = scene("letgo"); d0 = line_t(sc.get("release", sc["at"] + 1)) - 0.2
     draw_figure(cv, 540, 880, 0.6, al, 1.0, heart=False)
     rel = float(sm(d0, d0 + 2.5, t))
-    if rel < 1: memory(cv, 565, 750, 0.72, al * (1 - rel), sc.get("memory", "woman"))                                     # what he still carries
-    for k, (px, py, sp, ph) in enumerate(PETALS):                                             # ...dissolves into petals, rising
+    labels = sc.get("labels")
+    if labels:                                                                                 # labels on the figure, each flying off as butterflies
+        for k, txt in enumerate(labels):
+            tk = d0 + 0.7 * k; lr = float(sm(tk, tk + 0.6, t))
+            cx, cy = 540 + (-30, 35, -10)[k % 3], 900 + (-60, 0, 60)[k % 3]
+            if lr < 1:
+                m = text_mask(txt, 28); w_, h_ = m.shape[1] / 2 + 12, 24
+                box = xf([(-w_, -h_), (w_, -h_), (w_, h_), (-w_, h_)], cx, cy - 30 * lr, 1.0, (-0.1, 0.08, -0.05)[k % 3])
+                cv2.fillPoly(cv["line"], [np.round(box * 4).astype(np.int32)], 0, cv2.LINE_AA, 2)
+                stroke(cv["line"], np.vstack([box, box[:1]]), al * (1 - lr), 3)
+                put_text(cv["red"], txt, cx, cy - 30 * lr, 28, al * (1 - lr))
+            for j in range(3):
+                k_ = t - tk - 0.2 * j
+                if 0 < k_ < 4.0:
+                    x = cx + (j - 1) * 30 + 50 * math.sin(k_ * 1.6 + j + k); y = cy - (70 + 25 * j) * k_
+                    pa = float(al * 0.9 * sm(0, 0.3, k_) * (1 - sm(2.6, 4.0, k_)))
+                    butterfly({"line": cv["red"], "red": cv["red"]}, x, y, 0.32, pa, t * 12 + j * 2 + k, 0.4 * math.sin(t + j + k), spots=False)
+    elif rel < 1: memory(cv, 565, 750, 0.72, al * (1 - rel), sc.get("memory", "woman"))                                     # what he still carries
+    for k, (px, py, sp, ph) in enumerate(PETALS if not labels else []):                                             # ...dissolves into petals, rising
         k_ = (t - d0) - px * 0.8
         if 0 < k_ < 4.5:
             x = 490 + 150 * px + 40 * math.sin(k_ * 1.5 + ph * 6); y = 570 + 90 * py - (45 + 60 * sp) * k_
-            cv2.ellipse(cv["red"], (int(x * 4), int(y * 4)), (int(7 * 4), int(4 * 4)), (k_ * 90 + ph * 360) % 360, 0, 360,
-                        int(255 * al * 0.8 * sm(0, 0.4, k_) * (1 - sm(2.8, 4.5, k_))), -1, cv2.LINE_AA, 2)
+            pa = float(al * 0.8 * sm(0, 0.4, k_) * (1 - sm(2.8, 4.5, k_)))
+            if sc.get("petal") == "butterfly":
+                if k % 3 == 0: butterfly({"line": cv["red"], "red": cv["red"]}, x, y, 0.32, pa, t * 12 + ph * 6, 0.4 * math.sin(t + ph * 6), spots=False)
+            else:
+                cv2.ellipse(cv["red"], (int(x * 4), int(y * 4)), (int(7 * 4), int(4 * 4)), (k_ * 90 + ph * 360) % 360, 0, 360,
+                            int(255 * pa), -1, cv2.LINE_AA, 2)
     if rel > 0.6: gold_add(cv, LIGHT_FIG, 0.14 * al * float(sm(0.6, 1.0, rel)))
 
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -832,7 +989,8 @@ KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
          "temple": sc_temple, "letgo": sc_letgo,
          "today_desk": sc_today_desk, "today_night": sc_today_night, "today_cafe": sc_today_cafe,
-         "saiweng": sc_saiweng, "today_news": sc_today_news}
+         "saiweng": sc_saiweng, "today_news": sc_today_news,
+         "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
 ZOOM = {"saiweng": (1.22, 540.0, 1150.0)}                                  # wide scenes drawn closer: scale about a point

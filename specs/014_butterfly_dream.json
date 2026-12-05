@@ -1,0 +1,149 @@
+{
+ "id": "014_butterfly_dream",
+ "format": "story",
+ "lines": [
+  {
+   "say": "Long ago, the Chinese sage Zhuangzi lay down for a nap.",
+   "gap": 0.6
+  },
+  {
+   "say": "And he dreamed he was a butterfly.",
+   "gap": 0.6
+  },
+  {
+   "say": "Fluttering here and there, happy, doing as he pleased.",
+   "gap": 0.5
+  },
+  {
+   "say": "He had no idea he was Zhuangzi.",
+   "gap": 0.8
+  },
+  {
+   "say": "Suddenly, he woke up.",
+   "gap": 0.4
+  },
+  {
+   "say": "There he was, solid, unmistakable Zhuangzi.",
+   "gap": 0.8
+  },
+  {
+   "say": "But now, he wasn't sure.",
+   "gap": 0.5
+  },
+  {
+   "say": "Was he a man who had dreamed he was a butterfly?",
+   "gap": 0.5
+  },
+  {
+   "say": "Or a butterfly, now dreaming he was a man?",
+   "gap": 0.8
+  },
+  {
+   "say": "He called it the transformation of things.",
+   "gap": 1.2
+  },
+  {
+   "say": "We all carry a story about who we are.",
+   "gap": 0.5
+  },
+  {
+   "say": "I'm not creative. I'm too anxious. That's just me.",
+   "cap": "\"I'm not creative.\" \"I'm too anxious.\" \"That's just me.\"",
+   "gap": 0.7
+  },
+  {
+   "say": "We hold it so tightly, we forget it's only a story.",
+   "gap": 0.9
+  },
+  {
+   "say": "What if who you are... is still changing?",
+   "gap": 0.8
+  },
+  {
+   "say": "Maybe you're lighter than you think.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 13,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "nap",
+   "dream": 1
+  },
+  {
+   "at": 2,
+   "kind": "dream"
+  },
+  {
+   "at": 4,
+   "kind": "wake",
+   "ask": 7,
+   "ask2": 8
+  },
+  {
+   "at": 10,
+   "kind": "today_labels",
+   "labels_line": 11,
+   "labels": [
+    {
+     "text": "Not creative",
+     "word": "creative"
+    },
+    {
+     "text": "Too anxious",
+     "word": "anxious"
+    },
+    {
+     "text": "Just me",
+     "word": "me"
+    }
+   ],
+   "remark": "That's just me."
+  },
+  {
+   "at": 13,
+   "kind": "letgo",
+   "release": 14,
+   "labels": [
+    "Not creative",
+    "Too anxious",
+    "Just me"
+   ]
+  }
+ ],
+ "cover": {
+  "title": "A man, or\na butterfly?"
+ },
+ "sources": [
+  {
+   "claim": "'The Butterfly Dream' ends chapter 2 ('On the Equality of Things') of the Zhuangzi: Zhuang Zhou dreams he is a butterfly, flitting about happy and doing as he pleased, not knowing he is Zhuang Zhou; he wakes, solid and unmistakable Zhuang Zhou, and does not know whether he is Zhuang Zhou who dreamt he was a butterfly or a butterfly dreaming he is Zhuang Zhou; 'This is called the Transformation of Things' (Watson translation)",
+   "url": "https://en.wikipedia.org/wiki/Zhuangzi_(book)",
+   "fetched": "2026-12-05"
+  }
+ ],
+ "math": [
+  {
+   "expr": "2",
+   "expect": "2",
+   "note": "the passage ends chapter 2 of the Zhuangzi (Wikipedia, 'Zhuangzi (book)')"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-09T14:00:00+05:30",
+  "instagram_caption": "The sage Zhuangzi dreamed he was a butterfly, happy and free. Then he woke up... and wasn't sure anymore. Was he a man who dreamed of being a butterfly, or a butterfly now dreaming of being a man? 🦋\n\nThis is \"The Butterfly Dream\" from the Zhuangzi, a classic of Chinese Taoism. He called it the transformation of things.\n\nWe all carry a story about who we are. \"I'm not creative.\" \"That's just me.\" Maybe it's lighter than we think.\n\nWhich story about yourself are you ready to outgrow?\n\n#thecosmicpause #zhuangzi #taoism #wisdom #mindfulness",
+  "youtube_title": "Zhuangzi's Butterfly Dream: Are You Who You Think You Are? 🦋",
+  "youtube_description": "The sage Zhuangzi dreams he is a butterfly, happy and free, with no idea he is Zhuangzi. He wakes up, solid and unmistakable Zhuangzi, but now he isn't sure: is he a man who dreamed he was a butterfly, or a butterfly now dreaming he is a man? He called it the transformation of things. Then the same story, today: the labels we stick on ourselves, \"I'm not creative\", \"that's just me\". A retelling of \"The Butterfly Dream\" from chapter 2 of the Zhuangzi.\n\nSources:\n• Wikipedia, \"Zhuangzi (book)\" (with the Watson translation of the passage)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#taoism #wisdom #Shorts",
+  "youtube_tags": [
+   "zhuangzi",
+   "butterfly dream",
+   "chuang tzu",
+   "taoism",
+   "transformation of things",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
