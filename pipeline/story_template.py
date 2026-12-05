@@ -21,6 +21,10 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
              option "memory": "woman" (default) or "words"
   today_desk  "you, today": an office; a sharp remark flies from a colleague at "hit" (default at+1) into a thought bubble
              over the person at the desk; the colleague leaves at "gone" (default at+2)
+  insult      the Buddha and the angry brahman: insults ("throw" line) stop in the air unaccepted; from "back" they go
+             back to the brahman (use the kind again later in the story for the return)
+  offer       a host offers food to guests, who decline ("refuse" line); it stays the host's
+  today_comment "you, today": a cruel comment (option "remark") from the phone stops short; from "refuse" it drifts away
   nap         the sage asleep under a willow; a butterfly rises from his sleep at "dream" (default at+1)
   dream       he is a butterfly over a sunlit meadow of flowers
   wake        he wakes; a butterfly settles on the willow; thought bubbles at "ask" and "ask2" (default at+2, at+3)
@@ -947,6 +951,76 @@ def sc_today_labels(t, al, cv, a, b):
         stroke(cv["line"], np.vstack([box, box[:1]]), la, 3)
         put_text(cv["red"], lb["text"], cx, cy, 34, la)
 
+# ---------- "Insult" (Akkosa Sutta, SN 7.2): insults offered, not accepted ----------
+INS = np.random.default_rng(SEED + 11).random((9, 4))
+def insults_state(t):
+    """where each thrown insult is: flying out, hovering unaccepted before the Buddha, or going back to the thrower."""
+    sc = scene("insult"); t0 = line_t(sc.get("throw", 1)); tb = line_t(sc.get("back", sc.get("throw", 1) + 7)) + 0.3
+    out = []
+    for k, (rx, ry, rs, ph) in enumerate(INS):
+        ts = t0 + 0.38 * k
+        if t < ts: continue
+        hx, hy = 440 + 95 * (k % 3) + 30 * rx, 640 + 110 * (k // 3) + 30 * ry          # stops short of him, hangs there
+        px, py = 330 + 55 * (k % 3) + 20 * rx, 1115 - 28 * (k // 3) - 10 * ry      # ...later, a heap at the thrower's feet
+        f = float(sm(ts, ts + 0.6, t)); g = float(sm(tb + 0.15 * k, tb + 1.2 + 0.15 * k, t))
+        x = 300 + (hx - 300) * f + (px - hx) * g; y = 820 + (hy - 820) * f - 80 * math.sin(math.pi * f) + (py - hy) * g - 90 * math.sin(math.pi * g)
+        out.append((x + 4 * math.sin(t * 3 + ph * 6) * (1 - g), y, 0.55 + 0.25 * rs - 0.2 * g))
+    return out
+
+def sc_insult(t, al, cv, a, b):
+    """the angry brahman (left) hurls insults at the Buddha (right); they stop in the air, unaccepted, and from
+    "back" go back to him. options: "throw" (line), "back" (line)."""
+    e = t - a; sc = scene("insult"); t0 = line_t(sc.get("throw", 1)); tb = line_t(sc.get("back", sc.get("throw", 1) + 7))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    for k in range(5):                                                                            # bamboo grove behind
+        x = 600 + 95 * k; sw = 6 * math.sin(t * 0.8 + k)
+        stroke(cv["thin"], curve((x, 1150), (x + sw * 0.3, 800), (x + sw, 380 + 40 * (k % 2)), n=30), 0.25 * al, 6, 4)
+        for j in range(4): stroke(cv["thin"], [(x + sw * 0.5, 1000 - 150 * j), (x + 40 + sw, 970 - 150 * j)], 0.22 * al, 3)
+    draw_figure(cv, 790, 960, 0.5, al, 1.0, heart=True)                                         # the Buddha, unmoved
+    shake = 5 * math.sin(t * 40) * float(sm(t0 - 0.2, t0, t) * (1 - sm(t0 + 4, t0 + 4.5, t)))
+    shrink = float(sm(tb + 0.8, tb + 2.0, t))
+    villager(cv, 230 + shake, 1150, 3.0 - 0.3 * shrink, 1, al)                                   # the brahman
+    for x, y, sz in insults_state(t): sharp(cv, x, y, sz, al)
+
+def sc_offer(t, al, cv, a, b):
+    """the Buddha's question, pictured: a host offers food to guests; they don't take it; it stays the host's.
+    options: "refuse" (line where the guests decline, default at+2)."""
+    e = t - a; sc = scene("offer"); tr = line_t(sc.get("refuse", sc["at"] + 2))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.0, 0.6, e)))
+    stroke(cv["line"], [(50, 1150), (50, 720), (230, 600), (410, 720), (410, 1150)], al * float(sm(-0.6, 0.8, e)), 6)   # the house
+    stroke(cv["line"], [(180, 1150), (180, 930), (290, 930), (290, 1150)], al, 4)
+    S = 2.7; hx0 = 480
+    villager(cv, hx0, 1150, S, 1, al)                                                              # the host
+    offer = float(sm(0.6, 1.6, e)) * (1 - float(sm(tr + 1.0, tr + 2.0, t)))
+    bx = hx0 + 55 + 60 * offer; by = 1150 - 72 * S
+    stroke(cv["line"], [(hx0 + 10, 1150 - 66 * S), (bx - 12, by + 6)], al, 8)                      # his arm, holding out the bowl
+    draw_bowl(cv, bx + 14, by, 0.26, 0.6, al)
+    for k in range(3):                                                                              # steam
+        u = (t * 0.5 + k / 3) % 1; sx = bx + 14 * k
+        stroke(cv["thin"], curve((sx, by - 40 - 60 * u), (sx + 6, by - 60 - 60 * u), (sx - 2, by - 85 - 60 * u), n=10), 0.5 * al * (1 - u), 2)
+    walk = float(sm(tr + 0.6, tr + 3.0, t))
+    for k, gx in enumerate((760, 900)):                                                            # the guests: no, thank you
+        turn = 1 if t < tr + 0.6 else -1
+        villager(cv, gx + 300 * walk, 1150, 2.5, -turn, al * (1 - float(sm(0.7, 1.0, walk))), ph=(t * 6 if 0 < walk < 1 else None))
+    if t > tr - 0.1 and t < tr + 1.4:
+        speech(cv, 830, 780, 1.0, al * float(sm(tr - 0.1, tr + 0.2, t) * (1 - sm(tr + 1.1, tr + 1.4, t))), "No, thank you.", (0.2, 1))
+
+def sc_today_comment(t, al, cv, a, b):
+    """"you, today": a cruel comment (option "remark") flies in from the phone; it stops short; from "refuse"
+    (line, default at+2) they put the phone down and it drifts away, never taken in."""
+    e = t - a; sc = scene("today_comment"); tc = line_t(sc.get("comes", sc["at"] + 1)) + 0.3; tr = line_t(sc.get("refuse", sc["at"] + 2)) + 0.2
+    stroke(cv["line"], [(40, 1120), (1040, 1120)], al, 5, 3, float(sm(-1.0, 0.8, e)))
+    stroke(cv["line"], [(600, 943), (820, 943)], al, 7, 5); stroke(cv["line"], [(710, 943), (710, 1118)], al, 6)   # side table
+    person_sit(cv, 300, 1120, 2.4, al, d=1, desk=False)
+    down = float(sm(tr, tr + 0.8, t))
+    px, py = 470 + (660 - 470) * down, 830 + (930 - 830) * down                                     # the phone: in hand, then set down
+    fill(cv["line"], [(px - 16, py - 30), (px + 16, py - 30), (px + 16, py + 30), (px - 16, py + 30)], al)
+    if down < 0.5: gold_add(cv, np.roll(np.roll(PHONE_GLOW, int(py - 930), 0), int(px - 336), 1), 0.4 * al * (1 - 2 * down))
+    f = float(sm(tc, tc + 0.7, t)); g = float(sm(tr + 0.3, tr + 2.2, t))
+    if t > tc:
+        x = px + (560 - px) * f + 520 * g; y = py + (620 - py) * f - 120 * g
+        speech(cv, x, y, 1.0, al * (1 - g), REMARK(), None, jag=True)
+
 PETALS = np.random.default_rng(SEED + 3).random((40, 4))
 def sc_letgo(t, al, cv, a, b):
     e = t - a; sc = scene("letgo"); d0 = line_t(sc.get("release", sc["at"] + 1)) - 0.2
@@ -990,7 +1064,8 @@ KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty
          "temple": sc_temple, "letgo": sc_letgo,
          "today_desk": sc_today_desk, "today_night": sc_today_night, "today_cafe": sc_today_cafe,
          "saiweng": sc_saiweng, "today_news": sc_today_news,
-         "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels}
+         "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
+         "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
 ZOOM = {"saiweng": (1.22, 540.0, 1150.0)}                                  # wide scenes drawn closer: scale about a point

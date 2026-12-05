@@ -1,0 +1,138 @@
+{
+ "id": "015_the_insult",
+ "format": "story",
+ "lines": [
+  {
+   "say": "Once, near Rajagaha, an angry brahmin came to the Buddha.",
+   "gap": 0.5
+  },
+  {
+   "say": "A man of his clan had become a monk, and he was furious.",
+   "gap": 0.5
+  },
+  {
+   "say": "So he hurled insult after insult.",
+   "gap": 1.0
+  },
+  {
+   "say": "The Buddha listened, calm. Then he asked a question.",
+   "gap": 0.6
+  },
+  {
+   "say": "When friends visit your home, do you offer them food?",
+   "gap": 0.4
+  },
+  {
+   "say": "Sometimes, yes.",
+   "gap": 0.5
+  },
+  {
+   "say": "And if they don't accept it, whose food is it?",
+   "gap": 0.5
+  },
+  {
+   "say": "Then it's still mine.",
+   "gap": 0.8
+  },
+  {
+   "say": "In the same way, said the Buddha,",
+   "cap": "\"In the same way,\" said the Buddha,",
+   "gap": 0.3
+  },
+  {
+   "say": "I don't accept your insults. They're all yours.",
+   "cap": "\"I don't accept your insults. They're all yours.\"",
+   "gap": 1.2
+  },
+  {
+   "say": "Someone may be harsh with you today.",
+   "gap": 0.5
+  },
+  {
+   "say": "A rude comment. A cutting word.",
+   "gap": 0.6
+  },
+  {
+   "say": "You don't have to pick it up.",
+   "gap": 0.9
+  },
+  {
+   "say": "What if their anger is a gift you can simply refuse?",
+   "gap": 0.8
+  },
+  {
+   "say": "Let them keep it.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 9,
+ "close": 13,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "insult",
+   "throw": 2,
+   "back": 9
+  },
+  {
+   "at": 4,
+   "kind": "offer",
+   "refuse": 6
+  },
+  {
+   "at": 8,
+   "kind": "insult"
+  },
+  {
+   "at": 10,
+   "kind": "today_comment",
+   "comes": 11,
+   "refuse": 12,
+   "remark": "Who even asked you?"
+  },
+  {
+   "at": 13,
+   "kind": "letgo",
+   "release": 14,
+   "memory": "words"
+  }
+ ],
+ "cover": {
+  "title": "The gift\nhe refused"
+ },
+ "sources": [
+  {
+   "claim": "Akkosa Sutta (SN 7.2): near Rajagaha, in the Bamboo Grove, the brahman Akkosaka Bharadvaja, angry that a brahman of the Bharadvaja clan had gone forth under the Buddha, insulted him with rude, harsh words. The Buddha asked whether friends and relatives come to him as guests and whether he serves them food; if they don't accept it, to whom does it belong? 'Those foods are all mine.' The Buddha: what you insult me with, I don't accept from you. It's all yours (Thanissaro Bhikkhu translation)",
+   "url": "https://www.accesstoinsight.org/tipitaka/sn/sn07/sn07.002.than.html",
+   "fetched": "2026-12-06"
+  }
+ ],
+ "math": [
+  {
+   "expr": "7",
+   "expect": "7",
+   "note": "Samyutta Nikaya chapter 7, sutta 2 (SN 7.2), Access to Insight"
+  },
+  {
+   "expr": "2",
+   "expect": "2",
+   "note": "sutta number 2 in SN 7"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-10T14:00:00+05:30",
+  "instagram_caption": "An angry man came to the Buddha and hurled insult after insult. The Buddha listened, calm, and asked: if guests refuse the food you offer, whose food is it? \"Still mine.\" \"In the same way, I don't accept your insults. They're all yours.\" 🪷\n\nThis is the Akkosa Sutta (SN 7.2), a teaching from the Pali Canon.\n\nSomeone may be harsh with you today. A rude comment, a cutting word. You don't have to pick it up.\n\nWhat's one harsh word you're ready to hand back?\n\n#thecosmicpause #buddha #buddhism #wisdom #mindfulness",
+  "youtube_title": "The Buddha and the Insult: You Don't Have to Accept It 🪷",
+  "youtube_description": "An angry brahmin insults the Buddha again and again. The Buddha stays calm and asks: when guests refuse the food you offer, whose food is it? \"Then it's still mine.\" \"In the same way, I don't accept your insults. They're all yours.\" Then the same lesson, today: a rude comment you don't have to pick up. A retelling of the Akkosa Sutta (SN 7.2) from the Pali Canon.\n\nSources:\n• Access to Insight, \"Akkosa Sutta: Insult\" (SN 7.2), translated by Thanissaro Bhikkhu\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#buddhism #wisdom #Shorts",
+  "youtube_tags": [
+   "buddha",
+   "akkosa sutta",
+   "insult",
+   "buddhist story",
+   "anger",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
