@@ -1,0 +1,176 @@
+{
+ "id": "013_who_knows",
+ "format": "story",
+ "lines": [
+  {
+   "say": "Long ago, an old man lived near China's northern border.",
+   "gap": 0.6
+  },
+  {
+   "say": "One day, his horse ran off, across the border.",
+   "gap": 0.6
+  },
+  {
+   "say": "Everyone felt sorry for him. What bad luck!",
+   "cap": "Everyone felt sorry for him. \"What bad luck!\"",
+   "gap": 0.4
+  },
+  {
+   "say": "Who knows? said the old man. This may bring good luck.",
+   "cap": "\"Who knows?\" said the old man. \"This may bring good luck.\"",
+   "gap": 0.8
+  },
+  {
+   "say": "Months later, it came back, leading fine wild horses.",
+   "gap": 0.6
+  },
+  {
+   "say": "What good luck! Who knows? This may bring bad luck.",
+   "cap": "\"What good luck!\"\n\"Who knows? This may bring bad luck.\"",
+   "gap": 0.8
+  },
+  {
+   "say": "His son loved riding them. He fell, and broke his leg.",
+   "gap": 0.6
+  },
+  {
+   "say": "Who knows? This may bring good luck.",
+   "cap": "\"Who knows? This may bring good luck.\"",
+   "gap": 0.8
+  },
+  {
+   "say": "A year later, raiders invaded. The young men went to fight.",
+   "gap": 0.5
+  },
+  {
+   "say": "Nine in ten of them died.",
+   "gap": 0.9
+  },
+  {
+   "say": "His broken leg kept him home. Father and son both lived.",
+   "gap": 1.2
+  },
+  {
+   "say": "We still decide too fast.",
+   "gap": 0.5
+  },
+  {
+   "say": "The job you didn't get. The plan that fell apart.",
+   "gap": 0.6
+  },
+  {
+   "say": "We call it a disaster, before the story is over.",
+   "gap": 0.9
+  },
+  {
+   "say": "What if, for now, you just said, who knows?",
+   "cap": "What if, for now, you just said, \"Who knows?\"",
+   "gap": 0.7
+  },
+  {
+   "say": "The story isn't finished yet.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 10,
+ "close": 14,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "saiweng",
+   "runs": 1,
+   "back": 4,
+   "ride": 6,
+   "war": 8,
+   "dead": 9,
+   "safe": 10,
+   "talk": [
+    {
+     "at": 2,
+     "who": "them",
+     "text": "What bad luck!",
+     "word": "what"
+    },
+    {
+     "at": 3,
+     "who": "old",
+     "text": "Who knows?"
+    },
+    {
+     "at": 5,
+     "who": "them",
+     "text": "What good luck!"
+    },
+    {
+     "at": 5,
+     "who": "old",
+     "text": "Who knows?",
+     "word": "who"
+    },
+    {
+     "at": 7,
+     "who": "old",
+     "text": "Who knows?"
+    }
+   ]
+  },
+  {
+   "at": 11,
+   "kind": "today_news",
+   "news": [
+    "Not selected.",
+    "Plans cancelled."
+   ],
+   "news_words": [
+    "job",
+    "plan"
+   ],
+   "verdict_word": "disaster",
+   "remark": "Disaster!"
+  },
+  {
+   "at": 14,
+   "kind": "letgo",
+   "memory": "words",
+   "release": 15
+  }
+ ],
+ "cover": {
+  "title": "Good luck?\nBad luck?"
+ },
+ "sources": [
+  {
+   "claim": "'The old man lost his horse' (塞翁失馬) is a parable from the Huainanzi, chapter 18 (人間訓), 2nd century BC: an old man near the border loses his horse, which runs into the territory of the Hu; he asks how anyone knows it won't bring good luck; months later it returns with fine Hu horses; his son loves riding, falls and breaks his leg; a year later the Hu invade, able-bodied men fight and nine in ten of those near the border die, but the son is spared by his lameness, and father and son both survive",
+   "url": "https://en.wikipedia.org/wiki/The_old_man_lost_his_horse",
+   "fetched": "2026-12-05"
+  }
+ ],
+ "math": [
+  {
+   "expr": "9/10",
+   "expect": "0.9",
+   "note": "'nine out of ten' (死者十九) of the border men died, per the Huainanzi text quoted on Wikipedia"
+  },
+  {
+   "expr": "18",
+   "expect": "18",
+   "note": "Huainanzi chapter 18, 'In the World of Man'"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-08T14:00:00+05:30",
+  "instagram_caption": "His horse ran away. Bad luck? It came back with more horses. Good luck? His son broke his leg... and that leg kept him out of a war. 🐎\n\nThis is \"The old man lost his horse\", a parable from the Huainanzi, a Chinese classic of the 2nd century BC, chapter 18. Every time, the old man only said: \"Who knows?\"\n\nWe still decide too fast. The rejection, the plan that fell apart... we call it a disaster before the story is over.\n\nWhat \"bad luck\" in your life turned out to be a blessing?\n\n#thecosmicpause #wisdomstories #taoism #mindfulness #perspective",
+  "youtube_title": "Good Luck? Bad Luck? Who Knows? An Ancient Chinese Story 🐎",
+  "youtube_description": "An old man near China's northern border loses his horse. \"Who knows? This may bring good luck.\" It returns with fine wild horses. \"Who knows? This may bring bad luck.\" His son falls and breaks his leg, and a year later that leg keeps him home from a war in which nine in ten young men die. Then the same story, today: the job you didn't get, the plan that fell apart, called a disaster before the story is over. A retelling of \"The old man lost his horse\" (塞翁失馬) from the Huainanzi, chapter 18 (2nd century BC).\n\nSources:\n• Wikipedia, \"The old man lost his horse\" (with the Huainanzi text and translation)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#wisdom #taoism #Shorts",
+  "youtube_tags": [
+   "the old man lost his horse",
+   "sai weng lost his horse",
+   "who knows",
+   "good luck bad luck",
+   "taoism",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}

@@ -21,6 +21,9 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
              option "memory": "woman" (default) or "words"
   today_desk  "you, today": an office; a sharp remark flies from a colleague at "hit" (default at+1) into a thought bubble
              over the person at the desk; the colleague leaves at "gone" (default at+2)
+  saiweng     "The old man lost his horse" (Huainanzi 18) in one frontier scene: options "runs", "back", "ride" (the son
+             falls on the word "fell"), "war", "dead", "safe" (line indices) and "talk" (speech bubbles)
+  today_news  "you, today": bad news on a laptop, then the verdict (option "remark") in a thought bubble
   today_cafe  "you, today": asking a friend for advice and cutting in with "...but"; each "but" bubble fills your
              coffee cup to the brim, then the friend's advice falls as golden drops and spills over: nothing more fits. options: "ask" line (default at+1), "buts" line (default at+2; the 2nd and 3rd
              come on the next line), "but_words" (3 short texts)
@@ -158,19 +161,20 @@ def path_at(u):
 
 def fill(canvas, poly, al):
     cv2.fillPoly(canvas, [np.round(np.asarray(poly) * 4).astype(np.int32)], int(255 * min(al, 1)), cv2.LINE_AA, 2)
-def traveller(cv, x, y, s, d, ph, al):
+def traveller(cv, x, y, s, d, ph, al, bundle=True, staff=True):
     """an ink traveller: straw hat, robe, bundle, staff. feet at (x, y), facing d (+1 right), step phase ph."""
     sw = math.sin(ph); bob = 2.5 * abs(math.cos(ph))
     def P_(pts): return np.array([[x + d * px * s, y + (py - bob * (py < -20)) * s] for px, py in pts])
     fill(cv["line"], P_([(-12, -80), (12, -80), (20, -24), (-18, -24)]), al)                     # robe
     fill(cv["line"], P_([(-36, -90), (0, -114), (36, -90), (0, -84)]), al)                       # straw hat
-    c = P_([(-17, -66)])[0]; cv2.circle(cv["line"], (int(c[0] * 4), int(c[1] * 4)), int(11 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)   # bundle
+    if bundle: c = P_([(-17, -66)])[0]; cv2.circle(cv["line"], (int(c[0] * 4), int(c[1] * 4)), int(11 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)   # bundle
     for k in (1, -1):                                                                           # legs, one step apart
         fx = 10 * sw * k
         stroke(cv["line"], P_([(3 * k, -26), (fx, -2)]), al, max(2, 5 * s))
         stroke(cv["line"], P_([(fx, -2), (fx + 6, -1)]), al, max(2, 4 * s))
-    hand = P_([(12, -60)])[0]; foot = P_([(30 + 6 * sw, 0)])[0]                                  # staff swings with the step
-    stroke(cv["line"], [hand + (foot - hand) * -0.35, foot], al, max(2, 3 * s))
+    if staff:
+        hand = P_([(12, -60)])[0]; foot = P_([(30 + 6 * sw, 0)])[0]                              # staff swings with the step
+        stroke(cv["line"], [hand + (foot - hand) * -0.35, foot], al, max(2, 3 * s))
 
 HUT = np.array([[742, 440], [790, 398], [838, 440]], np.float64)
 def sc_mountain(t, al, cv, a, b):
@@ -301,8 +305,8 @@ def memory(cv, x, y, s, al, content="woman"):
     else: woman(cv, x, cy + 70 * s, 1.15 * s, al, ink="thin")
 
 def REMARK():
-    """the sharp remark in the "you, today" scenes (option "remark" on today_desk)."""
-    sc = next((x for x in SCENES if x["kind"] == "today_desk"), {})
+    """the words in the "you, today" thought bubble (option "remark" on whichever scene sets it)."""
+    sc = next((x for x in SCENES if "remark" in x), {})
     return sc.get("remark", "Is this your best?")
 
 def word_t(line, prefix, default=None):
@@ -646,6 +650,167 @@ def sc_today_night(t, al, cv, a, b):
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 PHONE_GLOW = np.exp(-(((_xx - 336) / 90) ** 2 + ((_yy - 930) / 70) ** 2)).astype(np.float32); del _yy, _xx
 
+# ---------- "The old man lost his horse" (Huainanzi 18): the frontier farm ----------
+def horse(cv, x, y, s, d, al, ph=0.0, run=0.0, rear=0.0, ink="line"):
+    """an ink horse, side view, hooves at (x, y), facing d; run 0..1 = gallop strength at phase ph; rear lifts the front."""
+    if al <= 0: return
+    c, si = math.cos(-rear * 0.55), math.sin(-rear * 0.55)
+    def P_(pts):
+        p = np.asarray(pts, np.float64) - [-45, 0]
+        p = np.stack([p[:, 0] * c - p[:, 1] * si, p[:, 0] * si + p[:, 1] * c], 1) + [-45, 0]
+        return np.stack([x + d * p[:, 0] * s, y + p[:, 1] * s], 1)
+    bob = 4 * run * abs(math.sin(ph))
+    body = np.stack([62 * np.cos(ANG), -98 - bob + 27 * np.sin(ANG)], 1)
+    fill(cv[ink], P_(body), al)
+    fill(cv[ink], P_([(30, -112 - bob), (52, -128 - bob), (82, -170 - bob), (96, -166 - bob), (70, -112 - bob), (48, -88 - bob)]), al)   # neck
+    fill(cv[ink], P_([(78, -176 - bob), (92, -172 - bob), (122, -140 - bob), (114, -130 - bob), (84, -146 - bob)]), al)              # head
+    fill(cv[ink], P_([(82, -174 - bob), (86, -192 - bob), (92, -172 - bob)]), al)                                                     # ear
+    sw = 10 * math.sin(ph * 0.5) * (1 - run) + 0
+    stroke(cv[ink], P_(curve((-58, -112 - bob), (-80, -100 - bob + 10 * run), (-88 - 14 * run, -64 + sw - 20 * run), n=20)), al, max(2, 7 * s), max(2, 3 * s))  # tail
+    for k, (hx, off) in enumerate(((-42, 0.0), (-30, 1.6), (40, 3.1), (50, 4.7))):                         # legs
+        sw_ = math.sin(ph + off) * run; fx = hx + 26 * sw_; kx = hx + 10 * sw_ + (8 if hx > 0 else -6) * run
+        lift = max(0.0, -math.cos(ph + off)) * 16 * run
+        if hx > 0 and rear > 0: fx, lift = hx + 30 * rear, 40 * rear
+        stroke(cv[ink], P_([(hx, -86 - bob), (kx, -44 - lift * 0.6), (fx, -2 - lift)]), al, max(2, 7 * s), max(2, 5 * s))
+
+def villager(cv, x, y, s, d, al, crutch=False, ph=None, ink="line", ride=False):
+    """a plain figure in a robe with a topknot, facing d; walking if ph is given; leaning on a crutch if crutch."""
+    if al <= 0: return
+    sw = math.sin(ph) if ph is not None else 0.0
+    T = lambda pts: np.array([[x + d * px * s, y + py * s] for px, py in pts])
+    if ride:                                                                                        # seated astride: short robe, leg hanging
+        fill(cv[ink], T([(-11, -80), (11, -80), (16, -40), (-14, -40)]), al)
+        stroke(cv[ink], T([(2, -44), (20, -30), (12, -4)]), al, max(2, 6 * s))
+    else: fill(cv[ink], T([(-11, -80), (11, -80), (18, -26), (-17, -26)]), al)
+    for k in ((1, -1) if not ride else ()):
+        fx = 9 * sw * k + (4 if crutch and k == -1 else 0)
+        stroke(cv[ink], T([(3 * k, -28), (fx, -2)]), al, max(2, 5 * s))
+    h = T([(1, -94)])[0]
+    cv2.circle(cv[ink], (int(h[0] * 4), int(h[1] * 4)), int(12 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    k_ = T([(-3, -108)])[0]; cv2.circle(cv[ink], (int(k_[0] * 4), int(k_[1] * 4)), int(5 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    if ink == "line": eye(cv, h[0], h[1], s * 0.75, d)
+    if crutch:
+        stroke(cv[ink], T([(14, -70), (22, -2)]), al, max(2, 4 * s)); stroke(cv[ink], T([(8, -72), (20, -70)]), al, max(2, 4 * s))
+        stroke(cv["red"], T([(-5, -16), (-1, -8)]), 0.8 * al, max(2, 4 * s))                       # the bound leg
+
+GROUND = 1150
+HILLS = curve((-30, 820), (200, 780), (420, 800), (640, 760), (860, 790), (1110, 770), n=200)
+def hill_y(x): return float(np.interp(x, HILLS[:, 0], HILLS[:, 1]))
+def frontier(cv, t, al, e):
+    stroke(cv["line"], [(-20, GROUND), (1100, GROUND)], al, 5, 3, float(sm(-3.0, 0.5, e)))
+    stroke(cv["thin"], HILLS, 0.6 * al, 3)
+    cv2.circle(cv["thin"], (760 * 4, 560 * 4), 60 * 4, int(255 * 0.55 * al), 3, cv2.LINE_AA, 2)          # pale sun
+    for bx, by in ((300, 520), (350, 560)):                                                           # two birds
+        stroke(cv["thin"], [(bx - 16, by - 6), (bx, by), (bx + 16, by - 6)], 0.6 * al, 3)
+    wall = []                                                                                       # the border wall on the hills
+    for xx in np.arange(560, 1090, 22):
+        yy = hill_y(xx) - 14; wall += [(xx, yy), (xx, yy - 10 if int(xx / 22) % 2 else yy)]
+    stroke(cv["thin"], wall, 0.7 * al, 3)
+    stroke(cv["thin"], [(900, hill_y(900) - 14), (900, hill_y(900) - 60), (940, hill_y(940) - 60), (940, hill_y(940) - 14)], 0.7 * al, 3)  # watchtower
+    stroke(cv["line"], [(40, 940), (155, 860), (275, 940)], al, 6)                                 # the old man's house
+    for xx in (70, 245): stroke(cv["line"], [(xx, 935), (xx, GROUND)], al, 5)
+    stroke(cv["line"], [(135, GROUND), (135, 1055), (180, 1055), (180, GROUND)], al, 4)
+    for xx in np.arange(440, 800, 60): stroke(cv["line"], [(xx, 1075), (xx, GROUND)], al, 4)         # the horse pen
+    stroke(cv["line"], [(440, 1092), (500, 1092)], al, 3); stroke(cv["line"], [(560, 1092), (800, 1092)], al, 3)
+    stroke(cv["line"], [(440, 1122), (500, 1122)], al, 3); stroke(cv["line"], [(560, 1122), (800, 1122)], al, 3)
+
+def talk(cv, t, sc):
+    """speech bubbles from scene option "talk": [{"at": line, "who": "old"|"them", "text": ..., "word": prefix}]"""
+    items = sc.get("talk", []); times = []
+    for it in items: times.append(word_t(it["at"], it["word"]) if it.get("word") else line_t(it["at"]))
+    for k, it in enumerate(items):
+        t0 = times[k] - 0.15; nxt = [times[j] for j in range(len(items)) if j > k and items[j]["who"] == it["who"]]
+        t1 = min([t0 + 3.4] + [n - 0.2 for n in nxt])
+        a_ = float(sm(t0, t0 + 0.25, t) * (1 - sm(t1 - 0.25, t1, t)))
+        if a_ > 0.003:
+            if it["who"] == "old": speech(cv, 360, 690, 1.0, a_, it["text"], (-0.2, 1))
+            else: speech(cv, 760, 640, 1.0, a_, it["text"], (0.5, 1), jag=it.get("jag", False))
+
+def sc_saiweng(t, al, cv, a, b):
+    """the whole frontier tale in one place. options (line indices): runs, back, ride, war, safe; "talk" bubbles."""
+    e = t - a; sc = scene("saiweng"); g = lambda k, dflt: line_t(sc.get(k, dflt))
+    t_run, t_back, t_ride, t_war, t_safe = g("runs", 1) + 0.3, g("back", 4), g("ride", 6), g("war", 8), g("safe", 10)
+    t_fall = word_t(sc.get("ride", 6), "fell") - 0.4
+    frontier(cv, t, al, e)
+    old_x = 350; traveller(cv, old_x, GROUND, 1.5, 1, 0, al, bundle=False)                         # the old man
+    talk(cv, t, sc)
+    # the first horse: in the pen, runs off, comes back leading two more, later ridden by the son
+    if t < t_run + 2.4:
+        u = float(sm(t_run, t_run + 2.4, t)); hx = 620 + 700 * u ** 1.3
+        horse(cv, hx, 1150, 1.25, 1, al, ph=(t - t_run) * 9, run=float(sm(t_run - 0.2, t_run + 0.3, t)))
+    if t > t_back - 0.2:
+        out = float(sm(t_ride - 0.2, t_ride + 0.4, t))                                             # horse 1 leaves the pen to be ridden
+        for k, (px, sz) in enumerate(((560, 1.25), (690, 1.0), (800, 0.9))):
+            u = float(sm(t_back + 0.25 * k, t_back + 2.6 + 0.25 * k, t))
+            hx = 1300 + (px - 1300) * u; run = 1 - float(sm(0.75, 1.0, u))
+            if k == 0 and t > t_ride - 0.2 and t < t_war: continue
+            horse(cv, hx, 1150, sz, -1, al, ph=(t - t_back) * 9 + k, run=run)
+    if t_ride - 0.2 < t < t_war:                                                                    # the son rides... and falls
+        rr = float(sm(t_fall - 0.4, t_fall, t)) * (1 - float(sm(t_fall + 0.5, t_fall + 1.0, t)))
+        u = float(sm(t_ride, t_fall, t)); hx = 560 + 260 * u
+        back = float(sm(t_fall + 1.0, t_fall + 3.0, t)); hx -= 260 * back                          # then trots back to the pen
+        hal = al
+        hd = -1 if 0 < back < 1 else 1
+        horse(cv, hx, 1150, 1.25, hd, hal, ph=(t - t_ride) * 9, run=(float(sm(t_ride, t_ride + 0.5, t)) * (1 - rr) * (1 - float(sm(t_fall, t_fall + 0.6, t)))) + 0.5 * (0 < back < 1), rear=rr)
+        fall = float(sm(t_fall, t_fall + 0.6, t))
+        if fall < 1:                                                                                # in the saddle
+            sx, sy = hx + 0 * 1.25, 1150 - 125 * 1.25
+            ang = -1.2 * fall
+            pts_x = sx + 60 * fall; pts_y = sy + (1150 - sy) * fall ** 2
+            villager_rot(cv, pts_x, pts_y + 40 * 1.3 * (1 - fall), 1.3, al, ang, ride=fall < 0.15)
+        else:
+            villager_rot(cv, 820 + 70, 1150 - 12, 1.3, al * (1 - float(sm(t_fall + 1.6, t_fall + 2.2, t))), -1.5)   # on the ground
+    son_x = 285
+    if t > t_fall + 1.8:                                                                            # the son, with a crutch, by his father
+        villager(cv, son_x, GROUND, 1.3, 1, al * float(sm(t_fall + 1.8, t_fall + 2.6, t)), crutch=True)
+    # neighbours come to talk, until the war
+    na = al * float(sm(g("runs", 1) + 1.0, g("runs", 1) + 1.8, t)) * (1 - float(sm(t_war - 0.3, t_war + 0.3, t)))
+    if na > 0.003:
+        for k, nx in enumerate((880, 960)): villager(cv, nx, GROUND, 1.25, -1, na)
+    # war: banners on the far wall, young men marching off; most never come back
+    if t > t_war - 0.3:
+        wa = al * float(sm(t_war - 0.3, t_war + 0.6, t))
+        dead = float(sm(g("dead", 9), g("dead", 9) + 2.0, t))
+        for k in range(10):
+            x0 = 640 + 46 * k - 90 * (t - t_war); yy = hill_y(min(1080, max(0, x0))) - 16
+            if 0 < x0 < 1080:
+                stroke(cv["line"], [(x0, yy), (x0, yy - 58)], wa * (1 - 0.8 * dead), 3)
+                if k % 3 == 0: fill(cv["red"], [(x0, yy - 58), (x0 + 26, yy - 50), (x0, yy - 40)], wa * (1 - 0.8 * dead))
+        for k in range(10):                                                                         # ten young men walk toward the hills
+            u = float(np.clip((t - t_war - 0.15 * k) / 6.0, 0, 1)); x = 300 + 42 * k + 220 * u
+            fade = 1.0 if k == 9 else 1 - dead
+            if u > 0: villager(cv, x, hill_y(x) + 26, 0.62 - 0.12 * u, 1, wa * fade * (1 - float(sm(t_safe - 0.4, t_safe + 0.4, t))), ph=(t - t_war) * 7, ink="thin")
+    if t > t_safe - 0.3:                                                                            # father and son, safe
+        lg = al * float(sm(t_safe, t_safe + 1.6, t))
+        gold_add(cv, SAFE_GLOW, 0.18 * lg)
+        cv2.circle(cv["red"], (int(old_x * 4), int((GROUND - 70 * 1.5) * 4)), int(8 * 4 * float(sm(t_safe + 0.8, t_safe + 1.2, t))), int(255 * al), -1, cv2.LINE_AA, 2)
+
+def villager_rot(cv, x, y, s, al, ang, ride=False):
+    """the son as he tumbles: a villager rotated about his middle (drawn into a scratch layer then warped)."""
+    if al <= 0: return
+    tmp = {"line": np.zeros((H, W), np.uint8), "red": np.zeros((H, W), np.uint8)}
+    villager(tmp, x, y, s, 1, al, ride=ride)
+    M = cv2.getRotationMatrix2D((x, y - 50 * s), math.degrees(-ang), 1.0)
+    np.maximum(cv["line"], cv2.warpAffine(tmp["line"], M, (W, H)), out=cv["line"])
+
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+SAFE_GLOW = np.exp(-(((_xx - 320) / 240) ** 2 + ((_yy - 1060) / 220) ** 2)).astype(np.float32); del _yy, _xx
+
+def sc_today_news(t, al, cv, a, b):
+    """"you, today": news on the laptop ("news": two short texts, on the words "news_words"), then the verdict
+    (option "remark") lands in a thought bubble on the word "verdict_word" of the next line."""
+    e = t - a; sc = scene("today_news"); ln = sc.get("news_line", sc["at"] + 1)               # the line that names the news
+    news = sc.get("news", ["Not selected.", "Plans cancelled."]); nw = sc.get("news_words", ["job", "plan"])
+    t1 = word_t(ln, nw[0]) - 0.3; t2 = word_t(ln, nw[1]) - 0.3
+    tv = word_t(ln + 1, sc.get("verdict_word", "disaster")) - 0.2
+    stroke(cv["line"], [(40, 1120), (1040, 1120)], al, 5, 3, float(sm(-1.0, 0.8, e)))
+    stroke(cv["thin"], [(640, 420), (960, 420), (960, 660), (640, 660), (640, 420)], 0.5 * al, 3, None, float(sm(-0.6, 1.0, e)))
+    stroke(cv["thin"], [(800, 420), (800, 660)], 0.5 * al, 2)
+    person_sit(cv, 230, 1120, 2.0, al, slump=float(sm(t1 + 0.3, t1 + 1.2, t)))
+    speech(cv, 560, 720, 1.0, al * float(sm(t1, t1 + 0.25, t) * (1 - sm(t2 - 0.2, t2, t))), news[0], (-0.6, 1))
+    speech(cv, 560, 720, 1.0, al * float(sm(t2, t2 + 0.25, t) * (1 - sm(tv + 0.6, tv + 1.0, t))), news[1], (-0.6, 1))
+    if t > tv: memory(cv, 254, 810, 0.9, al * float(sm(tv, tv + 0.4, t)), "words")
+
 PETALS = np.random.default_rng(SEED + 3).random((40, 4))
 def sc_letgo(t, al, cv, a, b):
     e = t - a; sc = scene("letgo"); d0 = line_t(sc.get("release", sc["at"] + 1)) - 0.2
@@ -666,8 +831,19 @@ LIGHT_FIG = np.exp(-(((_xx - 540) / 300) ** 2 + ((_yy - 860) / 300) ** 2)).astyp
 KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
          "temple": sc_temple, "letgo": sc_letgo,
-         "today_desk": sc_today_desk, "today_night": sc_today_night, "today_cafe": sc_today_cafe}
+         "today_desk": sc_today_desk, "today_night": sc_today_night, "today_cafe": sc_today_cafe,
+         "saiweng": sc_saiweng, "today_news": sc_today_news}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
+
+ZOOM = {"saiweng": (1.22, 540.0, 1150.0)}                                  # wide scenes drawn closer: scale about a point
+def zoomed(kind, t, al, cv, a, b):
+    z, px, py = ZOOM[kind]
+    tmp = {"thin": np.zeros((H, W), np.uint8), "line": np.zeros((H, W), np.uint8), "red": np.zeros((H, W), np.uint8),
+           "A": np.zeros((H, W), np.float32), "gold": None}
+    KINDS[kind](t, al, tmp, a, b)
+    M = np.float32([[z, 0, px * (1 - z)], [0, z, py * (1 - z)]])
+    for k in ("thin", "line", "red", "A"): np.maximum(cv[k], cv2.warpAffine(tmp[k], M, (W, H)), out=cv[k])
+    if tmp["gold"] is not None: gold_add(cv, cv2.warpAffine(tmp["gold"][0], M, (W, H)), 1.0)
 
 def render(f):
     t = f / FPS; z = 1 + 0.04 * t / DUR
@@ -676,7 +852,9 @@ def render(f):
     for i, s in enumerate(SCENES):
         a, b = span(i)
         al = float(sm(a - 0.35, a + 0.35, t) * (1 - sm(b - 0.35, b + 0.35, t))) if s["at"] else float(1 - sm(b - 0.35, b + 0.35, t))
-        if al > 0.003: KINDS[s["kind"]](t, al, cv, a, b)
+        if al > 0.003:
+            if s["kind"] in ZOOM: zoomed(s["kind"], t, al, cv, a, b)
+            else: KINDS[s["kind"]](t, al, cv, a, b)
     if t > B3 - 0.3:                                                         # close: ensō around the bowl + red dot
         enso(cv["A"], t, 345, 44, math.radians(215), math.radians(330), float(sm(B3 - 0.1, B3 + 2.2, t)), 1.0, 4.1)
         dr = 11 * sm(B3 + 0.6, B3 + 1.0, t)
