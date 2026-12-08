@@ -3,7 +3,6 @@
 Take the next open idea for the format, move it to Used with the date. Facts must be re-checked the same day (ROUTINE.md step 3).
 
 ## Cosmic (evening)
-- **You are older than the Earth**: You are much older than you think. The hydrogen in your body... was made in the first moments of the universe.
 - **You are an unbroken chain**: For you to be here... every single one of your ancestors had to survive. Through ice ages.
 - **You are made of borrowed atoms**: The atoms in your body are borrowed. Before they were you... they were oceans.
 - **You are at the center of it all**: Here's something astronomers know. Wherever you stand... you are at the very center...
@@ -12,7 +11,6 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - **You are mostly space**: Every atom in your body... is almost entirely empty space. If an atom were the size of a stadium...
 
 ## Pause (morning)
-- **You don't have to solve it tonight**: If your mind is racing right now... trying to fix everything at once... pause.
 - **You don't have to earn rest**: Somewhere along the way... you learned that rest has to be earned. That you can only stop...
 - **This is the only moment you live in**: You've never lived in the past. You've never lived in the future. Every moment of your life...
 - **Forgiveness is for you**: Forgiveness isn't saying it was okay. It isn't forgetting. It isn't letting them back in.
@@ -29,3 +27,5 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-05 · 010_passing_through (cosmic): The Sun is passing through you
 - 2026-12-05 · 011_trees_let_go (pause): Even trees let go
 - 2026-12-05 · 008_empty_your_cup (story): Empty Your Cup (A Cup of Tea, 101 Zen Stories)
+- 2026-12-08 · 017_older_than_earth (cosmic): You are older than the Earth
+- 2026-12-08 · 018_dont_solve_it_today (pause): You don't have to solve it today (from "You don't have to solve it tonight")

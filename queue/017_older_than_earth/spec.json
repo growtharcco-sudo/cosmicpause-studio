@@ -1,0 +1,125 @@
+{
+ "id": "017_older_than_earth",
+ "format": "cosmic",
+ "lines": [
+  {
+   "say": "You are much older than you think.",
+   "gap": 0.8
+  },
+  {
+   "say": "Every drop of water in you holds hydrogen.",
+   "gap": 0.6
+  },
+  {
+   "say": "It formed in the universe's first minutes...",
+   "gap": 0.3
+  },
+  {
+   "say": "about thirteen point eight billion years ago.",
+   "cap": "about 13.8 billion years ago.",
+   "gap": 1.1
+  },
+  {
+   "say": "Earth itself only formed about four point five billion years ago.",
+   "cap": "Earth itself only formed about 4.5 billion years ago.",
+   "gap": 1.2
+  },
+  {
+   "say": "You are carrying water older than the Earth.",
+   "gap": 1.8
+  },
+  {
+   "say": "Before the mountains, before the oceans...",
+   "gap": 0.6
+  },
+  {
+   "say": "parts of you were already here.",
+   "gap": 1.3
+  },
+  {
+   "say": "So when you feel like a stranger in this world...",
+   "gap": 0.5
+  },
+  {
+   "say": "remember.",
+   "gap": 0.7
+  },
+  {
+   "say": "You have belonged to this universe from the beginning.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 5,
+ "close": 9,
+ "cover": {
+  "title": "You are older\nthan the Earth"
+ },
+ "sources": [
+  {
+   "claim": "Around 13.8 billion years ago, the Big Bang occurred; in the following minutes (nucleosynthesis), protons and neutrons produced the earliest elements, including hydrogen",
+   "url": "https://science.nasa.gov/universe/overview/",
+   "fetched": "2026-12-08"
+  },
+  {
+   "claim": "Earth formed about 4.5 billion years ago when the solar system settled into its current layout",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "fetched": "2026-12-08"
+  },
+  {
+   "claim": "Water and body fluids are present throughout the human body, including blood and tissues",
+   "url": "https://medlineplus.gov/fluidandelectrolytebalance.html",
+   "fetched": "2026-12-08"
+  }
+ ],
+ "math": [
+  {
+   "expr": "13.8",
+   "expect": "13.8",
+   "note": "age of the universe in billions of years (NASA)"
+  },
+  {
+   "expr": "4.5",
+   "expect": "4.5",
+   "note": "age of Earth in billions of years (NASA)"
+  },
+  {
+   "expr": "round(13.8 - 4.5, 1)",
+   "expect": "9.3",
+   "note": "billions of years between primordial hydrogen and Earth forming"
+  }
+ ],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-08T20:00:00+05:30",
+  "instagram_caption": "You are much older than you think. ✨\n\nNASA notes that the universe began around 13.8 billion years ago, and hydrogen formed in its very first minutes. Earth did not form until about 4.5 billion years ago, meaning the hydrogen in every drop of water inside you is roughly 9.3 billion years older than our planet.\n\nBefore the oceans or mountains existed, parts of you were already here. You have belonged to this universe from the beginning.\n\nWhat changes for you when you remember how ancient you really are?\n\n#thecosmicpause #universe #stardust #spirituality #consciousness",
+  "youtube_title": "You Are Older Than the Earth ✨",
+  "youtube_description": "Every drop of water in your body holds hydrogen that NASA notes formed in the first minutes of the universe, around 13.8 billion years ago. Since Earth formed about 4.5 billion years ago, the hydrogen inside you is roughly 9.3 billion years older than the planet itself. You have belonged to this universe from the beginning.\n\nSources:\n• NASA Science, \"Overview\" (Universe)\n• NASA Science, \"Facts About Earth\"\n• MedlinePlus (NIH), \"Fluid and Electrolyte Balance\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#universe #space #Shorts",
+  "youtube_tags": [
+   "big bang",
+   "hydrogen",
+   "universe",
+   "age of earth",
+   "stardust",
+   "spirituality",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "swirl",
+  "galaxy",
+  "supernova",
+  "ocean"
+ ],
+ "palette": [
+  [
+   0.13,
+   0.07,
+   0.34
+  ],
+  [
+   0.03,
+   0.2,
+   0.34
+  ]
+ ]
+}
