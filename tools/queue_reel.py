@@ -3,6 +3,7 @@
   python3 tools/queue_reel.py <id>          schedule it: posts at the post_at in queue/<id>/post.json
   python3 tools/queue_reel.py <id> --now    post it right away (marks it "breaking"; GitHub posts it within minutes)
   python3 tools/queue_reel.py <id> --skip   cancel a queued Reel (creates queue/<id>/SKIP)
+  add --allow-old-sources only to re-schedule a Reel that was already checked on an earlier day
   python3 tools/queue_reel.py --slots       list the taken and the empty 08:00 / 14:00 / 20:00 slots (next 7 days)
 
 What it does: checks the files and the channel rules, makes sure the slot is free, puts video.mp4 and cover.png on the
@@ -37,7 +38,7 @@ def taken(skip_id=None):
 
 
 def slots():
-    run("git", "pull", "--rebase", "-q", check=False)
+    run("git", "pull", "--rebase", "--autostash", "-q", check=False)
     t = taken(); now = dt.datetime.now(IST); day = now.date()
     for k in range(8):
         for name, h in SLOTS.items():
@@ -52,7 +53,7 @@ def git_commit_push(vid, msg, files):
     run("git", "add", *files)
     run("git", "commit", "-q", "-m", msg, check=False)
     for _ in range(3):
-        run("git", "pull", "--rebase", "-q", check=False)
+        run("git", "pull", "--rebase", "--autostash", "-q", check=False)
         if subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0: print("pushed"); return
     sys.exit("FAILED: git push (tell the owner; never force-push)")
 
@@ -71,9 +72,11 @@ def main():
         if not os.path.exists(os.path.join(q, f)): sys.exit(f"missing queue/{vid}/{f}: render it first (python3 pipeline/make_reel.py specs/{vid}.json)")
     if os.path.exists(os.path.join(q, "result.json")): sys.exit(f"{vid} was already posted")
     spec = os.path.join(ROOT, "specs", f"{vid}.json")
-    run(sys.executable, "pipeline/make_reel.py", spec if os.path.exists(spec) else os.path.join(q, "spec.json"), "--check")
+    # sources must be fetched today for a new Reel; a Reel checked on an earlier day (a re-schedule) passes --allow-old-sources
+    run(sys.executable, "pipeline/make_reel.py", spec if os.path.exists(spec) else os.path.join(q, "spec.json"), "--check",
+        *(["--allow-old-sources"] if "--allow-old-sources" in a else []))
 
-    run("git", "pull", "--rebase", "-q", check=False)
+    run("git", "pull", "--rebase", "--autostash", "-q", check=False)
     pp = os.path.join(q, "post.json"); post = json.load(open(pp))
     if now_mode:
         post["post_at"] = dt.datetime.now(IST).replace(microsecond=0).isoformat(); post["breaking"] = True
