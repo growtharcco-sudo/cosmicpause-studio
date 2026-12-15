@@ -1,0 +1,84 @@
+{
+ "id": "020_earn_rest",
+ "format": "pause",
+ "lines": [
+  {
+   "say": "Somewhere along the way...",
+   "gap": 0.5
+  },
+  {
+   "say": "you learned that rest has to be earned.",
+   "gap": 0.9
+  },
+  {
+   "say": "That you can only stop when everything is done.",
+   "gap": 1.0
+  },
+  {
+   "say": "Yet brain scans show that rest is never idle.",
+   "gap": 0.8
+  },
+  {
+   "say": "When you pause, your mind turns inward...",
+   "gap": 0.5
+  },
+  {
+   "say": "to weave memories, meaning, and new ideas.",
+   "gap": 1.4
+  },
+  {
+   "say": "Rest isn't the opposite of work.",
+   "gap": 1.8
+  },
+  {
+   "say": "It is part of how you stay whole.",
+   "gap": 1.2
+  },
+  {
+   "say": "You don't have to earn a breath.",
+   "gap": 0.9
+  },
+  {
+   "say": "You are allowed to stop...",
+   "gap": 0.5
+  },
+  {
+   "say": "simply because you are human.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 8,
+ "cover": {
+  "title": "You don't have to\nearn rest"
+ },
+ "sources": [
+  {
+   "claim": "Review in Perspectives on Psychological Science shows that when people wakefully rest, the brain's default mode network activates for recalling personal memories, imagining the future, and socioemotional reflection",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26168472/",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "math": [],
+ "post": {
+  "slot": "morning",
+  "post_at": "2026-12-16T08:00:00+05:30",
+  "instagram_caption": "Somewhere along the way, you learned that rest has to be earned. 🌿\n\nA review in Perspectives on Psychological Science by Immordino-Yang and colleagues notes that rest is not idleness: when you wakefully rest, your brain activates its default mode network to weave together memories, reflection, and what comes next.\n\nRest is not the opposite of living well. You are allowed to pause simply because you are human.\n\nWhen did you last let yourself rest without feeling guilty?\n\n#thecosmicpause #rest #mindfulness #slowliving #innerpeace",
+  "youtube_title": "You Don't Have to Earn Rest 🌿",
+  "youtube_description": "Somewhere along the way, many of us learned that rest has to be earned. Yet a review in Perspectives on Psychological Science by Immordino-Yang and colleagues explains that rest is not idleness: during wakeful rest, the brain's default mode network supports memory, reflection, and imagining the future. You are allowed to stop simply because you are human.\n\nSources:\n• Perspectives on Psychological Science (PubMed), \"Rest Is Not Idleness: Implications of the Brain's Default Mode for Human Development and Education\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#rest #mindfulness #Shorts",
+  "youtube_tags": [
+   "rest",
+   "burnout",
+   "slow living",
+   "mindfulness",
+   "inner peace",
+   "self care",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "line",
+  "wave",
+  "breath"
+ ]
+}

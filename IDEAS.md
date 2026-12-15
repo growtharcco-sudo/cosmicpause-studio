@@ -10,7 +10,6 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - **You are mostly space**: Every atom in your body... is almost entirely empty space. If an atom were the size of a stadium...
 
 ## Pause (morning)
-- **You don't have to earn rest**: Somewhere along the way... you learned that rest has to be earned. That you can only stop...
 - **This is the only moment you live in**: You've never lived in the past. You've never lived in the future. Every moment of your life...
 - **Forgiveness is for you**: Forgiveness isn't saying it was okay. It isn't forgetting. It isn't letting them back in.
 - **Feel your feet on the ground**: If you feel anxious right now... try this with me. Feel your feet on the ground.
@@ -29,3 +28,4 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-08 · 017_older_than_earth (cosmic): You are older than the Earth
 - 2026-12-08 · 018_dont_solve_it_today (pause): You don't have to solve it today (from "You don't have to solve it tonight")
 - 2026-12-15 · 019_unbroken_chain (cosmic): You are an unbroken chain
+- 2026-12-15 · 020_earn_rest (pause): You don't have to earn rest
