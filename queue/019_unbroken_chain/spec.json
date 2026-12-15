@@ -1,0 +1,130 @@
+{
+ "id": "019_unbroken_chain",
+ "format": "cosmic",
+ "lines": [
+  {
+   "say": "Think about what it took for you to be here.",
+   "gap": 0.8
+  },
+  {
+   "say": "Every single ancestor before you had to survive.",
+   "gap": 0.7
+  },
+  {
+   "say": "Through glacial ages, across three hundred thousand years...",
+   "cap": "Through glacial ages, across 300,000 years...",
+   "gap": 0.9
+  },
+  {
+   "say": "back to the first life in Earth's oceans...",
+   "gap": 0.4
+  },
+  {
+   "say": "around three point eight billion years ago.",
+   "cap": "around 3.8 billion years ago.",
+   "gap": 1.3
+  },
+  {
+   "say": "You are an unbroken chain.",
+   "gap": 1.8
+  },
+  {
+   "say": "Not one link before you ever gave up.",
+   "gap": 1.0
+  },
+  {
+   "say": "Every storm they weathered lives on in you.",
+   "gap": 1.2
+  },
+  {
+   "say": "So when today feels too heavy...",
+   "gap": 0.6
+  },
+  {
+   "say": "remember what you come from.",
+   "gap": 0.7
+  },
+  {
+   "say": "You were built to endure.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 5,
+ "close": 8,
+ "cover": {
+  "title": "You are an\nunbroken chain"
+ },
+ "sources": [
+  {
+   "claim": "Fossils from Jebel Irhoud cave in Morocco date to about 300,000 years old, the oldest known members of Homo sapiens",
+   "url": "https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago",
+   "fetched": "2026-12-15"
+  },
+  {
+   "claim": "Global ocean temperature and glacial ice varied widely over the past 6 million years of human evolution, with larger oscillations over the past 2.5 million years",
+   "url": "https://humanorigins.si.edu/research/climate-and-human-evolution/climate-effects-human-evolution",
+   "fetched": "2026-12-15"
+  },
+  {
+   "claim": "Earth's vast oceans provided a convenient place for life to begin about 3.8 billion years ago",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "math": [
+  {
+   "expr": "300000",
+   "expect": "300000",
+   "note": "minimum age of Homo sapiens in years (Smithsonian)"
+  },
+  {
+   "expr": "3.8",
+   "expect": "3.8",
+   "note": "billions of years since life began in Earth's oceans (NASA)"
+  },
+  {
+   "expr": "6",
+   "expect": "6",
+   "note": "millions of years of glacial and climate swings during human evolution (Smithsonian)"
+  },
+  {
+   "expr": "2.5",
+   "expect": "2.5",
+   "note": "millions of years of largest glacial oscillations (Smithsonian)"
+  }
+ ],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-15T20:00:00+05:30",
+  "instagram_caption": "Think about what it took for you to be here. ✨\n\nSmithsonian fossil evidence places our species, Homo sapiens, back at least 300,000 years through wide swings in glacial ice and climate. And NASA notes that life itself began in Earth's oceans about 3.8 billion years ago.\n\nEvery single ancestor before you survived long enough for you to exist. You are an unbroken chain.\n\nWhat keeps you going on the days that feel heaviest?\n\n#thecosmicpause #universe #resilience #spirituality #perspective",
+  "youtube_title": "You Are an Unbroken Chain ✨",
+  "youtube_description": "Every single ancestor before you had to survive for you to be here today. Smithsonian research traces Homo sapiens back at least 300,000 years across wide swings in glacial ice and climate, and NASA notes life began in Earth's oceans about 3.8 billion years ago. You are an unbroken chain.\n\nSources:\n• Smithsonian Human Origins, \"Our species arose at least 300,000 years ago\"\n• Smithsonian Human Origins, \"Climate Effects on Human Evolution\"\n• NASA Science, \"Facts About Earth\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#universe #perspective #Shorts",
+  "youtube_tags": [
+   "unbroken chain",
+   "human evolution",
+   "deep time",
+   "resilience",
+   "universe",
+   "spirituality",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "swirl",
+  "figure",
+  "supernova",
+  "eye"
+ ],
+ "palette": [
+  [
+   0.05,
+   0.16,
+   0.3
+  ],
+  [
+   0.18,
+   0.05,
+   0.3
+  ]
+ ]
+}

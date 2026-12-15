@@ -3,7 +3,6 @@
 Take the next open idea for the format, move it to Used with the date. Facts must be re-checked the same day (ROUTINE.md step 3).
 
 ## Cosmic (evening)
-- **You are an unbroken chain**: For you to be here... every single one of your ancestors had to survive. Through ice ages.
 - **You are made of borrowed atoms**: The atoms in your body are borrowed. Before they were you... they were oceans.
 - **You are at the center of it all**: Here's something astronomers know. Wherever you stand... you are at the very center...
 - **You see almost none of the light**: Your eyes can only see... a tiny sliver of all the light there is. Radio waves.
@@ -29,3 +28,4 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-05 · 008_empty_your_cup (story): Empty Your Cup (A Cup of Tea, 101 Zen Stories)
 - 2026-12-08 · 017_older_than_earth (cosmic): You are older than the Earth
 - 2026-12-08 · 018_dont_solve_it_today (pause): You don't have to solve it today (from "You don't have to solve it tonight")
+- 2026-12-15 · 019_unbroken_chain (cosmic): You are an unbroken chain
