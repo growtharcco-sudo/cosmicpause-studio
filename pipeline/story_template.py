@@ -47,6 +47,8 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
   cradle, seed_ask, doors   "Kisa Gotami": the empty cradle; the Buddha asks for a mustard seed; door to door, each home has lost someone
   today_windows "you, today": one lit window at night, then ("others" line) window after window lights up
   together   closing: others appear beside the sitting figure ("join" line)
+  empty_boat "The Empty Boat" (Zhuangzi, ch. 20): an empty boat bumps yours ("bump1") calmly;
+             a second boat with someone inside ("person2", "bump2") sparks shouting ("shout") until "calm".
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -1472,6 +1474,55 @@ def sc_shore(t, al, cv, a, b):
     g = float(sm(th, th + 2.0, t))
     if g > 0: gold_add(cv, LIGHT_FIG, 0.3 * al * g)
 
+def draw_boat(cv, cx, cy, s, d, al, has_person=True, tilt=0.0):
+    """a wooden river skiff at (cx, cy), facing d (+1 right), optionally carrying a seated/standing villager."""
+    if al <= 0: return
+    if has_person:
+        villager(cv, cx - 10 * d * s, cy - 6 * s, 1.9 * s, d, al)
+    hull = curve((-110, -28), (-78, 8), (78, 8), (110, -28), n=40)
+    top = np.array([(-110, -28), (110, -28)], np.float64)
+    fill(cv["thin"], xf(np.vstack([hull, top[::-1]]), cx, cy, s, tilt), 0.25 * al)
+    stroke(cv["line"], xf(hull, cx, cy, s, tilt), al, max(2, 6 * s), max(2, 5 * s))
+    stroke(cv["line"], xf(top, cx, cy, s, tilt), al, max(2, 4 * s))
+
+def sc_empty_boat(t, al, cv, a, b):
+    """Zhuangzi ch. 20: an empty boat bumps yours ("bump1") with no anger; a boat with someone inside
+    ("person2", "bump2") brings shouting ("shout") until "calm"."""
+    e = t - a; sc = scene("empty_boat")
+    tb1 = line_t(sc.get("bump1", 1)); tp2 = line_t(sc.get("person2", 3))
+    tb2 = line_t(sc.get("bump2", 4)); tsh = line_t(sc.get("shout", 5)); tca = line_t(sc.get("calm", 7))
+    WY = 1120
+    stroke(cv["line"], [(40, WY), (1040, WY)], al, 4, 3, float(sm(-1.5, 0.6, e)))
+    for k in range(4):
+        rx = 140 + ((k * 240 + t * 28) % 860); ry = WY + 26 + (k % 2) * 20
+        stroke(cv["thin"], [(rx - 65, ry), (rx + 65, ry)], 0.45 * al, 2)
+    for k in range(3):
+        mx = 90 + ((t * 18 + k * 330) % 900); my = 690 + 75 * k
+        stroke(cv["thin"], [(mx, my), (mx + 220, my + 4)], 0.3 * al, 3)
+    bob1 = 4 * math.sin(t * 1.5); bob2 = 4 * math.cos(t * 1.3)
+    bump1_rock = 0.05 * math.sin((t - tb1 - 0.8) * 6) * float(sm(tb1 + 0.8, tb1 + 0.95, t) * (1 - sm(tb1 + 1.4, tb1 + 2.0, t)))
+    bump2_rock = 0.06 * math.sin((t - tb2 - 0.6) * 7) * float(sm(tb2 + 0.6, tb2 + 0.75, t) * (1 - sm(tb2 + 1.3, tb2 + 2.0, t)))
+    draw_boat(cv, 770, WY + bob1, 1.0, -1, al, has_person=True, tilt=bump1_rock + bump2_rock)
+    if t < tp2 + 0.4:
+        p1 = float(sm(a + 0.2, tb1 + 0.8, t))
+        ret1 = float(sm(tp2 - 0.7, tp2 + 0.3, t))
+        x_b2 = 170 + (555 - 170) * p1 - 360 * ret1
+        draw_boat(cv, x_b2, WY + bob2, 0.95, 1, al * (1 - ret1), has_person=False, tilt=-bump1_rock)
+    if t > tp2 - 0.2:
+        p2 = float(sm(tp2, tb2 + 0.6, t))
+        drift_out = float(sm(tca, tca + 2.0, t))
+        x_b2 = 160 + (555 - 160) * p2 - 220 * drift_out
+        draw_boat(cv, x_b2, WY + bob2, 0.95, 1, al * float(sm(tp2 - 0.2, tp2 + 0.4, t)), has_person=True, tilt=-bump2_rock)
+    sh = float(sm(tsh - 0.1, tsh + 0.3, t)) * (1 - float(sm(tca - 0.2, tca + 0.4, t)))
+    if sh > 0:
+        speech(cv, 740, 740, 0.95, al * sh, "Keep clear!", (0.2, 1), jag=True)
+        for k, (sx, sy) in enumerate(((660, 860), (850, 845))):
+            sharp(cv, sx + 4 * math.sin(t * 26 + k), sy, 0.42, 0.85 * al * sh)
+    calm = float(sm(tca + 0.3, tca + 1.5, t))
+    if calm > 0:
+        m = np.zeros((H, W), np.uint8); cv2.circle(m, (760, 1000), 150, 255, -1)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 36).astype(np.float32) / 255, 0.3 * al * calm)
+
 KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_today_phone, "shore": sc_shore,
          "mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
@@ -1480,7 +1531,7 @@ KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_t
          "saiweng": sc_saiweng, "today_news": sc_today_news,
          "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
          "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
-         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows,
+         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat,
          "cradle": sc_cradle, "seed_ask": sc_seed_ask, "doors": sc_doors, "today_windows": sc_today_windows, "together": sc_together}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6), "shore": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
