@@ -3,14 +3,11 @@
 Take the next open idea for the format, move it to Used with the date. Facts must be re-checked the same day (ROUTINE.md step 3).
 
 ## Cosmic (evening)
-- **You are at the center of it all**: Here's something astronomers know. Wherever you stand... you are at the very center...
 - **You see almost none of the light**: Your eyes can only see... a tiny sliver of all the light there is. Radio waves.
 - **You began as one single cell**: You began as a single cell. Smaller than a grain of sand. And from that one cell...
 - **You are mostly space**: Every atom in your body... is almost entirely empty space. If an atom were the size of a stadium...
 
 ## Pause (morning)
-- **Forgiveness is for you**: Forgiveness isn't saying it was okay. It isn't forgetting. It isn't letting them back in.
-- **Feel your feet on the ground**: If you feel anxious right now... try this with me. Feel your feet on the ground.
 - **Speak to yourself with love**: Listen to the way you talk to yourself. Would you say those words... to someone you love?
 - **Every ending is an opening**: Something in your life is ending. Maybe a chapter. A place.
 - **One small thank you**: Before you scroll away... think of one small thing. Warm water.
@@ -32,3 +29,6 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-20 · 029_only_moment (pause): This is the only moment you live in
 - 2026-12-20 · 030_borrowed_atoms (cosmic): You are made of borrowed atoms
 - 2026-12-20 · 031_empty_boat (story): The Empty Boat (Zhuangzi, ch. 20)
+- 2026-12-20 · 032_forgiveness_for_you (pause): Forgiveness is for you
+- 2026-12-20 · 033_feel_your_feet (pause): Feel your feet on the ground
+- 2026-12-20 · 034_center_of_it_all (cosmic): You are at the center of it all

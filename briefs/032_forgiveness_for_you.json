@@ -1,0 +1,79 @@
+{
+ "id": "032_forgiveness_for_you",
+ "format": "pause",
+ "lines": [
+  {
+   "say": "Forgiveness isn't saying it was okay.",
+   "gap": 0.7
+  },
+  {
+   "say": "It isn't forgetting what happened.",
+   "gap": 0.6
+  },
+  {
+   "say": "It isn't letting them back in.",
+   "gap": 1.0
+  },
+  {
+   "say": "One study in Psychological Science found...",
+   "gap": 0.4
+  },
+  {
+   "say": "that nursing a grudge kept heart rate and tension high.",
+   "gap": 1.0
+  },
+  {
+   "say": "While forgiving thoughts eased the body's stress.",
+   "gap": 1.4
+  },
+  {
+   "say": "The anger was never hurting them.",
+   "gap": 1.6
+  },
+  {
+   "say": "You were the one carrying the weight.",
+   "gap": 1.2
+  },
+  {
+   "say": "Forgiveness is not a gift for someone else.",
+   "gap": 0.8
+  },
+  {
+   "say": "It is how you put down the weight...",
+   "gap": 0.5
+  },
+  {
+   "say": "and walk away free.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 8,
+ "cover": {
+  "title": "Forgiveness\nis for you"
+ },
+ "sources": [
+  {
+   "claim": "Study in Psychological Science by Witvliet et al. (71 participants) found that nursing grudges prompted higher brow tension, skin conductance, heart rate, and blood pressure that persisted into recovery, while forgiving thoughts produced lower physiological stress responses",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11340919/",
+   "fetched": "2026-12-20"
+  }
+ ],
+ "math": [],
+ "post": {
+  "slot": "morning",
+  "post_at": "2026-12-22T08:00:00+05:30",
+  "instagram_caption": "Forgiveness isn't saying it was okay. It isn't letting them back in. 🌿\n\nOne study in Psychological Science by Witvliet and colleagues found that rehearsing hurtful memories and nursing grudges kept participants' heart rate, brow tension, and blood pressure elevated, while forgiving thoughts eased those stress responses.\n\nYou were the one carrying the weight. Forgiveness is how you set it down and walk free.\n\nWhat grudge are you finally tired of carrying?\n\n#thecosmicpause #forgiveness #lettinggo #innerpeace #mindfulness",
+  "youtube_title": "Forgiveness Is Not for Them, It's for You 🌿",
+  "youtube_description": "Forgiveness isn't saying what happened was okay, and it isn't forgetting. One study in Psychological Science by Witvliet and colleagues found that holding onto grudges kept heart rate, brow tension, and blood pressure elevated, whereas forgiving thoughts eased those stress responses. Forgiveness is how you put down the weight and walk free.\n\nSources:\n• Psychological Science (PubMed), \"Granting forgiveness or harboring grudges: implications for emotion, physiology, and health\" (Witvliet et al.)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#forgiveness #lettinggo #Shorts",
+  "youtube_tags": [
+   "forgiveness",
+   "letting go",
+   "inner peace",
+   "emotional healing",
+   "grudges",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
