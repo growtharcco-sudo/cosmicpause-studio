@@ -1,0 +1,29 @@
+{
+ "id": "025_next_chapter",
+ "format": "clip",
+ "reflection": true,
+ "clip": {
+  "file": "clips/footprints.mp4",
+  "crop": "618:1098:60:92",
+  "y": 0.36,
+  "shade": 0.55,
+  "parts": [
+   "Some people were only|meant to walk you|to the next chapter,|not live in it."
+  ]
+ },
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-21T20:00:00+05:30",
+  "instagram_caption": "Some people were only meant to walk you to the next chapter, not live in it.\n\nWhat they gave you was real. Letting go doesn't erase it. 🤍\n\nWho walked with you for just one chapter?\n\n#thecosmicpause #lettinggo #newchapter #healing #mindfulness",
+  "youtube_title": "Some People Are Only for One Chapter 🤍",
+  "youtube_description": "Some people were only meant to walk you to the next chapter, not live in it. A short reminder about letting go with gratitude.\n\nSources:\n• A reflection by The Cosmic Pause, no factual claims\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#healing #mindfulness #Shorts",
+  "youtube_tags": [
+   "letting go",
+   "new chapter",
+   "healing",
+   "daily reminder",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
