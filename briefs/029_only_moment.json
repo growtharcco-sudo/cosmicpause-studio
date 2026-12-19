@@ -1,0 +1,96 @@
+{
+ "id": "029_only_moment",
+ "format": "pause",
+ "lines": [
+  {
+   "say": "You have never lived in the past.",
+   "gap": 0.6
+  },
+  {
+   "say": "You have never lived in the future.",
+   "gap": 0.8
+  },
+  {
+   "say": "Yet a Harvard study found people's minds wander...",
+   "gap": 0.4
+  },
+  {
+   "say": "nearly forty-seven percent of their waking hours.",
+   "cap": "nearly 47% of their waking hours.",
+   "gap": 1.0
+  },
+  {
+   "say": "And the more the mind wandered...",
+   "gap": 0.4
+  },
+  {
+   "say": "the less happy people felt.",
+   "gap": 1.4
+  },
+  {
+   "say": "Every breath you have ever taken...",
+   "gap": 0.5
+  },
+  {
+   "say": "happened right here.",
+   "gap": 1.8
+  },
+  {
+   "say": "This is the only moment you live in.",
+   "gap": 1.0
+  },
+  {
+   "say": "Come back to your hands.",
+   "gap": 0.6
+  },
+  {
+   "say": "Come back to now.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 8,
+ "cover": {
+  "title": "This is the only\nmoment you live in"
+ },
+ "sources": [
+  {
+   "claim": "Harvard University psychologists Matthew A. Killingsworth and Daniel T. Gilbert (Science, 2010) sampled 2,250 volunteers and found people spend 46.9% of waking hours thinking about something other than what they are doing, and mind-wandering made them less happy",
+   "url": "https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/",
+   "fetched": "2026-12-20"
+  }
+ ],
+ "math": [
+  {
+   "expr": "46.9",
+   "expect": "46.9",
+   "note": "percent of waking hours spent mind-wandering (Killingsworth & Gilbert, Harvard)"
+  },
+  {
+   "expr": "round(46.9)",
+   "expect": "47",
+   "note": "rounded to nearest whole percent: nearly 47%"
+  },
+  {
+   "expr": "2250",
+   "expect": "2250",
+   "note": "number of volunteers tracked in the study (Harvard Gazette)"
+  }
+ ],
+ "post": {
+  "slot": "morning",
+  "post_at": "2026-12-21T08:00:00+05:30",
+  "instagram_caption": "You have never lived in the past. You have never lived in the future. 🌿\n\nA Harvard University study by Matthew Killingsworth and Daniel Gilbert, tracking 2,250 people in real time, found that our minds spend 46.9% of waking hours wandering away from what we are doing, and people reported feeling less happy when they did.\n\nEvery breath you have ever taken happened right here. Come back to your hands. Come back to now.\n\nWhere does your mind wander most often?\n\n#thecosmicpause #mindfulness #presentmoment #innerpeace #slowliving",
+  "youtube_title": "This Is the Only Moment You Live In 🌿",
+  "youtube_description": "You have never lived in the past or the future. A Harvard University study by Killingsworth and Gilbert in Science tracked 2,250 volunteers and found people spend 46.9% of waking hours mind-wandering, and feel less happy when their minds drift away from the present. Every breath you have ever taken happened right here.\n\nSources:\n• Harvard Gazette, \"Wandering mind not a happy mind\" (Killingsworth & Gilbert, Science)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#mindfulness #presentmoment #Shorts",
+  "youtube_tags": [
+   "present moment",
+   "mindfulness",
+   "mind wandering",
+   "harvard study",
+   "inner peace",
+   "slow living",
+   "the cosmic pause"
+  ]
+ }
+}
