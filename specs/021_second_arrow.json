@@ -1,0 +1,137 @@
+{
+ "id": "021_second_arrow",
+ "format": "story",
+ "lines": [
+  {
+   "say": "The Buddha once gave his monks a simple picture.",
+   "gap": 0.6
+  },
+  {
+   "say": "Imagine someone is hit by an arrow.",
+   "gap": 0.8
+  },
+  {
+   "say": "It hurts, of course. That pain is real.",
+   "gap": 0.8
+  },
+  {
+   "say": "Then, right after, a second arrow hits them too.",
+   "gap": 1.0
+  },
+  {
+   "say": "Now they feel the pain of two arrows, not one.",
+   "gap": 1.2
+  },
+  {
+   "say": "The first arrow is life: loss, sickness, a hard turn.",
+   "gap": 0.7
+  },
+  {
+   "say": "The second arrow is our reaction: anger, fear, and blame.",
+   "gap": 1.1
+  },
+  {
+   "say": "A wise person feels only the first arrow,",
+   "gap": 0.4
+  },
+  {
+   "say": "and lets the second one fall.",
+   "gap": 1.6
+  },
+  {
+   "say": "Today, something small goes sideways.",
+   "gap": 0.4
+  },
+  {
+   "say": "You miss the train, or get bad news.",
+   "gap": 0.7
+  },
+  {
+   "say": "Then comes the spiral: why me, I always mess this up.",
+   "cap": "Then comes the spiral: \"Why me?\" \"I always mess this up.\"",
+   "gap": 1.0
+  },
+  {
+   "say": "Pause before you draw the bow.",
+   "gap": 1.0
+  },
+  {
+   "say": "You already have one arrow.",
+   "gap": 0.7
+  },
+  {
+   "say": "You don't have to fire the second.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 13,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "two_arrows",
+   "first": 1,
+   "second": 3,
+   "drop": 8
+  },
+  {
+   "at": 9,
+   "kind": "today_news",
+   "news_line": 10,
+   "news_words": [
+    "train",
+    "news"
+   ],
+   "news": [
+    "Missed the train.",
+    "Bad news."
+   ],
+   "verdict_word": "spiral",
+   "remark": "Why me?"
+  },
+  {
+   "at": 13,
+   "kind": "letgo",
+   "release": 14,
+   "memory": "words"
+  }
+ ],
+ "cover": {
+  "title": "You don't have to\nfire the second"
+ },
+ "sources": [
+  {
+   "claim": "Sallatha Sutta (SN 36.6): when touched by pain, an uninstructed person sorrows and laments, feeling two pains, physical and mental, as if shot by a first arrow and then shot right afterward with a second arrow; the well-instructed disciple feels only the first arrow, not the second (Thanissaro Bhikkhu translation)",
+   "url": "https://www.accesstoinsight.org/tipitaka/sn/sn36/sn36.006.than.html",
+   "fetched": "2026-12-19"
+  }
+ ],
+ "math": [
+  {
+   "expr": "36",
+   "expect": "36",
+   "note": "Samyutta Nikaya chapter 36, sutta 6 (SN 36.6), Access to Insight"
+  },
+  {
+   "expr": "6",
+   "expect": "6",
+   "note": "sutta number 6 in SN 36"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-21T14:00:00+05:30",
+  "instagram_caption": "The Buddha said: if someone is hit by an arrow, and right after is shot with a second one, they feel the pain of two arrows. The first arrow is unavoidable pain. The second is our sorrow, anger, and blame. 🏹\n\nThis is the Sallatha Sutta (SN 36.6) from the Pali Canon: a wise person feels only the first arrow, not the second.\n\nToday, you miss the train or get bad news. That's the first arrow. The spiral after is the second.\n\nWhat second arrow are you ready to drop today?\n\n#thecosmicpause #buddha #buddhism #wisdom #mindfulness",
+  "youtube_title": "The Two Arrows: Why We Suffer Twice (Buddhist Story) 🏹",
+  "youtube_description": "The Buddha gave his monks a picture: someone is hit by an arrow, and right afterward is shot with a second one. The first arrow is life's unavoidable pain. The second arrow is the mental suffering we pile on top: sorrow, anger, and self-blame. Then the same story, today: missing a train or getting bad news, and pausing before we draw the bow. A retelling of the Sallatha Sutta (SN 36.6) from the Pali Canon.\n\nSources:\n• Access to Insight, \"Sallatha Sutta: The Arrow\" (SN 36.6), translated by Thanissaro Bhikkhu\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#buddhism #wisdom #Shorts",
+  "youtube_tags": [
+   "two arrows",
+   "second arrow",
+   "sallatha sutta",
+   "buddha",
+   "buddhist story",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
