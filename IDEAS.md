@@ -29,3 +29,5 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-08 · 018_dont_solve_it_today (pause): You don't have to solve it today (from "You don't have to solve it tonight")
 - 2026-12-15 · 019_unbroken_chain (cosmic): You are an unbroken chain
 - 2026-12-15 · 020_earn_rest (pause): You don't have to earn rest
+- 2026-12-15 · 021_second_arrow (story): The Two Arrows (Sallatha Sutta, SN 36.6)
+- 2026-12-19 · 022_mustard_seed (story): Kisa Gotami and the mustard seed (Therigatha 10)

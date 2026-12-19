@@ -1,0 +1,142 @@
+{
+ "id": "022_mustard_seed",
+ "format": "story",
+ "lines": [
+  {
+   "say": "A mother named Kisa Gotami lost her only child.",
+   "gap": 0.7
+  },
+  {
+   "say": "She begged everyone for medicine to bring the child back.",
+   "gap": 0.7
+  },
+  {
+   "say": "At last, someone sent her to the Buddha.",
+   "gap": 0.5
+  },
+  {
+   "say": "Bring me some mustard seed, he said.",
+   "cap": "\"Bring me some mustard seed,\" he said.",
+   "gap": 0.5
+  },
+  {
+   "say": "But only from a home where no one has died.",
+   "cap": "\"But only from a home where no one has died.\"",
+   "gap": 0.9
+  },
+  {
+   "say": "So she went from door to door.",
+   "gap": 0.6
+  },
+  {
+   "say": "Everyone was ready to give her the seed.",
+   "gap": 0.6
+  },
+  {
+   "say": "But has anyone died here? she asked. Oh, yes. Of course.",
+   "cap": "\"But has anyone died here?\" she asked. \"Oh, yes. Of course.\"",
+   "gap": 0.9
+  },
+  {
+   "say": "House after house, the same answer.",
+   "gap": 0.9
+  },
+  {
+   "say": "And slowly she understood: loss had visited every home.",
+   "gap": 1.3
+  },
+  {
+   "say": "Today, you may be missing someone too.",
+   "gap": 0.6
+  },
+  {
+   "say": "And it can feel like the whole world has moved on.",
+   "gap": 0.7
+  },
+  {
+   "say": "But behind so many windows, someone is missing someone.",
+   "gap": 1.0
+  },
+  {
+   "say": "Who could you call tonight, just to say, me too?",
+   "cap": "Who could you call tonight, just to say \"me too\"?",
+   "gap": 0.9
+  },
+  {
+   "say": "Yours is not the only light on.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 9,
+ "close": 13,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "cradle",
+   "ask": 1
+  },
+  {
+   "at": 2,
+   "kind": "seed_ask",
+   "seed": 3,
+   "home": 4
+  },
+  {
+   "at": 5,
+   "kind": "doors",
+   "seeds": 6,
+   "lost": 7,
+   "lost_word": "yes",
+   "whole": 9,
+   "answer": "Oh, yes."
+  },
+  {
+   "at": 10,
+   "kind": "today_windows",
+   "others": 12
+  },
+  {
+   "at": 13,
+   "kind": "together",
+   "join": 14
+  }
+ ],
+ "cover": {
+  "title": "A home with\nno loss"
+ },
+ "sources": [
+  {
+   "claim": "The commentary to Kisa Gotami's verses tells that when her young child died she asked many people in vain for medicine to revive the child, and was finally directed to the Buddha, who asked for mustard seed from a family in which no one had died. She went from house to house; no one refused the seed, but when she asked if anyone had died in the family the answer was always 'Oh, yes, of course.' She came to see that death is universal (Thanissaro Bhikkhu, introduction to Thig 10)",
+   "url": "https://www.accesstoinsight.org/tipitaka/kn/thig/thig.10.01.than.html",
+   "fetched": "2026-12-19"
+  },
+  {
+   "claim": "Kisa Gotami lost her only child; the Buddha asked for white mustard seeds from a family where no one had died; she found no house free from mortality",
+   "url": "https://en.wikipedia.org/wiki/Kisa_Gotami",
+   "fetched": "2026-12-19"
+  }
+ ],
+ "math": [
+  {
+   "expr": "10",
+   "expect": "10",
+   "note": "Kisa Gotami's verses are Therigatha 10 (Thig 10), Access to Insight"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-20T14:00:00+05:30",
+  "instagram_caption": "A grieving mother asked the Buddha for medicine to bring her child back. He asked for one thing: mustard seed, from a home where no one had died. She went door to door, and never found one. 🕯️\n\nThis is the story of Kisa Gotami, told in the ancient commentary to the Therigatha, the verses of the first Buddhist nuns.\n\nHer loss was still hers. But she was no longer alone in it. If you are missing someone today, neither are you.\n\nWho are you missing today?\n\n#thecosmicpause #kisagotami #grief #buddhism #wisdom",
+  "youtube_title": "Kisa Gotami and the Mustard Seed: You Are Not Alone in Loss 🕯️",
+  "youtube_description": "A mother who has lost her only child begs for medicine to bring the child back. The Buddha asks her for mustard seed, but only from a home where no one has died. She goes from door to door and finds that loss has visited every home. Then the same story, today: one lit window at night, and all the others. A retelling of the parable of the mustard seed, from the commentary to the Therigatha.\n\nSources:\n• Access to Insight, \"Kisagotami Theri\" (Thig 10), translated and introduced by Thanissaro Bhikkhu\n• Wikipedia, \"Kisa Gotami\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#buddhism #grief #Shorts",
+  "youtube_tags": [
+   "kisa gotami",
+   "mustard seed",
+   "buddha",
+   "buddhist story",
+   "grief",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
