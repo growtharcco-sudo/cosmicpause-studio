@@ -1,0 +1,30 @@
+{
+ "id": "024_no_straight_river",
+ "format": "clip",
+ "reflection": true,
+ "clip": {
+  "file": "clips/river.mp4",
+  "crop": "562:1000:79:150",
+  "y": 0.4,
+  "shade": 0.6,
+  "parts": [
+   "No river runs straight|to the sea.",
+   "And this isn't|about rivers."
+  ]
+ },
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-20T20:00:00+05:30",
+  "instagram_caption": "No river runs straight to the sea. And this isn't about rivers.\n\nThe bends, the delays, the long way round: they can all be part of getting there. 🌊\n\nWhich detour turned out to matter in your life?\n\n#thecosmicpause #trusttheprocess #patience #lifelessons #mindfulness",
+  "youtube_title": "This Isn't About Rivers 🌊",
+  "youtube_description": "No river runs straight to the sea. And this isn't about rivers. A short reminder for anyone taking the long way round.\n\nSources:\n• A reflection by The Cosmic Pause, no factual claims\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#healing #mindfulness #Shorts",
+  "youtube_tags": [
+   "trust the process",
+   "patience",
+   "life lessons",
+   "daily reminder",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
