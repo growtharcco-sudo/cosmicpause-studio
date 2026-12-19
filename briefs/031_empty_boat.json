@@ -1,0 +1,130 @@
+{
+ "id": "031_empty_boat",
+ "format": "story",
+ "lines": [
+  {
+   "say": "A man was crossing a misty river in his boat.",
+   "gap": 0.6
+  },
+  {
+   "say": "Out of the fog, an empty boat drifted straight into him.",
+   "gap": 0.8
+  },
+  {
+   "say": "Even a bad-tempered man wouldn't lose his temper at that.",
+   "gap": 1.0
+  },
+  {
+   "say": "Then a second boat drifted out of the mist...",
+   "gap": 0.4
+  },
+  {
+   "say": "and bumped into him just the same.",
+   "gap": 0.6
+  },
+  {
+   "say": "This time someone sat inside. So he shouted!",
+   "gap": 0.8
+  },
+  {
+   "say": "Once, twice, three times, until anger took over.",
+   "gap": 1.0
+  },
+  {
+   "say": "In the first boat, no one was there.",
+   "gap": 0.6
+  },
+  {
+   "say": "The sage Zhuangzi asked: if you empty your own boat,",
+   "gap": 0.4
+  },
+  {
+   "say": "who could ever injure you?",
+   "gap": 1.5
+  },
+  {
+   "say": "Today, a sharp message lands on your screen.",
+   "gap": 0.6
+  },
+  {
+   "say": "You assume it's personal, and feel the anger rise.",
+   "gap": 0.8
+  },
+  {
+   "say": "Pause. What if their boat is empty too?",
+   "gap": 1.0
+  },
+  {
+   "say": "Maybe they weren't aiming at you at all.",
+   "gap": 0.8
+  },
+  {
+   "say": "Let the river carry it past.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 13,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "empty_boat",
+   "bump1": 1,
+   "person2": 3,
+   "bump2": 4,
+   "shout": 5,
+   "calm": 7
+  },
+  {
+   "at": 10,
+   "kind": "today_comment",
+   "comes": 11,
+   "refuse": 12,
+   "remark": "Why didn't you?!"
+  },
+  {
+   "at": 13,
+   "kind": "letgo",
+   "release": 14,
+   "memory": "words"
+  }
+ ],
+ "cover": {
+  "title": "What if the boat\nis empty?"
+ },
+ "sources": [
+  {
+   "claim": "Zhuangzi, chapter 20 ('The Mountain Tree'): if a boat crosses a river and an empty boat collides with it, even an irritable man does not lose his temper; if someone is inside the second boat, he shouts to keep clear, and if not heard after calling three times, anger and bad language follow; if one roams empty through life, who can injure him? (Herbert A. Giles, Chuang Tzu: Mystic, Moralist, and Social Reformer)",
+   "url": "https://www.gutenberg.org/ebooks/59709",
+   "fetched": "2026-12-20"
+  }
+ ],
+ "math": [
+  {
+   "expr": "20",
+   "expect": "20",
+   "note": "Zhuangzi chapter 20 ('The Mountain Tree'), Project Gutenberg 59709"
+  },
+  {
+   "expr": "3",
+   "expect": "3",
+   "note": "called three times before losing temper (Giles translation)"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-23T14:00:00+05:30",
+  "instagram_caption": "A man crossed a misty river, and an empty boat bumped into him. He stayed calm. Then a second boat bumped him, with someone inside, and he shouted in anger. 🛶\n\nThis is \"The Empty Boat\" from chapter 20 of the Zhuangzi: we don't get angry at the bump, we get angry because we assume someone meant it.\n\nToday, it might be a curt reply or someone cutting you off. What if their boat is empty too?\n\nWhen did stepping back change how you reacted to someone?\n\n#thecosmicpause #zhuangzi #taoism #wisdom #mindfulness",
+  "youtube_title": "The Empty Boat: Why We Really Get Angry (Taoist Story) 🛶",
+  "youtube_description": "A man crosses a misty river when an empty boat bumps his skiff, and he stays calm. When a second boat with someone inside bumps him the same way, he shouts in anger. Zhuangzi's teaching from chapter 20: if you cross life with an empty boat, who can injure you? Then the same story, today: a sharp message on your screen.\n\nSources:\n• Zhuangzi, \"The Mountain Tree\" (chapter 20), in Herbert A. Giles, \"Chuang Tzu: Mystic, Moralist, and Social Reformer\" (Project Gutenberg)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#taoism #wisdom #Shorts",
+  "youtube_tags": [
+   "empty boat",
+   "zhuangzi",
+   "taoism",
+   "anger",
+   "taoist story",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
