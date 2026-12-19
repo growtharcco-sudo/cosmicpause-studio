@@ -1,0 +1,103 @@
+{
+ "id": "030_borrowed_atoms",
+ "format": "cosmic",
+ "lines": [
+  {
+   "say": "The atoms in your body are borrowed.",
+   "gap": 0.9
+  },
+  {
+   "say": "NASA notes that elements like carbon and iron...",
+   "gap": 0.4
+  },
+  {
+   "say": "were forged inside ancient stars and supernovae.",
+   "gap": 1.0
+  },
+  {
+   "say": "And the water in you cycles between oceans and rain.",
+   "gap": 1.1
+  },
+  {
+   "say": "Before those atoms were you...",
+   "gap": 0.5
+  },
+  {
+   "say": "they were rivers, wind, and starlight.",
+   "gap": 1.4
+  },
+  {
+   "say": "You don't own a single piece of yourself.",
+   "gap": 1.8
+  },
+  {
+   "say": "The Earth lent you these atoms for a little while.",
+   "gap": 1.1
+  },
+  {
+   "say": "Take good care of what you're borrowing.",
+   "gap": 1.0
+  },
+  {
+   "say": "And hold it lightly.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 8,
+ "cover": {
+  "title": "You are made of\nborrowed atoms"
+ },
+ "sources": [
+  {
+   "claim": "Low-mass stars fuse helium into carbon in their cores and eject outer layers into planetary nebulae",
+   "url": "https://science.nasa.gov/universe/stars/",
+   "fetched": "2026-12-20"
+  },
+  {
+   "claim": "Supernova explosions scatter heavy elements such as silicon, sulfur, calcium, and iron into space",
+   "url": "https://www.nasa.gov/image-article/chandra-reveals-elementary-nature-of-cassiopeia/",
+   "fetched": "2026-12-20"
+  },
+  {
+   "claim": "Earth's water cycle continuously moves water from oceans into the atmosphere, precipitation, rivers, soil, and back to the oceans",
+   "url": "https://gpm.nasa.gov/education/water-cycle",
+   "fetched": "2026-12-20"
+  }
+ ],
+ "math": [],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-24T20:00:00+05:30",
+  "instagram_caption": "The atoms in your body are borrowed. ✨\n\nNASA explains that elements like carbon and iron were forged inside aging stars and supernova explosions, while Earth's water cycles endlessly between oceans, clouds, rivers, and living things.\n\nBefore these atoms were you, they were rain and starlight. The universe lent them to you for a little while.\n\nWhat feels lighter when you remember nothing here is permanent?\n\n#thecosmicpause #universe #stardust #spirituality #perspective",
+  "youtube_title": "You Are Made of Borrowed Atoms ✨",
+  "youtube_description": "The atoms in your body are only borrowed. NASA shows that elements like carbon and iron were forged inside stars and supernovae, while Earth's water moves endlessly between oceans, clouds, rain, and soil. Before these atoms were you, they were oceans and starlight. Hold them gently.\n\nSources:\n• NASA Science, \"Stars\"\n• NASA, \"Chandra Reveals the Elementary Nature of Cassiopeia A\"\n• NASA GPM, \"The Water Cycle\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#stardust #universe #Shorts",
+  "youtube_tags": [
+   "borrowed atoms",
+   "stardust",
+   "water cycle",
+   "nasa",
+   "universe",
+   "spirituality",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "orb",
+  "figure",
+  "mandala",
+  "eye"
+ ],
+ "palette": [
+  [
+   0.3,
+   0.06,
+   0.22
+  ],
+  [
+   0.05,
+   0.12,
+   0.35
+  ]
+ ]
+}
