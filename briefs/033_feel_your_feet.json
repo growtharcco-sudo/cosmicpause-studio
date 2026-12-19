@@ -1,0 +1,96 @@
+{
+ "id": "033_feel_your_feet",
+ "format": "pause",
+ "lines": [
+  {
+   "say": "If your mind feels noisy right now...",
+   "gap": 0.6
+  },
+  {
+   "say": "try this with me for ten seconds.",
+   "cap": "try this with me for 10 seconds.",
+   "gap": 1.0
+  },
+  {
+   "say": "Feel your feet resting on the ground.",
+   "gap": 1.0
+  },
+  {
+   "say": "Clinicians teach sensory grounding like this...",
+   "gap": 0.4
+  },
+  {
+   "say": "to pull attention out of worry and back to now.",
+   "gap": 1.0
+  },
+  {
+   "say": "Now take one slow, long breath out.",
+   "gap": 1.4
+  },
+  {
+   "say": "Notice that nothing in this room is hurting you.",
+   "gap": 1.7
+  },
+  {
+   "say": "Your body was trying to protect you.",
+   "gap": 1.1
+  },
+  {
+   "say": "You are safe right here, in this moment.",
+   "gap": 1.0
+  },
+  {
+   "say": "Feel the floor beneath you.",
+   "gap": 0.7
+  },
+  {
+   "say": "You have arrived.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 8,
+ "cover": {
+  "title": "Feel your feet\non the ground"
+ },
+ "sources": [
+  {
+   "claim": "University of Rochester Medical Center Behavioral Health Partners explains sensory grounding (such as noticing the ground under your feet) as a way to bring attention back to the present when the mind is bouncing between anxious thoughts",
+   "url": "https://www.urmc.rochester.edu/behavioral-health-partners/bhp-blog/april-2018/5-4-3-2-1-coping-technique-for-anxiety",
+   "fetched": "2026-12-20"
+  },
+  {
+   "claim": "Randomized controlled trial in Cell Reports Medicine (Balban et al.) found daily 5-minute exhale-focused cyclic sighing improved mood and reduced respiratory rate",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36630953/",
+   "fetched": "2026-12-20"
+  }
+ ],
+ "math": [
+  {
+   "expr": "10",
+   "expect": "10",
+   "note": "seconds for the short grounding pause in the video"
+  },
+  {
+   "expr": "5",
+   "expect": "5",
+   "note": "daily 5-minute cyclic sighing practice in Balban et al. (Cell Reports Medicine)"
+  }
+ ],
+ "post": {
+  "slot": "morning",
+  "post_at": "2026-12-23T08:00:00+05:30",
+  "instagram_caption": "If your mind feels noisy right now, feel your feet on the ground for 10 seconds. 🌿\n\nUniversity of Rochester Medical Center clinicians recommend noticing physical touch, like the floor beneath your feet, to pull attention back to the present. A randomized trial in Cell Reports Medicine also found that 5 minutes of exhale-focused breathing improves mood and slows breathing rate.\n\nNothing in this moment is asking you to solve everything at once. You are right here.\n\nDid your shoulders drop even a little bit just now?\n\n#thecosmicpause #grounding #mindfulness #calm #innerpeace",
+  "youtube_title": "Feel Your Feet on the Ground (A 10-Second Pause) 🌿",
+  "youtube_description": "If your mind feels noisy or overwhelmed right now, take 10 seconds to feel your feet on the ground and let out one slow breath. University of Rochester Medical Center clinicians recommend sensory grounding like feeling the floor under your feet to bring attention back to the present, and a trial in Cell Reports Medicine found that daily 5-minute exhale-focused breathing improves mood and slows respiratory rate.\n\nSources:\n• URochester Medicine, \"5-4-3-2-1 Coping Technique for Anxiety\"\n• Cell Reports Medicine (PubMed), \"Brief structured respiration practices enhance mood and reduce physiological arousal\" (Balban et al.)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#grounding #mindfulness #Shorts",
+  "youtube_tags": [
+   "grounding exercise",
+   "feel your feet",
+   "calm down",
+   "mindfulness",
+   "slow breathing",
+   "inner peace",
+   "the cosmic pause"
+  ]
+ }
+}
