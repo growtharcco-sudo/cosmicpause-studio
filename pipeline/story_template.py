@@ -1328,7 +1328,152 @@ def sc_together(t, al, cv, a, b):
     g = float(sm(tj, tj + 2.0, t))
     if g > 0: gold_add(cv, LIGHT_FIG, 0.35 * al * g)
 
-KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
+# ---------- "The frog in the well" (Zhuangzi 17) ----------
+def blob(canvas, x, y, r, al): cv2.circle(canvas, (int(x * 4), int(y * 4)), max(1, int(r * 4)), int(255 * min(al, 1)), -1, cv2.LINE_AA, 2)
+
+def frog(cv, x, y, s, d, al, hop=0.0, gape=0.0):
+    """a small ink frog, side view facing d, feet at (x, y). hop 0..1 stretches the legs; gape opens the mouth."""
+    if al <= 0: return
+    T = lambda pts: np.array([[x + d * px * s, y + py * s] for px, py in pts])
+    fill(cv["line"], T(curve((-40, -12), (-34, -34), (-8, -56), (22, -66), (44, -56), (50, -42), (34, -26), (10, -8), (-20, -4), (-40, -12), n=60)), al)
+    if hop > 0.05:
+        stroke(cv["line"], T([(-28, -14), (-52, -2 + 10 * hop), (-70, 16 * hop), (-86, 12 + 14 * hop)]), al, max(2, 9 * s), max(2, 5 * s))
+        stroke(cv["line"], T([(22, -20), (40, -4), (52, 6)]), al, max(2, 7 * s))
+    else:
+        fill(cv["line"], T(curve((-46, -4), (-40, -32), (-16, -30), (-2, -8), (-20, 0), (-46, -4), n=40)), al)
+        stroke(cv["line"], T([(-40, -2), (-4, -2)]), al, max(2, 6 * s))
+        stroke(cv["line"], T([(24, -26), (26, -10), (22, -2), (38, -2)]), al, max(2, 7 * s))
+    ex, ey = T([(24, -68)])[0]; blob(cv["line"], ex, ey, 12 * s, al); blob(cv["line"], ex + d * 2 * s, ey - 1 * s, (4.5 + 2 * gape) * s, 0)
+    if gape > 0: fill(cv["line"], T([(54, -50 - 4 * gape), (26, -44), (52, -40 + 10 * gape)]), 0.001); fill_paper(cv["line"], T([(56, -50), (26, -44), (54, -40 + 8 * gape)]))
+    else: fill_paper(cv["line"], T([(50, -47), (26, -43), (26, -41), (50, -44)]))
+
+def fill_paper(canvas, poly): cv2.fillPoly(canvas, [np.round(np.asarray(poly) * 4).astype(np.int32)], 0, cv2.LINE_AA, 2)
+
+def turtle(cv, x, y, s, d, al, ph=None, reach=0.0, tilt=0.0, talk_=0.0):
+    """the big sea turtle, side view facing d, feet at (x, y). reach 0..1: the front leg goes down into the well."""
+    if al <= 0: return
+    sw = math.sin(ph) if ph is not None else 0.0
+    T = lambda pts: xf([(d * px, py) for px, py in pts], x, y, s, d * tilt)
+    shell = np.vstack([curve((-118, -46), (-104, -104), (-50, -146), (14, -150), (74, -118), (104, -52), n=80), [(-118, -46)]])
+    stroke(cv["line"], T([(-66, -44), (-72 - 12 * sw, -4), (-88 - 12 * sw, -2)]), al, max(3, 22 * s), max(3, 14 * s))           # back leg
+    stroke(cv["line"], T([(64, -46), (80 + 12 * sw * (1 - reach) + 34 * reach, -6 + 52 * reach), (94 + 12 * sw * (1 - reach) + 30 * reach, -2 + 88 * reach)]), al, max(3, 22 * s), max(3, 14 * s))
+    stroke(cv["line"], T([(-112, -46), (-146, -34)]), al, max(2, 9 * s), max(2, 4 * s))                                         # tail
+    nod = 4 * math.sin(talk_ * 9) if talk_ else 0
+    stroke(cv["line"], T(curve((88, -62), (116, -70), (134, -92 + nod), n=20)), al, max(3, 26 * s), max(3, 24 * s))             # neck
+    h = T([(148, -104 + nod)])[0]; stroke(cv["line"], T([(138, -104 + nod), (160, -100 + nod)]), al, max(3, 36 * s), max(3, 26 * s)); blob(cv["line"], *h, 20 * s, al)
+    e_ = T([(156, -110 + nod)])[0]; blob(cv["line"], e_[0], e_[1], 4.2 * s, 0)
+    fill_paper(cv["line"], T(shell)); wash(cv["A"], T(shell), 0.20 * al)
+    stroke(cv["line"], T(shell), al, max(3, 8 * s)); stroke(cv["line"], T([(-122, -44), (108, -48)]), al, max(3, 9 * s))
+    for q in (curve((-62, -48), (-58, -100), (-46, -142), n=20), curve((0, -48), (0, -100), (-4, -150), n=20), curve((58, -50), (54, -96), (44, -136), n=20), curve((-104, -92), (-30, -104), (40, -102), (94, -84), n=30)):
+        stroke(cv["line"], T(q), 0.8 * al, max(2, 4 * s))
+
+def well_wall(cv, x0, x1, y0, y1, al, rows=None, off=0):
+    """a strip of brick wall between x0..x1, y0 (top)..y1 (bottom)."""
+    if al <= 0 or y1 - y0 < 4: return
+    stroke(cv["line"], [(x0, y0), (x0, y1)], al, 5); stroke(cv["line"], [(x1, y0), (x1, y1)], al, 5)
+    for k, yy in enumerate(np.arange(y1, y0 - 1, -46)):
+        stroke(cv["line"], [(x0, yy), (x1, yy)], 0.8 * al, 3)
+        if yy - 46 >= y0 - 1: xm = x0 + (x1 - x0) * (0.36 if (k + off) % 2 else 0.68); stroke(cv["line"], [(xm, yy), (xm, yy - 46)], 0.7 * al, 3)
+
+def ripples_(cv, x0, x1, y, t, al, amp=5, wl=90.0, ink="line", w=4, sp=1.6):
+    xs = np.linspace(x0, x1, max(20, int((x1 - x0) / 8))); stroke(cv[ink], np.stack([xs, y + amp * np.sin(xs / wl * 2 * math.pi + t * sp)], 1), al, w)
+
+def sc_frog_well(t, al, cv, a, b):
+    """a cutaway well: the frog hops rail -> ledge -> water; a turtle arrives ("visit" line), tries one leg ("stuck" line)."""
+    e = t - a; sc = scene("frog_well"); tv = line_t(sc.get("visit", 1)); ts = line_t(sc.get("stuck", 3))
+    XL, XR, G, TOP, WL, BOT = 190, 620, 700, 610, 1060, 1180; g = float(sm(-1.5, 0.6, e))
+    for x0, x1, o in ((XL - 62, XL, 0), (XR, XR + 62, 1)): well_wall(cv, x0, x1, TOP, BOT, al * g, off=o)
+    stroke(cv["line"], [(20, G), (XL - 62, G)], al, 6); stroke(cv["line"], [(XR + 62, G), (1060, G)], al, 6)
+    stroke(cv["line"], [(XL - 76, TOP), (XL + 12, TOP)], al, 9); stroke(cv["line"], [(XR - 12, TOP), (XR + 76, TOP)], al, 9)
+    stroke(cv["line"], [(XL, BOT), (XR, BOT)], al, 5)
+    wash(cv["A"], np.array([[XL + 4, WL], [XR - 4, WL], [XR - 4, BOT], [XL + 4, BOT]]), 0.5 * al)
+    for k in range(3): ripples_(cv, XL + 8 + 30 * k, XR - 8 - 24 * k, WL + 34 * k, t + k, al * (1 - 0.25 * k), 4, 80, w=4 - k)
+    LED = (XR - 92, 860); stroke(cv["line"], [(LED[0] - 40, LED[1]), (XR, LED[1])], al, 9); stroke(cv["line"], [(LED[0] - 40, LED[1]), (LED[0] - 20, LED[1] + 30), (XR, LED[1] + 30)], al, 4)
+    # the frog's happy round: rail, water, ledge, then up on the left rail to talk
+    P_ = [(XL - 30, TOP - 4), (330, WL + 4), LED, (XL - 30, TOP - 4)]; ks = [a + 0.9, a + 2.0, max(a + 3.1, tv - 0.9)]
+    x, y = P_[0]; hp = 0.0; d = 1
+    for k, tk in enumerate(ks):
+        u = float(np.clip((t - tk) / 0.6, 0, 1)); q, r = P_[k], P_[k + 1]
+        if u > 0: x = q[0] + (r[0] - q[0]) * u; y = q[1] + (r[1] - q[1]) * u - 190 * math.sin(math.pi * u) * (1 if k != 1 else 0.6); hp = math.sin(math.pi * u); d = 1 if r[0] > q[0] or u >= 1 and k == 2 else -1
+    sp = t - ks[0] - 0.6
+    if 0 < sp < 0.9:
+        for k in (-2, -1, 1, 2): blob(cv["line"], 330 + 34 * k * (0.5 + sp), WL - (110 - 18 * abs(k)) * math.sin(math.pi * min(1, sp / 0.8)), 5, al * (1 - sp / 0.9))
+    proud = 5 * abs(math.sin(t * 5)) if tv < t < ts - 0.3 else 0
+    frog(cv, x, y - proud, 1.45, d, al, hop=hp)
+    w = float(sm(tv - 1.6, tv + 0.9, t)); r_ = float(sm(ts, ts + 0.8, t)); wob = 0.035 * math.sin(t * 17) * float(sm(ts + 0.9, ts + 1.2, t)) * (1 - float(sm(b - 0.6, b, t)))
+    tx = 1330 + (872 - 1330) * w - 142 * r_; turtle(cv, tx, G - 4 - 44 * float(sm(ts - 0.1, ts + 0.6, t)), 1.15, -1, al, ph=t * 6 if w < 1 else None, reach=r_, tilt=0.06 * r_ + wob)
+
+def sc_sea_tale(t, al, cv, a, b):
+    """the turtle tells of the sea: it opens wide over them; a sounding line never finds the bottom ("deep" line); flood rain
+    ("flood") and drought sun ("drought", words on the same line) leave the waterline where it was; the frog is speechless ("hush")."""
+    e = t - a; sc = scene("sea_tale"); td = line_t(sc.get("deep", sc["at"] + 1)); lf = sc.get("flood", sc["at"] + 2)
+    tf = word_t(lf, "flood") - 0.4; tr = word_t(lf, "drought") - 0.4; th = line_t(sc.get("hush", sc["at"] + 3))
+    G = 1180; o = float(sm(0.4, 2.4, e)); HZ = 560
+    stroke(cv["line"], [(40, G), (1040, G)], al, 5)
+    turtle(cv, 260, G - 2, 0.95, 1, al, talk_=t if t < th - 0.4 else 0.0)
+    for k in range(3): yy = G - 92 + 46 * k; stroke(cv["line"], [(752, yy), (980, yy)], 0.85 * al, 3); [stroke(cv["line"], [(x_, yy), (x_, min(G, yy + 46))], 0.7 * al, 3) for x_ in (range(800, 960, 64) if k % 2 else range(832, 960, 64)) if yy < G]
+    for x_ in (752, 980): stroke(cv["line"], [(x_, G - 92), (x_, G)], al, 5)
+    stroke(cv["line"], [(736, G - 94), (996, G - 94)], al, 8)
+    h_ = float(sm(th - 0.1, th + 0.5, t)); frog(cv, 856, G - 97, 1.35, -1, al, gape=h_)
+    if o <= 0: return
+    half = 540 * o; x0, x1 = 540 - half, 540 + half
+    m = np.zeros((H, W), np.float32); yy = np.arange(HZ, 990); xa, xb = max(0, int(x0)), min(W, int(x1))            # darker with depth, then lost: no bottom
+    m[HZ:990, xa:xb] = ((0.14 + 0.46 * sm(HZ, 840, yy)) * (1 - sm(850, 990, yy)))[:, None] * (np.clip(np.minimum(np.arange(xa, xb) - x0, x1 - np.arange(xa, xb)) / (1 + 170 * (1 - sm(0.8, 1.0, o))), 0, 1))[None, :]; np.maximum(cv["A"], (m * al * o).astype(np.float32), out=cv["A"])
+    stroke(cv["line"], [(x0, HZ), (x1, HZ)], al, 5)
+    for k in range(8): ripples_(cv, x0, x1, HZ + 24 + 9 * k * (1 + 0.5 * k), t * 0.8 + k * 1.7, al * o * (0.85 - 0.08 * k), 2 + 1.3 * k, 110 + 34 * k, w=4)
+    bt = float(sm(td - 0.8, td - 0.1, t)) * (1 - float(sm(tf - 0.5, tf, t)))
+    if bt > 0:                                                                                     # a tiny boat, and its weighted line
+        bx, by = 540, HZ + 34 + 3 * math.sin(t * 2)
+        stroke(cv["line"], curve((bx - 60, by - 12), (bx - 30, by + 8), (bx + 30, by + 8), (bx + 60, by - 12), n=30), al * bt, 8)
+        stroke(cv["line"], [(bx, by + 4), (bx, by - 96)], al * bt, 4); fill(cv["line"], [(bx + 6, by - 92), (bx + 50, by - 22), (bx + 6, by - 22)], 0.8 * al * bt)
+        dp = 285 * float(np.clip((t - td) / 2.6, 0, 1)); 
+        if dp > 4: stroke(cv["red"], [(bx - 34, by), (bx - 34, by + dp)], al * bt, 4); blob(cv["red"], bx - 34, by + dp, 9, al * bt)
+    rn = float(sm(tf, tf + 0.4, t)) * (1 - float(sm(tr - 0.2, tr + 0.3, t)))
+    if rn > 0:
+        for k in range(70):
+            px, py, ps = RAIN_[k]; y = 300 + ((py * 260 + t * (520 + 200 * ps)) % 250); x = 40 + 1000 * px
+            stroke(cv["line"], [(x, y), (x - 8, y + 34)], 0.75 * al * rn, 3)
+    sn = float(sm(tr, tr + 0.5, t)) * (1 - 0.0 * h_)
+    if sn > 0:
+        stroke(cv["line"], _ell(540, 440, 62, 62), al * sn, 6); glow_at(cv, 540, 440, 84, 0.95 * al * sn)
+        for k in range(12): q = k * math.pi / 6; stroke(cv["line"], [(540 + 82 * math.cos(q), 440 + 82 * math.sin(q)), (540 + (104 + 6 * math.sin(t * 3 + k)) * math.cos(q), 440 + (104 + 6 * math.sin(t * 3 + k)) * math.sin(q))], al * sn, 5)
+RAIN_ = np.random.default_rng(SEED + 41).random((70, 3))
+
+def sc_today_phone(t, al, cv, a, b):
+    """"you, today": someone with a phone; the same small hearts float up ("more" line) while a well of bricks rises around
+    them ("world" line); at "sea" (line) the bricks sink and there is a horizon."""
+    e = t - a; sc = scene("today_phone"); tm = line_t(sc.get("more", sc["at"] + 1)); tw = line_t(sc.get("world", sc["at"] + 2)); ts = line_t(sc.get("sea", sc["at"] + 3))
+    G = 1150; up = float(np.clip((t - tm + 0.2) / (tw + 1.6 - tm), 0, 1)); dn = float(sm(ts - 0.1, ts + 1.5, t)); top = G - 760 * up * (1 - dn)
+    if dn > 0:                                                                                     # the sea was there all along
+        glow_at(cv, 800, 700, 110, 0.8 * al * dn); arc = _ell(800, 720, 84, 84, math.pi, 2 * math.pi, 50); stroke(cv["line"], arc, al * dn, 6)
+        stroke(cv["line"], [(20, 720), (1060, 720)], al * dn, 5); yy = np.arange(720, 1060); np.maximum(cv["A"][720:1060], ((0.16 + 0.26 * sm(720, 940, yy)) * (1 - sm(930, 1060, yy)) * al * dn)[:, None].astype(np.float32), out=cv["A"][720:1060])
+        for k in range(6): ripples_(cv, 20, 1060, 748 + 12 * k * (1 + 0.5 * k), t * 0.8 + 1.7 * k, al * dn * (0.7 - 0.08 * k), 2 + 1.2 * k, 120 + 30 * k, w=4)
+    stroke(cv["line"], [(40, G), (1040, G)], al, 5)
+    for x0, x1, o in ((190, 262, 0), (818, 890, 1)): well_wall(cv, x0, x1, top, G, al * (1 - 0.9 * float(sm(0.75, 1.0, dn))), off=o)
+    X, Y, S = 480, G, 2.5; person_sit(cv, X, Y, S, al, slump=1.0 * (1 - dn), d=1, desk=False)
+    px, py = X + 66 * S, Y - 112 * S; lit = 1 - 0.75 * dn
+    stroke(cv["line"], xf([(-15, -27), (15, -27), (15, 27), (-15, 27), (-15, -27)], px + 8, py, 1.25, 0.25), al, 5); glow_at(cv, px - 4, py, 46, 0.95 * al * lit)
+    hv = float(sm(tm - 0.2, tm + 0.3, t)) * (1 - float(sm(ts - 0.3, ts + 0.4, t)))
+    for k in range(7):                                                                             # the same little heart, again and again
+        u = ((t - tm) * 0.42 + k / 7.0) % 1.0
+        if hv > 0 and t - tm > 0.0 and (t - tm) * 0.42 + k / 7.0 >= 1.0 - 1e-6 or (hv > 0 and k == 0 and t > tm):
+            hx = px + 30 + 22 * math.sin(u * 6 + k); hy = py - 60 - 330 * u; fa = al * hv * float(sm(0, 0.12, u) * (1 - sm(0.75, 1.0, u)))
+            q = np.linspace(0, 2 * math.pi, 40); hp = np.stack([16 * np.sin(q) ** 3, -(13 * np.cos(q) - 5 * np.cos(2 * q) - 2 * np.cos(3 * q) - np.cos(4 * q))], 1)
+            fill(cv["red"], xf(hp, hx, hy, 1.25), 0.9 * fa)
+
+def sc_shore(t, al, cv, a, b):
+    """closing: the sitting figure by the sea; from "hop" (line) a small frog comes to sit beside them."""
+    sc = scene("shore"); th = line_t(sc.get("hop", sc["at"] + 1)) - 0.2
+    under = cv["line"]; cv["line"] = np.zeros_like(under)
+    draw_figure(cv, 540, 880, 0.6, al, 1.0, heart=False)
+    u = float(np.clip((t - th) / 1.4, 0, 1)); v = (u * 2) % 1.0 if u < 1 else 0.0; n_ = min(2, int(u * 2 + 1e-6))
+    if u > 0: frog(cv, 52 + 125 * (n_ + (v if u < 1 else 0)), 1044 - 90 * math.sin(math.pi * v), 1.0, 1, al * float(sm(0, 0.15, u)), hop=math.sin(math.pi * v))
+    cv["line"] = np.maximum(under, cv["line"])
+    g = float(sm(th, th + 2.0, t))
+    if g > 0: gold_add(cv, LIGHT_FIG, 0.3 * al * g)
+
+KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_today_phone, "shore": sc_shore,
+         "mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
          "temple": sc_temple, "letgo": sc_letgo,
          "today_desk": sc_today_desk, "today_night": sc_today_night, "today_cafe": sc_today_cafe,
@@ -1337,7 +1482,7 @@ KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty
          "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
          "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows,
          "cradle": sc_cradle, "seed_ask": sc_seed_ask, "doors": sc_doors, "today_windows": sc_today_windows, "together": sc_together}
-CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
+CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6), "shore": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
 ZOOM = {"saiweng": (1.22, 540.0, 1150.0)}                                  # wide scenes drawn closer: scale about a point
 def zoomed(kind, t, al, cv, a, b):
