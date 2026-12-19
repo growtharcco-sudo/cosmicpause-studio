@@ -8,7 +8,6 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - **You are mostly space**: Every atom in your body... is almost entirely empty space. If an atom were the size of a stadium...
 
 ## Pause (morning)
-- **Speak to yourself with love**: Listen to the way you talk to yourself. Would you say those words... to someone you love?
 - **Every ending is an opening**: Something in your life is ending. Maybe a chapter. A place.
 - **One small thank you**: Before you scroll away... think of one small thing. Warm water.
 
@@ -32,3 +31,4 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-20 · 032_forgiveness_for_you (pause): Forgiveness is for you
 - 2026-12-20 · 033_feel_your_feet (pause): Feel your feet on the ground
 - 2026-12-20 · 034_center_of_it_all (cosmic): You are at the center of it all
+- 2026-12-20 · 035_speak_with_love (pause): Speak to yourself with love

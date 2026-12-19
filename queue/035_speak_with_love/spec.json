@@ -1,0 +1,91 @@
+{
+ "id": "035_speak_with_love",
+ "format": "pause",
+ "lines": [
+  {
+   "say": "Listen to the way you talk to yourself.",
+   "gap": 0.8
+  },
+  {
+   "say": "Would you say those words to someone you love?",
+   "gap": 1.1
+  },
+  {
+   "say": "A series of seven psychology studies found...",
+   "gap": 0.4
+  },
+  {
+   "say": "that small shifts in how you speak to yourself...",
+   "gap": 0.4
+  },
+  {
+   "say": "quietly change how you handle stress.",
+   "gap": 1.0
+  },
+  {
+   "say": "Taking a gentler step back lowers distress and threat.",
+   "gap": 1.3
+  },
+  {
+   "say": "You live inside your own voice every single day.",
+   "gap": 1.8
+  },
+  {
+   "say": "Make it a kinder place to be.",
+   "gap": 1.1
+  },
+  {
+   "say": "Speak to yourself...",
+   "gap": 0.5
+  },
+  {
+   "say": "the way you would to someone you love.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 8,
+ "cover": {
+  "title": "Speak to yourself\nwith love"
+ },
+ "sources": [
+  {
+   "claim": "Seven studies (N = 585) in the Journal of Personality and Social Psychology (Kross et al.) found that shifting self-talk language toward distanced introspection reduces distress and helps people appraise stressors as challenges rather than threats",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24467424/",
+   "fetched": "2026-12-20"
+  }
+ ],
+ "math": [
+  {
+   "expr": "7",
+   "expect": "7",
+   "note": "seven studies in Kross et al. (Journal of Personality and Social Psychology)"
+  },
+  {
+   "expr": "585",
+   "expect": "585",
+   "note": "total participants across the seven studies (PubMed 24467424)"
+  }
+ ],
+ "post": {
+  "slot": "morning",
+  "post_at": "2026-12-24T08:00:00+05:30",
+  "instagram_caption": "Listen to the way you talk to yourself. Would you say those words to someone you love? 🌿\n\nAcross seven studies with 585 participants in the Journal of Personality and Social Psychology, Kross and colleagues found that small shifts in how you address yourself during introspection lower distress and help your mind treat hard moments as challenges rather than threats.\n\nYou live inside your own voice every day. Make it a gentler place to be.\n\nWhat harsh thing do you keep telling yourself that you'd never say to a friend?\n\n#thecosmicpause #selfcompassion #selftalk #mindfulness #innerpeace",
+  "youtube_title": "Speak to Yourself With Love 🌿",
+  "youtube_description": "Listen to the way you talk to yourself. Would you say those words to someone you love? Across seven studies with 585 participants in the Journal of Personality and Social Psychology, Kross and colleagues found that shifting the language of self-talk lowers distress and helps people face stress as a challenge rather than a threat. Make your own voice a gentler place to live.\n\nSources:\n• Journal of Personality and Social Psychology (PubMed), \"Self-talk as a regulatory mechanism: how you do it matters\" (Kross et al.)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#selfcompassion #mindfulness #Shorts",
+  "youtube_tags": [
+   "self talk",
+   "self compassion",
+   "inner critic",
+   "mindfulness",
+   "kindness",
+   "inner peace",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "line",
+  "wave",
+  "breath"
+ ]
+}
