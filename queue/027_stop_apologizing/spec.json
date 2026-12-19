@@ -1,0 +1,29 @@
+{
+ "id": "027_stop_apologizing",
+ "format": "clip",
+ "reflection": true,
+ "clip": {
+  "file": "clips/cup.mp4",
+  "crop": "600:1066:60:106",
+  "y": 0.27,
+  "shade": 0.6,
+  "parts": [
+   "One day, someone|will love the exact parts|of you that you keep|apologizing for."
+  ]
+ },
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-23T20:00:00+05:30",
+  "instagram_caption": "One day, someone will love the exact parts of you that you keep apologizing for.\n\nThe chip in the cup doesn't make it any less warm to hold. ☕\n\nWhat part of you are you ready to stop apologizing for?\n\n#thecosmicpause #selfacceptance #selflove #youareenough #mindfulness",
+  "youtube_title": "Stop Apologizing for These Parts of You ☕",
+  "youtube_description": "One day, someone will love the exact parts of you that you keep apologizing for. A short reminder about self-acceptance.\n\nSources:\n• A reflection by The Cosmic Pause, no factual claims\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#healing #mindfulness #Shorts",
+  "youtube_tags": [
+   "self acceptance",
+   "self love",
+   "you are enough",
+   "daily reminder",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
