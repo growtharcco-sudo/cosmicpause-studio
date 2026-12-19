@@ -1119,6 +1119,7 @@ def sc_today_dinner(t, al, cv, a, b):
 PETALS = np.random.default_rng(SEED + 3).random((40, 4))
 def sc_letgo(t, al, cv, a, b):
     e = t - a; sc = scene("letgo"); d0 = line_t(sc.get("release", sc["at"] + 1)) - 0.2
+    under = cv["line"]; cv["line"] = np.zeros_like(under)                            # own layer: fading in must not cut the scene below
     draw_figure(cv, 540, 880, 0.6, al, 1.0, heart=False)
     rel = float(sm(d0, d0 + 2.5, t))
     labels = sc.get("labels")
@@ -1149,6 +1150,7 @@ def sc_letgo(t, al, cv, a, b):
             else:
                 cv2.ellipse(cv["red"], (int(x * 4), int(y * 4)), (int(7 * 4), int(4 * 4)), (k_ * 90 + ph * 360) % 360, 0, 360,
                             int(255 * pa), -1, cv2.LINE_AA, 2)
+    cv["line"] = np.maximum(under, cv["line"])
     if rel > 0.6: gold_add(cv, LIGHT_FIG, 0.14 * al * float(sm(0.6, 1.0, rel)))
 
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -1184,14 +1186,11 @@ def sc_two_arrows(t, al, cv, a, b):
         if f1 >= 1:
             ring = float(sm(t1 + 0.52, t1 + 1.2, t))
             if ring < 1: stroke(cv["red"], np.stack([712 + 42 * ring * np.cos(ANG), 970 + 42 * ring * np.sin(ANG)], 1), 0.7 * al * (1 - ring), 3)
-    # second arrow: self-inflicted arc from head, then drops harmlessly at td
+    # second arrow: lands too, then drops harmlessly at td
     f2 = float(sm(t2, t2 + 0.9, t)); dr = float(sm(td, td + 1.2, t))
     if f2 > 0:
-        arc_al = al * float(sm(0, 0.3, f2)) * (1 - float(sm(0, 0.5, dr)))
-        if arc_al > 0:
-            stroke(cv["thin"], curve((755, 895), (650, 690), (470, 610), (350, 640), n=50), 0.65 * arc_al, 3, 2, f2)
-        hx, hy = 350 + (660 - 350) * min(f2, 0.85), 640 + (885 - 640) * min(f2, 0.85)
-        ang2 = math.atan2(885 - 640, 660 - 350)
+        hx, hy = 350 + (728 - 350) * f2, 640 + (928 - 640) * f2                      # it lands beside the first
+        ang2 = math.atan2(928 - 640, 728 - 350)
         x2 = hx + (520 - hx) * dr; y2 = hy + (1142 - hy) * dr
         ang = ang2 + (0.08 - ang2) * dr
         draw_arrow(cv, x2, y2, ang, 170, al * (1 - 0.55 * dr), ink="red" if dr < 0.6 else "thin")
