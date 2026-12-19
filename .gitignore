@@ -9,3 +9,4 @@ __pycache__/
 *.f32
 .DS_Store
 client_secret*.json
+clips/

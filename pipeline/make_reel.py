@@ -26,7 +26,7 @@ def check_spec(spec, allow_old_sources=False):
     for k in ("post_at", "slot", "instagram_caption", "youtube_title", "youtube_description"):
         if not post.get(k): errs.append(f"post.{k} is missing")
     if post.get("slot") not in SLOT_FORMAT: errs.append(f"post.slot must be one of {list(SLOT_FORMAT)}")
-    elif spec.get("format") != "story" and SLOT_FORMAT[post["slot"]] != spec.get("format"): errs.append(f"slot {post['slot']} is for {SLOT_FORMAT[post['slot']]} reels")
+    elif spec.get("format") not in ("story", "clip") and SLOT_FORMAT[post["slot"]] != spec.get("format"): errs.append(f"slot {post['slot']} is for {SLOT_FORMAT[post['slot']]} reels")
     try:
         when = dt.datetime.fromisoformat(post.get("post_at", ""))
         if when.tzinfo is None: errs.append("post.post_at needs a timezone, like 2026-12-04T20:00:00+05:30")
@@ -103,11 +103,20 @@ def frame_at(video, t):
     return np.frombuffer(raw, np.uint8).reshape(H, W, 3)
 
 
+def finish(path, spec, out, work, total, cover_t):
+    shutil.copy(path, os.path.join(out, "spec.json"))
+    post = dict(spec["post"]); post["id"] = spec["id"]; post["duration"] = round(total, 1); post["cover_time"] = round(cover_t, 2)
+    json.dump(post, open(os.path.join(out, "post.json"), "w"), indent=1, ensure_ascii=False)
+    shutil.rmtree(work, ignore_errors=True)
+    print(f"ready: {os.path.join(out, 'video.mp4')} ({total:.1f}s), post_at {post['post_at']}")
+
+
 def main():
     path = sys.argv[1]
     spec = json.load(open(path))
     check_spec(spec, allow_old_sources="--allow-old-sources" in sys.argv)
-    from kit import layout_check
+    if spec["format"] == "clip": from clip_reel import layout as layout_check
+    else: from kit import layout_check
     probs = layout_check(spec)
     if probs: raise SystemExit("LAYOUT PROBLEMS (fix the brief, run kit.py again):\n  " + "\n  ".join(probs))
     if "--check" in sys.argv: print("spec OK"); return
@@ -115,6 +124,10 @@ def main():
     work = os.path.join(ROOT, "work", vid); out = os.path.join(ROOT, "queue", vid)
     os.makedirs(os.path.join(work, "tmp"), exist_ok=True); os.makedirs(out, exist_ok=True)
     json.dump(spec, open(os.path.join(work, "topic.json"), "w"), indent=1, ensure_ascii=False)
+    if fmt == "clip":                                        # a ready-made clip with text, music and the seal (no voice)
+        import clip_reel
+        total, cover_t = clip_reel.build(spec, work, out)
+        return finish(path, spec, out, work, total, cover_t)
     voice, speed = spec.get("voice", VOICES[fmt][0]), spec.get("speed", VOICES[fmt][1])
     lines = [{"say": l["say"], "cap": l.get("cap", l["say"]), "gap": l.get("gap", 0.6)} for l in spec["lines"]]
     old = json.load(open(os.path.join(work, "lines.json"))) if os.path.exists(os.path.join(work, "lines.json")) else None
@@ -155,11 +168,7 @@ def main():
     mp4 = os.path.join(out, "video.mp4")
     run([sys.executable, tpl, mp4], work)
     cover(frame_at(mp4, cover_t), spec, os.path.join(out, "cover.png"))
-    shutil.copy(path, os.path.join(out, "spec.json"))
-    post = dict(spec["post"]); post["id"] = vid; post["duration"] = round(total, 1); post["cover_time"] = round(cover_t, 2)
-    json.dump(post, open(os.path.join(out, "post.json"), "w"), indent=1, ensure_ascii=False)
-    shutil.rmtree(work, ignore_errors=True)
-    print(f"ready: {mp4} ({total:.1f}s), post_at {post['post_at']}")
+    finish(path, spec, out, work, total, cover_t)
 
 
 if __name__ == "__main__":
