@@ -42,6 +42,11 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
   today_night the remark follows them: shower, traffic, then awake in bed at 2 a.m. (shots change on the words
              "traffic" and "bed" of its line); from "split" (default at+1) the one who said it sleeps peacefully above
   today_desk options: "remark" (the words, default "Is this your best?"), "hit_word" (default "comment")
+  two_arrows "The Arrow" (Sallatha Sutta, SN 36.6): first arrow ("first" line) strikes a person;
+             second arrow ("second" line) aims from their own mind until "drop" (line), when it falls harmlessly.
+  cradle, seed_ask, doors   "Kisa Gotami": the empty cradle; the Buddha asks for a mustard seed; door to door, each home has lost someone
+  today_windows "you, today": one lit window at night, then ("others" line) window after window lights up
+  together   closing: others appear beside the sitting figure ("join" line)
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -1149,6 +1154,181 @@ def sc_letgo(t, al, cv, a, b):
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 LIGHT_FIG = np.exp(-(((_xx - 540) / 300) ** 2 + ((_yy - 860) / 300) ** 2)).astype(np.float32); del _yy, _xx
 
+def draw_arrow(cv, tx, ty, ang, length, al, ink="line"):
+    """an ink arrow whose tip is at (tx, ty), pointing along angle `ang` (radians)."""
+    if al <= 0: return
+    c, s = math.cos(ang), math.sin(ang); ux, uy = c, s; nx, ny = -s, c
+    tail = (tx - length * ux, ty - length * uy)
+    stroke(cv[ink], [tail, (tx - 12 * ux, ty - 12 * uy)], al, 5, 4)
+    head = np.array([[tx, ty], [tx - 30 * ux + 12 * nx, ty - 30 * uy + 12 * ny], [tx - 30 * ux - 12 * nx, ty - 30 * uy - 12 * ny]])
+    fill(cv[ink], head, al)
+    for d_ in (0, 14):
+        base = (tail[0] + d_ * ux, tail[1] + d_ * uy)
+        for k in (-1, 1):
+            stroke(cv[ink], [base, (base[0] - 14 * ux + 11 * k * nx, base[1] - 14 * uy + 11 * k * ny)], 0.85 * al, 3)
+
+def sc_two_arrows(t, al, cv, a, b):
+    """Sallatha Sutta (SN 36.6): the first arrow ("first" line) hits; the second ("second" line) comes from within,
+    until "drop" (line), when the wise person lets the second arrow fall."""
+    e = t - a; sc = scene("two_arrows")
+    t1 = line_t(sc.get("first", 1)); t2 = line_t(sc.get("second", 3)); td = line_t(sc.get("drop", 8))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    stroke(cv["thin"], HILLS, 0.35 * al, 3, None, float(sm(-1.0, 1.0, e)))
+    villager(cv, 760, 1150, 2.6, -1, al)
+    # first arrow: flies in from left and lands right at the shoulder
+    f1 = float(sm(t1, t1 + 0.55, t))
+    if f1 > 0:
+        x1 = 160 + (712 - 160) * f1; y1 = 740 + (970 - 740) * f1
+        ang1 = math.atan2(970 - 740, 712 - 160)
+        draw_arrow(cv, x1, y1, ang1, 180, al * float(sm(0, 0.15, f1)), ink="line")
+        if f1 >= 1:
+            ring = float(sm(t1 + 0.52, t1 + 1.2, t))
+            if ring < 1: stroke(cv["red"], np.stack([712 + 42 * ring * np.cos(ANG), 970 + 42 * ring * np.sin(ANG)], 1), 0.7 * al * (1 - ring), 3)
+    # second arrow: self-inflicted arc from head, then drops harmlessly at td
+    f2 = float(sm(t2, t2 + 0.9, t)); dr = float(sm(td, td + 1.2, t))
+    if f2 > 0:
+        arc_al = al * float(sm(0, 0.3, f2)) * (1 - float(sm(0, 0.5, dr)))
+        if arc_al > 0:
+            stroke(cv["thin"], curve((755, 895), (650, 690), (470, 610), (350, 640), n=50), 0.65 * arc_al, 3, 2, f2)
+        hx, hy = 350 + (660 - 350) * min(f2, 0.85), 640 + (885 - 640) * min(f2, 0.85)
+        ang2 = math.atan2(885 - 640, 660 - 350)
+        x2 = hx + (520 - hx) * dr; y2 = hy + (1142 - hy) * dr
+        ang = ang2 + (0.08 - ang2) * dr
+        draw_arrow(cv, x2, y2, ang, 170, al * (1 - 0.55 * dr), ink="red" if dr < 0.6 else "thin")
+    pain = float(sm(t2 + 0.6, t2 + 1.1, t)) * (1 - float(sm(td - 0.2, td + 0.5, t)))
+    if pain > 0:
+        for k, (sx, sy) in enumerate(((690, 770), (855, 815))):
+            sharp(cv, sx + 4 * math.sin(t * 24 + k), sy, 0.45, 0.85 * al * pain)
+    calm = float(sm(td + 0.3, td + 1.5, t))
+    if calm > 0:
+        m = np.zeros((H, W), np.uint8); cv2.circle(m, (760, 960), 140, 255, -1)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 36).astype(np.float32) / 255, 0.32 * al * calm)
+
+# ---------- "Kisa Gotami and the mustard seed" (Therigatha 10.1, commentary) ----------
+def glow_at(cv, x, y, r, w):
+    """a soft round gold light."""
+    if w <= 0: return
+    m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(x), int(y)), int(r), 255, -1)
+    gold_add(cv, cv2.GaussianBlur(m, (0, 0), max(2, r * 0.45)).astype(np.float32) / 255, w)
+
+def gotami(cv, x, y, s, d, al, ph=None, bow=0.0, reach=0.0):
+    """Kisa Gotami: a long robe, a shawl over the head with a red edge. feet at (x, y), facing d."""
+    if al <= 0: return
+    sw = math.sin(ph) if ph is not None else 0.0
+    def T(pts):
+        out = []
+        for px, py in pts:
+            k = max(0.0, (-py - 40) / 60.0); out.append([x + d * (px + 14 * bow * k) * s, y + (py + 7 * bow * k) * s])
+        return np.array(out)
+    for k in (1, -1): stroke(cv["line"], T([(3 * k, -12), (4 * k + 7 * sw * k, -1)]), al, max(2, 5 * s))
+    fill(cv["line"], T([(-11, -78), (10, -78), (15, -40), (19, -8), (-18, -8), (-14, -40)]), al)
+    h = T([(2, -92)])[0]; cv2.circle(cv["line"], (int(h[0] * 4), int(h[1] * 4)), int(12 * s * 4), int(255 * al), -1, cv2.LINE_AA, 2)
+    fill(cv["line"], T([(-1, -107), (-13, -100), (-18, -76), (-20, -50), (-8, -56), (0, -80)]), al)         # the shawl
+    stroke(cv["red"], T([(2, -108), (-12, -101), (-18, -76), (-21, -50)]), 0.85 * al, max(2, 3 * s))
+    eye(cv, h[0], h[1], s * 0.75, d)
+    if reach > 0: stroke(cv["line"], T([(6, -70), (6 + 18 * reach, -58), (6 + 32 * reach, -64)]), al, max(2, 5 * s))
+
+def sc_cradle(t, al, cv, a, b):
+    """a mother by an empty cradle; from "ask" (line) she turns to one person after another, who can't help."""
+    e = t - a; sc = scene("cradle"); ta = line_t(sc.get("ask", 1))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    rot = 0.10 * math.sin(e * 1.8) * math.exp(-0.28 * max(e, 0)); C = lambda pts: xf(pts, 230, 1150, 1.35, rot)     # it rocks, slower and slower
+    stroke(cv["line"], C(_ell(0, -62, 92, 60, 0, math.pi, 40)), al, 6)
+    stroke(cv["line"], C([(-92, -62), (92, -62)]), al, 6)
+    stroke(cv["line"], C(curve((-92, -62), (-112, -104), (-84, -138), (-40, -126), n=24)), al, 6, 4)
+    stroke(cv["line"], C(_ell(0, -40, 110, 38, math.radians(25), math.radians(155), 30)), al, 5)
+    stroke(cv["red"], C([(-60, -62), (-30, -56), (0, -62), (30, -56), (60, -62)]), 0.6 * al, 4)                  # the blanket's edge
+    xs = (640, 790, 940); u = float(np.clip((t - ta) / 3.0, 0, 1))
+    gx = 430 + 100 * float(sm(ta - 0.2, ta + 1.2, t)); go = 0.0 < t - ta + 0.2 < 1.4
+    gotami(cv, gx, 1150, 2.6, -1 if t < ta - 0.2 else 1, al, ph=t * 7 if go else None, bow=0.9 * (1 - float(sm(ta - 0.4, ta + 0.2, t))), reach=float(sm(ta + 0.6, ta + 1.3, t)))
+    for k, x in enumerate(xs):
+        away = t > ta + 1.3 + 0.55 * k                                                                           # each turns away
+        villager(cv, x + 40 * float(sm(ta + 1.3 + 0.55 * k, ta + 2.6 + 0.55 * k, t)), 1150, 2.2, 1 if away else -1, al * float(sm(ta - 0.6 + 0.15 * k, ta + 0.2 + 0.15 * k, t)) * (1 - 0.45 * (1.0 if away else 0.0) * float(sm(ta + 1.3 + 0.55 * k, ta + 2.6 + 0.55 * k, t))))
+
+def sc_seed_ask(t, al, cv, a, b):
+    """she kneels her head to the Buddha; a mustard seed lights between them ("seed" line); then the condition
+    ("home" line): a house outline closes around the seed."""
+    e = t - a; sc = scene("seed_ask"); ts = word_t(sc.get("seed", sc["at"] + 1), "mustard"); th = word_t(sc.get("home", sc["at"] + 2), "home")
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    draw_figure(cv, 780, 960, 0.5, al, 1.0, heart=True)
+    w = float(sm(-0.8, 1.2, e)); gotami(cv, 90 + 210 * w, 1150, 2.6, 1, al, ph=t * 7 if w < 1 else None, bow=0.7 * float(sm(1.0, 1.9, e)) * (1 - 0.6 * float(sm(ts, ts + 0.8, t))), reach=float(sm(ts, ts + 0.8, t)))
+    p = float(sm(ts - 0.1, ts + 0.9, t))
+    if p > 0:
+        sx, sy = 660 + (540 - 660) * p, 930 + (640 - 930) * p + 6 * math.sin(t * 2)
+        glow_at(cv, sx, sy, 34, 0.75 * al * p); cv2.circle(cv["line"], (int(sx * 4), int(sy * 4)), 11 * 4, int(255 * al * p), -1, cv2.LINE_AA, 2)
+        hp = float(sm(th - 0.5, th + 0.9, t))
+        if hp > 0: stroke(cv["line"], np.vstack([np.linspace(q, r, 20) for q, r in zip([(440, 740), (440, 600), (540, 515), (640, 600), (640, 740)], [(440, 600), (540, 515), (640, 600), (640, 740), (440, 740)])]), al, 6, 5, hp)
+
+def sc_doors(t, al, cv, a, b):
+    """door to door: at every house someone offers a seed ("seeds" line); then, beside each of them, the faint outline
+    of the one they lost ("lost" line); at "whole" the view widens over the whole village."""
+    e = t - a; sc = scene("doors"); ts = line_t(sc.get("seeds", sc["at"] + 1)); tl = word_t(sc.get("lost", sc["at"] + 2), sc.get("lost_word", "yes")); tw = line_t(sc.get("whole", sc["at"] + 4))
+    stops = [(a, a + 1.6), (ts + 0.2, ts + 1.8), (tl + 0.7, tl + 2.2)]                                          # when she walks on to the next door
+    n = sum(float(sm(q, r, t)) for q, r in stops); walking = any(q + 0.05 < t < r - 0.05 for q, r in stops)
+    z = 1.0 - 0.52 * float(sm(tw - 0.4, tw + 2.2, t)); GAP = 470
+    gw = -600 + GAP * n; cam = gw + 220; cam = cam + (GAP * 1.0 - cam) * float(sm(tw - 0.4, tw + 2.2, t))
+    X = lambda xw: 540 + (xw - cam) * z; G = 1150 - 90 * (1 - z) / 0.52
+    stroke(cv["line"], [(-20, G), (1100, G)], al, 5, 4)
+    stroke(cv["thin"], HILLS, 0.4 * al, 3)
+    for k in range(-2, 5):
+        xw = GAP * k + 60; hh = (10, 0, 26, -14, 18, 6, 20)[k + 2]
+        if not -330 < X(xw) < 1410: continue
+        R = lambda pts: np.array([[X(xw + px), G + py * z] for px, py in pts])
+        lw = max(3, 6 * z)
+        stroke(cv["line"], R([(-130, 0), (-130, -290 - hh), (0, -400 - hh), (130, -290 - hh), (130, 0)]), al, lw)
+        stroke(cv["line"], R([(-158, -268 - hh), (0, -400 - hh), (158, -268 - hh)]), al, lw)
+        fill(cv["thin"], R([(-52, 0), (-52, -215), (62, -215), (62, 0)]), 0.10 * al); stroke(cv["line"], R([(-52, 0), (-52, -215), (62, -215), (62, 0)]), al, max(2, 4 * z))
+        villager(cv, X(xw - 18), G, 1.75 * z, -1, al)
+        seed = float(sm(ts - 0.1 + 0.15 * k, ts + 0.6 + 0.15 * k, t))
+        if seed > 0:
+            sx, sy = X(xw - 62), G - 130 * z
+            stroke(cv["line"], [(X(xw - 24), G - 118 * z), (sx, sy + 6 * z)], al * seed, max(2, 6 * z))
+            glow_at(cv, sx, sy - 6 * z, 22 * z, 0.7 * al * seed); cv2.circle(cv["line"], (int(sx * 4), int((sy - 6 * z) * 4)), int(7 * z * 4), int(255 * al * seed), -1, cv2.LINE_AA, 2)
+        lost = float(sm(tl - 0.1, tl + 1.0, t))
+        if lost > 0:                                                                                            # the one who is missing: only an outline
+            o = [(-13, -8), (-10, -62), (-5, -72), (5, -72), (10, -62), (13, -8)]; q = 1.65
+            stroke(cv["red"], R([(px * q + 34, py * q) for px, py in o]), 0.75 * al * lost, max(2, 3 * z))
+            stroke(cv["red"], _ell(X(xw + 34), G - 88 * q * z, 12 * q * z, 12 * q * z), 0.75 * al * lost, max(2, 3 * z))
+    still = float(sm(tw - 1.8, tw - 0.6, t))
+    gotami(cv, X(gw), G, 2.3 * z, 1, al, ph=t * 7 if walking else None, bow=0.35 * still, reach=0.0 if walking else 0.8 * (1 - still))
+    u = float(sm(0.3, 0.6, e)) * float(sm(tl - 0.15, tl + 0.2, t)) * (1 - float(sm(tl + 0.9, tl + 1.3, t)))
+    if u > 0: speech(cv, min(max(X(GAP * 1 + 60), 260), 820), 640, 1.0, al * u, sc.get("answer", "Oh, yes."), (0, 1))
+
+WIN = np.random.default_rng(SEED + 22).random((20, 3))
+def sc_today_windows(t, al, cv, a, b):
+    """"you, today": an apartment block at night, one lit window with someone in it, alone; from "others" (line) window
+    after window lights up, someone in each."""
+    e = t - a; sc = scene("today_windows"); to = line_t(sc.get("others", sc["at"] + 2))
+    wash(cv["A"], np.array([[-20, -20], [1100, -20], [1100, 1150], [-20, 1150]]), 0.16 * al)
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.0, 0.8, e)))
+    stroke(cv["line"], [(200, 1150), (200, 330), (880, 330), (880, 1150)], al, 7, 6, float(sm(-0.8, 0.9, e)))
+    stroke(cv["line"], [(180, 330), (900, 330)], al, 8)
+    mx, my = 960, 250; cv2.circle(cv["thin"], (mx * 4, my * 4), 36 * 4, int(200 * al), 4, cv2.LINE_AA, 2)
+    for r in range(5):
+        for c in range(4):
+            i = 4 * r + c; mine = (r, c) == (2, 1); x, y = 285 + 170 * c, 425 + 148 * r
+            on = 1.0 if mine else 0.0
+            if not mine and WIN[i, 0] < 0.8: ton = to + 0.2 + 2.6 * WIN[i, 1]; on = float(sm(ton, ton + 0.5, t))
+            stroke(cv["line"], [(x - 46, y - 50), (x + 46, y - 50), (x + 46, y + 50), (x - 46, y + 50), (x - 46, y - 50)], al, 4)
+            if on <= 0: stroke(cv["thin"], [(x, y - 48), (x, y + 48)], 0.5 * al, 2); continue
+            m = np.zeros((H, W), np.uint8); cv2.rectangle(m, (x - 44, y - 48), (x + 44, y + 48), 255, -1)
+            gold_add(cv, np.maximum(m.astype(np.float32) / 255, 0.7 * cv2.GaussianBlur(m, (0, 0), 16).astype(np.float32) / 255), (0.85 if mine else 0.6) * al * on)
+            px = x + (0 if mine else 18 * (WIN[i, 2] - 0.5)); dip = 5 if mine else 0
+            fill(cv["line"], [(px - 23, y + 48), (px - 17, y + 8), (px + 17, y + 8), (px + 23, y + 48)], al * on)
+            cv2.circle(cv["line"], (int((px + dip) * 4), int((y - 10 + dip) * 4)), 15 * 4, int(255 * al * on), -1, cv2.LINE_AA, 2)
+
+def sc_together(t, al, cv, a, b):
+    """closing: the sitting figure; from "join" (line) others appear beside them, and the light is shared."""
+    sc = scene("together"); tj = line_t(sc.get("join", sc["at"] + 1)) - 0.3
+    under = cv["line"]; cv["line"] = np.zeros_like(under)                            # own layer: fading in must not cut the scene below
+    draw_figure(cv, 540, 880, 0.6, al, 1.0, heart=False)
+    for k, (x, y, s_) in enumerate(((314, 966, 0.21), (766, 966, 0.21))):
+        p = float(sm(tj + 0.35 * k, tj + 1.4 + 0.35 * k, t))
+        if p > 0: draw_figure(cv, x, y, s_, al * p, 1.0, heart=False); glow_at(cv, x, y - 6, 12, 0.8 * al * p)
+    cv["line"] = np.maximum(under, cv["line"])
+    g = float(sm(tj, tj + 2.0, t))
+    if g > 0: gold_add(cv, LIGHT_FIG, 0.35 * al * g)
+
 KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
          "temple": sc_temple, "letgo": sc_letgo,
@@ -1156,8 +1336,9 @@ KINDS = {"mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty
          "saiweng": sc_saiweng, "today_news": sc_today_news,
          "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
          "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
-         "elephant": sc_elephant, "today_dinner": sc_today_dinner}
-CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
+         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows,
+         "cradle": sc_cradle, "seed_ask": sc_seed_ask, "doors": sc_doors, "today_windows": sc_today_windows, "together": sc_together}
+CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
 ZOOM = {"saiweng": (1.22, 540.0, 1150.0)}                                  # wide scenes drawn closer: scale about a point
 def zoomed(kind, t, al, cv, a, b):
