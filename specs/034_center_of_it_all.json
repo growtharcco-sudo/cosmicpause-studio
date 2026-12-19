@@ -1,0 +1,110 @@
+{
+ "id": "034_center_of_it_all",
+ "format": "cosmic",
+ "lines": [
+  {
+   "say": "Here is something strange astronomers know.",
+   "gap": 0.8
+  },
+  {
+   "say": "The universe has expanded for nearly fourteen billion years.",
+   "cap": "The universe has expanded for nearly 14 billion years.",
+   "gap": 0.9
+  },
+  {
+   "say": "Because space itself expands equally everywhere...",
+   "gap": 0.5
+  },
+  {
+   "say": "there is no single center out in the cosmos.",
+   "gap": 1.0
+  },
+  {
+   "say": "Wherever an observer stands...",
+   "gap": 0.4
+  },
+  {
+   "say": "every galaxy appears to move away from them.",
+   "gap": 1.3
+  },
+  {
+   "say": "Every point in the universe is the center of its own sky.",
+   "gap": 1.8
+  },
+  {
+   "say": "So you were never off to the side of the story.",
+   "gap": 1.2
+  },
+  {
+   "say": "Wherever you are standing right now...",
+   "gap": 0.7
+  },
+  {
+   "say": "the whole cosmos opens outward from you.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 8,
+ "cover": {
+  "title": "You are at the\ncenter of it all"
+ },
+ "sources": [
+  {
+   "claim": "Around 13.8 billion years ago, cosmic inflation and the Big Bang occurred and the universe has expanded since",
+   "url": "https://science.nasa.gov/universe/overview/",
+   "fetched": "2026-12-20"
+  },
+  {
+   "claim": "The universe has no single center; because space expands equally everywhere, from the vantage point of any observer, distant galaxies appear to recede equally in all directions",
+   "url": "https://math.ucr.edu/home/baez/physics/Relativity/GR/centre.html",
+   "fetched": "2026-12-20"
+  }
+ ],
+ "math": [
+  {
+   "expr": "13.8",
+   "expect": "13.8",
+   "note": "age of the universe in billions of years (NASA)"
+  },
+  {
+   "expr": "round(13.8)",
+   "expect": "14",
+   "note": "nearly 14 billion years"
+  }
+ ],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-25T20:00:00+05:30",
+  "instagram_caption": "Here is something strange astronomers know. ✨\n\nNASA traces the expanding universe back about 13.8 billion years, and cosmologists explain (UC Riverside Physics FAQ) that because space itself expands uniformly everywhere, there is no single physical center. Any observer, anywhere in the cosmos, sits at the center of their own observable sky.\n\nYou were never off to the side of the story. Wherever you stand, the universe opens outward from you.\n\nWhere in your life have you been feeling small lately?\n\n#thecosmicpause #universe #astronomy #spirituality #perspective",
+  "youtube_title": "You Are at the Center of Your Universe ✨",
+  "youtube_description": "Astronomers know the universe has no single physical center. NASA traces cosmic expansion back roughly 13.8 billion years, and because space itself expands equally everywhere (UC Riverside Physics FAQ), any observer anywhere sees the cosmos expanding away from them in every direction. Wherever you stand, you are at the center of your own observable sky.\n\nSources:\n• NASA Science, \"Overview\" (Universe)\n• UC Riverside Physics FAQ, \"Where is the centre of the universe?\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#universe #astronomy #Shorts",
+  "youtube_tags": [
+   "center of the universe",
+   "observable universe",
+   "cosmology",
+   "nasa",
+   "universe",
+   "spirituality",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "orb",
+  "galaxy",
+  "mandala",
+  "ocean"
+ ],
+ "palette": [
+  [
+   0.13,
+   0.07,
+   0.34
+  ],
+  [
+   0.03,
+   0.2,
+   0.34
+  ]
+ ]
+}
