@@ -1,0 +1,84 @@
+{
+ "id": "018_dont_solve_it_today",
+ "format": "pause",
+ "lines": [
+  {
+   "say": "If your mind is racing right now...",
+   "gap": 0.5
+  },
+  {
+   "say": "trying to fix everything at once...",
+   "gap": 0.6
+  },
+  {
+   "say": "pause for a second.",
+   "gap": 1.1
+  },
+  {
+   "say": "A review in Psychological Bulletin found...",
+   "gap": 0.3
+  },
+  {
+   "say": "that when you step away from a problem...",
+   "gap": 0.4
+  },
+  {
+   "say": "your mind keeps working on it gently...",
+   "gap": 0.5
+  },
+  {
+   "say": "and solves it better than forcing it.",
+   "gap": 1.7
+  },
+  {
+   "say": "Rest is not wasted time.",
+   "gap": 1.2
+  },
+  {
+   "say": "You don't have to solve your whole life today.",
+   "gap": 0.8
+  },
+  {
+   "say": "Just take the next small step...",
+   "gap": 0.5
+  },
+  {
+   "say": "and let the rest wait.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 8,
+ "cover": {
+  "title": "You don't have to\nsolve it today"
+ },
+ "sources": [
+  {
+   "claim": "A meta-analytic review in Psychological Bulletin by Sio and Ormerod found a positive incubation effect on problem solving when setting an unsolved problem aside, especially during low cognitive demand breaks",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19210055/",
+   "fetched": "2026-12-20"
+  }
+ ],
+ "math": [],
+ "post": {
+  "slot": "morning",
+  "post_at": "2026-12-20T08:00:00+05:30",
+  "instagram_caption": "If your mind is racing right now, pause for a second. 🌿\n\nOne review of studies in Psychological Bulletin by Sio and Ormerod found that stepping away from an unsolved problem actually improves problem solving, especially during calm, low-demand breaks.\n\nRest is not falling behind. You don't have to figure out your whole life before noon.\n\nWhat is one thing on your mind that can wait until later today?\n\n#thecosmicpause #mindfulness #overthinking #innerpeace #slowliving",
+  "youtube_title": "You Don't Have to Solve It Today 🌿",
+  "youtube_description": "When your mind is racing and trying to fix everything at once, stepping back helps more than forcing an answer. A meta-analytic review in Psychological Bulletin by Sio and Ormerod found that setting a problem aside for a calm break improves problem solving. You don't have to solve your whole life today.\n\nSources:\n• Psychological Bulletin (PubMed), \"Does incubation enhance problem solving? A meta-analytic review\" (Sio & Ormerod)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#mindfulness #innerpeace #Shorts",
+  "youtube_tags": [
+   "overthinking",
+   "mindfulness",
+   "letting go",
+   "inner peace",
+   "slow living",
+   "rest",
+   "the cosmic pause"
+  ]
+ },
+ "combo": [
+  "dot",
+  "knot",
+  "release"
+ ]
+}
