@@ -32,3 +32,4 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-20 · 033_feel_your_feet (pause): Feel your feet on the ground
 - 2026-12-20 · 034_center_of_it_all (cosmic): You are at the center of it all
 - 2026-12-20 · 035_speak_with_love (pause): Speak to yourself with love
+- 2026-12-23 · 036_not_too_tight (story): The Buddha and the Lute (Sona Sutta, AN 6.55)

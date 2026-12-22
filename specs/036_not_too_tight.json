@@ -1,0 +1,140 @@
+{
+ "id": "036_not_too_tight",
+ "format": "story",
+ "lines": [
+  {
+   "say": "A monk pushed so hard his feet bled, and wanted to quit.",
+   "gap": 0.7
+  },
+  {
+   "say": "The Buddha sat beside him and asked about his past.",
+   "gap": 0.6
+  },
+  {
+   "say": "Before you left home, you played the lute.",
+   "gap": 0.6
+  },
+  {
+   "say": "When the strings were pulled too tight, could you play it?",
+   "gap": 0.4
+  },
+  {
+   "say": "No, said the monk.",
+   "cap": "\"No,\" said the monk.",
+   "gap": 0.5
+  },
+  {
+   "say": "And when the strings hung too loose?",
+   "gap": 0.4
+  },
+  {
+   "say": "No. Only when neither too tight nor too loose.",
+   "cap": "\"No. Only when neither too tight nor too loose.\"",
+   "gap": 1.0
+  },
+  {
+   "say": "Effort is the same, the Buddha said.",
+   "cap": "\"Effort is the same,\" the Buddha said.",
+   "gap": 0.5
+  },
+  {
+   "say": "Too tight brings restlessness. Too loose brings drift.",
+   "gap": 1.4
+  },
+  {
+   "say": "Today, you swing between two extremes.",
+   "gap": 0.5
+  },
+  {
+   "say": "Pushing late at your screen, or wanting to quit altogether.",
+   "gap": 0.7
+  },
+  {
+   "say": "Then burnout hits, and you blame yourself.",
+   "gap": 1.0
+  },
+  {
+   "say": "Maybe nothing is wrong with your heart.",
+   "gap": 0.8
+  },
+  {
+   "say": "Your strings are just pulled too tight.",
+   "gap": 0.9
+  },
+  {
+   "say": "Tune them back to steady.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 13,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "lute",
+   "lute": 2,
+   "tight": 3,
+   "loose": 5,
+   "tuned": 6
+  },
+  {
+   "at": 9,
+   "kind": "today_news",
+   "news_line": 10,
+   "news_words": [
+    "late",
+    "quit"
+   ],
+   "news": [
+    "Push harder.",
+    "Just quit."
+   ],
+   "verdict_word": "burnout",
+   "remark": "Not enough."
+  },
+  {
+   "at": 13,
+   "kind": "letgo",
+   "release": 14,
+   "memory": "words"
+  }
+ ],
+ "cover": {
+  "title": "Neither too tight,\nnor too loose"
+ },
+ "sources": [
+  {
+   "claim": "Sona Sutta (AN 6.55): Ven. Sona meditated and paced until his feet bled and thought of disrobing. The Buddha asked about his skill at the vina (lute): when the strings were too taut or too loose it was not playable, only when tuned neither too taut nor too loose; over-aroused persistence leads to restlessness, overly slack persistence leads to laziness (Thanissaro Bhikkhu translation)",
+   "url": "https://www.accesstoinsight.org/tipitaka/an/an06/an06.055.than.html",
+   "fetched": "2026-12-23"
+  }
+ ],
+ "math": [
+  {
+   "expr": "6",
+   "expect": "6",
+   "note": "Anguttara Nikaya book of Sixes (AN 6.55), Access to Insight"
+  },
+  {
+   "expr": "55",
+   "expect": "55",
+   "note": "sutta number 55 in AN 6"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-24T14:00:00+05:30",
+  "instagram_caption": "A monk pushed himself until his feet bled, and still felt stuck. The Buddha asked him about his lute: \"When the strings were pulled too tight, could it play?\" \"No.\" \"Too loose?\" \"No. Only right in the middle.\" 🪕\n\nThis is the Sona Sutta (AN 6.55) from the Pali Canon: pushing too hard brings restlessness; letting go completely brings drift.\n\nToday, it's pushing late at your screen or wanting to quit altogether. Maybe your strings are just pulled too tight.\n\nWhere in your week do you need to tune the tension down?\n\n#thecosmicpause #buddha #buddhism #burnout #mindfulness",
+  "youtube_title": "The Buddha and the Lute: Why Pushing Too Hard Breaks You 🪕",
+  "youtube_description": "The monk Sona walked and meditated until his feet bled, and still wanted to give up. The Buddha asked him about tuning the strings of a lute: too tight and it won't play, too loose and it loses pitch. Effort works the same way. Then the same lesson, today: swinging between burnout at your screen and wanting to quit. A retelling of the Sona Sutta (AN 6.55) from the Pali Canon.\n\nSources:\n• Access to Insight, \"Sona Sutta: About Sona\" (AN 6.55), translated by Thanissaro Bhikkhu\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#buddhism #wisdom #Shorts",
+  "youtube_tags": [
+   "sona sutta",
+   "buddha",
+   "lute",
+   "burnout",
+   "balance",
+   "buddhist story",
+   "the cosmic pause"
+  ]
+ }
+}
