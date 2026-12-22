@@ -83,6 +83,13 @@ def cover(frame, spec, out):
     from PIL import Image, ImageDraw
     import numpy as np, cv2
     from fonts import font
+    if spec.get("film"):                                  # 3D film: big white title on the picture
+        from PIL import ImageFilter
+        im = Image.fromarray(frame); sh = Image.new("L", (W, H), 0); kw = dict(font=font("semibold", 104), anchor="mm", align="center", spacing=22)
+        ImageDraw.Draw(sh).multiline_text((540, 1420), spec["cover"]["title"], fill=255, **kw); ImageDraw.Draw(sh).text((540, 1610), "THE COSMIC PAUSE", font=font("medium", 36), fill=255, anchor="mm")
+        a = np.clip(1.5 * np.asarray(sh.filter(ImageFilter.GaussianBlur(34)), np.float32) / 255, 0, .6); a = 1 - (1 - a) * (1 - np.clip(1.3 * np.asarray(sh.filter(ImageFilter.GaussianBlur(8)), np.float32) / 255, 0, .55))
+        im = Image.fromarray((np.asarray(im, np.float32) * (1 - a[..., None])).astype(np.uint8)); d = ImageDraw.Draw(im)
+        d.multiline_text((540, 1420), spec["cover"]["title"], fill=(255, 250, 238), **kw); d.text((540, 1610), "THE COSMIC PAUSE", font=font("medium", 36), fill=(255, 206, 105), anchor="mm"); im.save(out); return
     fr = frame.astype(np.float32) / 255
     bg = np.median(fr[1180:1260].reshape(-1, 3), 0); yy = np.arange(H)[:, None, None]
     m = np.clip((yy - 1180) / 180, 0, 1) * (1 - np.clip((yy - 1660) / 160, 0, 1)); m = m * m * (3 - 2 * m)
@@ -112,6 +119,7 @@ def finish(path, spec, out, work, total, cover_t):
 
 
 def main():
+    os.environ.setdefault("SCALE", "0.6667")                 # 3D films: drawn at 720x1280, 4 samples, then enlarged (12 min on an M1)
     path = sys.argv[1]
     spec = json.load(open(path))
     check_spec(spec, allow_old_sources="--allow-old-sources" in sys.argv)
@@ -142,7 +150,7 @@ def main():
     L = [l["start"] for l in tm["lines"]]; B1, B2, B3 = L[2], L[spec["turn"]], L[spec["close"]]
     if B2 - B1 < 3.5 or B3 - B2 < 4.0:
         raise SystemExit(f"PACING CHECK FAILED: need 3.5 s or more from line 2 to the turn ({B2 - B1:.1f}s) and 4 s or more from the turn to the close ({B3 - B2:.1f}s): move turn/close or add a line")
-    tpl = os.path.join(HERE, {"pause": "ink_template.py", "cosmic": "cosmic_template.py", "story": "story_template.py"}[fmt])
+    tpl = os.path.join(HERE, {"pause": "ink_template.py", "cosmic": "cosmic_template.py", "story": "film3d.py" if spec.get("film") else "story_template.py"}[fmt])
     end = tm["lines"][-1]["end"]
     cover_t = min(B3 + 2.6, total - 0.5)
     if "--sheet" in sys.argv:
@@ -167,7 +175,12 @@ def main():
     run([sys.executable, os.path.join(HERE, "music_gen.py")], work)
     mp4 = os.path.join(out, "video.mp4")
     run([sys.executable, tpl, mp4], work)
-    cover(frame_at(mp4, cover_t), spec, os.path.join(out, "cover.png"))
+    raw = os.path.join(work, "tmp", "cover_raw.png")
+    if os.path.exists(raw):
+        import numpy as np; from PIL import Image
+        fr = np.asarray(Image.open(raw).convert("RGB"))
+    else: fr = frame_at(mp4, cover_t)
+    cover(fr, spec, os.path.join(out, "cover.png"))
     finish(path, spec, out, work, total, cover_t)
 
 
