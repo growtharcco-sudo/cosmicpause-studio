@@ -49,6 +49,8 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
   together   closing: others appear beside the sitting figure ("join" line)
   empty_boat "The Empty Boat" (Zhuangzi, ch. 20): an empty boat bumps yours ("bump1") calmly;
              a second boat with someone inside ("person2", "bump2") sparks shouting ("shout") until "calm".
+  lute       "Sona Sutta" (AN 6.55): a lute appears ("lute"); strings pulled too tight ("tight"), too loose
+             ("loose"), then tuned in golden harmony ("tuned").
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -1523,6 +1525,50 @@ def sc_empty_boat(t, al, cv, a, b):
         m = np.zeros((H, W), np.uint8); cv2.circle(m, (760, 1000), 150, 255, -1)
         gold_add(cv, cv2.GaussianBlur(m, (0, 0), 36).astype(np.float32) / 255, 0.3 * al * calm)
 
+def sc_lute(t, al, cv, a, b):
+    """Sona Sutta (AN 6.55): a monk bows beside a stringed lute ("lute"); strings pulled too tight ("tight"),
+    hanging too loose ("loose"), then tuned neither too tight nor too loose ("tuned")."""
+    e = t - a; sc = scene("lute")
+    tl = line_t(sc.get("lute", 2)); tt = line_t(sc.get("tight", 3))
+    tlo = line_t(sc.get("loose", 5)); ttu = line_t(sc.get("tuned", 6))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    draw_figure(cv, 210, 995, 0.42, al * (1 - 0.3 * float(sm(tl, tl + 0.8, t))), 1.0, heart=False)
+    la = al * float(sm(tl - 0.5, tl + 0.5, t))
+    if la > 0.005:
+        # traditional wooden vina / lute body on right-center, strings spanning x=420..880 at y~760
+        cx, cy = 770, 790
+        body = np.stack([cx + 135 * np.cos(ANG), cy + 95 * np.sin(ANG)], 1)
+        fill(cv["thin"], body, 0.22 * la)
+        stroke(cv["line"], body, la, 7, 6)
+        cv2.circle(cv["thin"], (cx * 4, cy * 4), 34 * 4, int(255 * 0.65 * la), 3, cv2.LINE_AA, 2)
+        stroke(cv["line"], [(410, cy - 28), (645, cy - 24)], la, 7, 5)
+        stroke(cv["line"], [(410, cy + 28), (645, cy + 24)], la, 7, 5)
+        stroke(cv["line"], [(410, cy - 36), (410, cy + 36)], la, 7)
+        stroke(cv["line"], [(745, cy - 42), (745, cy + 42)], la, 6)
+        for k in range(3):
+            stroke(cv["line"], [(410 - 12, cy - 20 + 20 * k), (410, cy - 20 + 20 * k)], la, 4)
+        w_tight = float(sm(tt, tt + 0.4, t)) * (1 - float(sm(tlo - 0.2, tlo + 0.3, t)))
+        w_loose = float(sm(tlo, tlo + 0.5, t)) * (1 - float(sm(ttu - 0.2, ttu + 0.4, t)))
+        w_tuned = float(sm(ttu, ttu + 0.6, t))
+        xs = np.linspace(410, 745, 50)
+        u = (xs - 410) / (745 - 410)
+        for k in range(3):
+            y0 = cy - 18 + 18 * k
+            sag = 48 * w_loose * np.sin(math.pi * u)
+            vib_t = 9 * w_tight * math.sin(t * 55 + k * 2) * np.sin(math.pi * u)
+            vib_h = 5 * w_tuned * math.sin(t * 16 + k * 1.4) * np.sin(math.pi * u)
+            pts = np.stack([xs, y0 + sag + vib_t + vib_h], 1)
+            ink = "red" if w_tight > 0.35 else ("thin" if w_loose > 0.35 else "line")
+            stroke(cv[ink], pts, la, 4 if w_tight < 0.35 else 5)
+            if w_tuned > 0.1:
+                gold_stroke(cv, pts, 14, 0.55 * la * w_tuned)
+        if w_tight > 0.2:
+            for k, (sx, sy) in enumerate(((560, 650), (630, 890))):
+                sharp(cv, sx + 3 * math.sin(t * 32 + k), sy, 0.38, 0.85 * la * w_tight)
+        if w_tuned > 0.2:
+            m = np.zeros((H, W), np.uint8); cv2.circle(m, (580, cy), 170, 255, -1)
+            gold_add(cv, cv2.GaussianBlur(m, (0, 0), 38).astype(np.float32) / 255, 0.28 * la * w_tuned)
+
 KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_today_phone, "shore": sc_shore,
          "mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
@@ -1531,7 +1577,7 @@ KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_t
          "saiweng": sc_saiweng, "today_news": sc_today_news,
          "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
          "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
-         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat,
+         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute,
          "cradle": sc_cradle, "seed_ask": sc_seed_ask, "doors": sc_doors, "today_windows": sc_today_windows, "together": sc_together}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6), "shore": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
