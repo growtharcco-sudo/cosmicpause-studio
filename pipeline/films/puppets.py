@@ -1,7 +1,8 @@
 """Clay puppets for clay3d.metal: the uniform layout, a pose book and a tiny acting helper. Films import this."""
 import math
 KEYS = dict(time=0, scn=0, cam=(0, 1.6, 5), tgt=(0, 1.2, 0), fov=1.7, foc=5, apr=.03, roll=0, hell=0, heav=0, expo=1, seed=0, swon=0, swp=(.34, .14, .44), swd=(.09, -.28, -.96), steam=0,
-            thumb=.3, pfire=0, pbloom=0, phone=0, flcx=-.92, flcz=.05, glow=0, bub=1)
+            thumb=.3, pfire=0, pbloom=0, phone=0, flcx=-.92, flcz=.05, glow=0, bub=1,
+            night=0, moonr=0, lamp=0, lampp=(0, 0, 0), aux=0, cloth=0)
 PUP = dict(pos=(0, .62, 0), yaw=0, lean=0, roll=0, hy=0, hp=0, hr=0, gx=0, gy=0, lid=.25, low=.25, brow=0, ang=0, smile=0, open=0, mw=.17, tw=0, cheek=0,
            le=(.50, .18, .10), lh=(.42, -.02, .36), re=(-.50, .18, .10), rh=(-.42, -.02, .36), pl=0, pr=0, flush=0, ty=-1)
 N_SCENE = 40

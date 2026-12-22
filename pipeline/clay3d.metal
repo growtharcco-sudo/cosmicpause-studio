@@ -2,7 +2,7 @@
 using namespace metal;
 // Clay puppet theatre: stop-motion style characters on small sets. Uniform order = KEYS + PUP in films/clay.py
 #define TIME u[0]
-#define SCN  int(u[1])            // 0 temple, 1 living room, 2 phone close-up
+#define SCN  int(u[1])            // 0 temple, 1 living room, 2 phone close-up, 3 hut at night, 4 moonlit hill, 5 street at night
 #define CAM  float3(u[2],u[3],u[4])
 #define TGT  float3(u[5],u[6],u[7])
 #define FOV  u[8]
@@ -25,6 +25,13 @@ using namespace metal;
 #define FLCZ u[29]
 #define GLOW u[30]
 #define BUB  u[31]
+#define NIGHT u[32]
+#define MOONR u[33]               // moon radius, 0 hides it
+#define LAMP u[34]
+#define LAMPP float3(u[35],u[36],u[37])
+#define AUX  u[38]                // hut: door and chest open 0..1 / street: cloud slides away
+#define CLOTH u[39]               // folded robe: 1 in puppet a's hands, 2 in puppet b's; street: 3 = box on the lap
+#define MOONC (SCN==4?float3(.55,3.55,-4.7):float3(.0,5.0,-4.7))
 #define PU 40                     // puppets start here, 36 floats each
 typedef constant float* UP;
 static float h21(float2 p){ p=fract(p*float2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
@@ -58,6 +65,7 @@ static H headSD(float3 q,int ty,UP c){   // q: head frame, face looks to +z
   H h; h.d=1e5; h.m=1; h.q=q; float3 a=float3(abs(q.x),q.y,q.z);
   float d; if(ty==0) d=smin(el(q-float3(0,.06,0),float3(.445,.60,.45)),el(q-float3(0,-.22,.03),float3(.43,.33,.41)),.2);
   else if(ty==1) d=smin(el(q-float3(0,.06,0),float3(.43,.50,.43)),rbox(q-float3(0,-.24,.03),float3(.36,.27,.34),.2),.2);
+  else if(ty>3&&ty<7) d=smin(el(q-float3(0,.05,0),float3(.46,.53,.45)),el(q-float3(0,-.21,.04),float3(.44,.32,.41)),.2);
   else d=smin(el(q-float3(0,.08,0),float3(.47,.49,.45)),el(q-float3(0,-.20,.04),float3(.40,.33,.38)),.2);
   float ch=c[19]; d=smin(d,length(a-float3(.27,-.20,.27))-(.10+.10*ch),.12);
   float3 ec=float3(.187,.10,.385); float3 e=a-ec; float R=.182;                                    // eye sockets, lids, balls
@@ -65,9 +73,11 @@ static H headSD(float3 q,int ty,UP c){   // q: head frame, face looks to +z
   // nose
   if(ty==0) d=smin(d,smin(cap(q,float3(0,.05,.43),float3(0,-.09,.55),.055,.085),length(q-float3(0,-.105,.565))-.105,.05),.05);
   else if(ty==1) d=smin(d,cap(q,float3(0,.10,.42),float3(0,-.11,.62),.05,.088),.05);
+  else if(ty==3) d=smin(d,smin(cap(q,float3(0,.06,.42),float3(0,-.09,.60),.05,.10),length(q-float3(0,-.10,.62))-.115,.05),.05);
+  else if(ty>3&&ty<7) d=smin(d,length(q-float3(0,-.055,.50))-.105,.06);
   else d=smin(d,cap(q,float3(0,.04,.42),float3(0,-.08,.55),.045,.078),.05);
   // ears
-  float3 er=a-float3(ty==0?.455:.46,ty==0?-.02:.0,-.02); er.xz=rot(er.xz,.35); float eo=el(er,float3(.055,ty==0?.19:.135,.10)); eo=smax(eo,-el(er-float3(.045,.01,.02),float3(.035,ty==0?.11:.08,.055)),.03); d=smin(d,eo,.03);
+  bool le_=ty==0||(ty>3&&ty<7); float3 er=a-float3(.455,le_?-.02:.0,-.02); er.xz=rot(er.xz,.35); float eo=el(er,float3(.055,le_?.19:.135,.10)); eo=smax(eo,-el(er-float3(.045,.01,.02),float3(.035,ty==0?.11:.08,.055)),.03); d=smin(d,eo,.03);
   // mouth, cut into the face
   float w=c[17],op=c[16],cu=c[15]; float yc=-.315+(ty==1?-.02:0.); float x=q.x/w; float yy=q.y-yc-cu*.11*(x*x-.35); float th=.010+.115*op*sqrt(max(1-x*x,0.)); float mo=max(abs(yy+.35*th)-th,abs(q.x)-w); mo=max(mo,-(d+.055+.12*op)); if(q.z<0) mo=1.;
   float dk=smax(d,-mo,.012); add(h,dk,(mo<.004)?9:1,q);
@@ -76,7 +86,7 @@ static H headSD(float3 q,int ty,UP c){   // q: head frame, face looks to +z
   add(h,length(e)-(R-.012),2,q);
   float br=c[13],ba=c[14],lid=c[11],low=c[12]; float tilt=-e.x*(ba*.75); float up=smax(length(e)-R-.020,-(e.y+tilt-mix(.185,-.13,lid)),.030); float lo=smax(length(e)-R-.014,e.y-mix(-.185,-.02,low),.028); add(h,min(up,lo),1,q+float3(0,.37,.11)*(up<lo?1.:2.));
   // brows
-  float by=.335+.13*br; float3 b0=float3(.065,by-.095*ba,.455),b1=float3(.32,by+.075*ba-.01,.395); float bz=max(by-.335,0.)*1.25; b0.z-=bz*.75; b1.z-=bz*1.1; b1.x-=bz*.35; float bw=ty==1?.052:.036;
+  float by=.335+.13*br; float3 b0=float3(.065,by-.095*ba,.455),b1=float3(.32,by+.075*ba-.01,.395); float bz=max(by-.335,0.)*1.25; b0.z-=bz*.75; b1.z-=bz*1.1; b1.x-=bz*.35; float bw=ty==1?.052:(ty==3?.046:(ty>3&&ty<7?.030:.036));
   if(ty==0){ float b=cap(a,b0,b1,.030,.042); b=smin(b,cap(a,b1,b1+float3(.09,-.17,-.02),.040,.012),.03); add(h,b,14,q); } else add(h,smin(cap(a,b0,(b0+b1)*.5+float3(0,.03,.02),bw,bw*1.1),cap(a,(b0+b1)*.5+float3(0,.03,.02),b1,bw*1.1,bw*.6),.03),3,q);
   if(ty==0){ // beard: a few long clay strands
     float b=1e5; for(int i=-2;i<=2;i++){ float f=i; float3 b0=float3(.075*f,-.455+.016*f*f,.33-.016*f*f),b1=float3(.062*f,-.68+.03*abs(f),.41-.012*abs(f)),b2=float3(.030*f+.045*sin(f*2.+.6),-.93+.07*abs(f),.37); b=smin(b,min(cap(q,b0,b1,.050,.046),cap(q,b1,b2,.046,.012)),.014); } add(h,b,14,q);
@@ -85,6 +95,11 @@ static H headSD(float3 q,int ty,UP c){   // q: head frame, face looks to +z
     float hr=el(q-float3(0,.09,-.035),float3(.458,.515,.452)); float cutp=max(q.z-.12+.55*max(q.y-.25,0.),-(q.y-.02+.25*q.z)); hr=smax(hr,cutp,.03); float crown=el(q-float3(0,.09,0),float3(.36,.8,.40)); hr=smax(hr,-(max(crown,-(q.y-.33))),.03); add(h,hr,3,q);
     float tk=smin(cap(q,float3(0,.55,-.20),float3(0,.70,-.12),.065,.055),cap(q,float3(0,.70,-.12),float3(0,.66,.10),.075,.055),.03); add(h,tk,3,q); add(h,cyl((q-float3(0,.63,-.165)),.078,.022,.012),5,q);
     float tw=c[18]; float ms=smin(cap(a,float3(.015,-.215,.50),float3(.15,-.235,.45),.036,.036),cap(a,float3(.15,-.235,.45),float3(.27,-.31+.17*tw,.37),.034,.010),.03); add(h,ms,3,q); add(h,cap(q,float3(0,-.50,.35),float3(0,-.60,.38),.05,.018),3,q); }
+  if(ty==3){ // dotted scarf tied under the chin
+    float cl=smin(el(q-float3(0,.09,-.02),float3(.515,.555,.50)),el(q-float3(0,-.22,.0),float3(.475,.37,.44)),.2); float op2=el(q-float3(0,-.03,.50),float3(.395,.475,.46)); cl=smax(cl,-op2,.05); cl=max(cl,-(d+.03)); add(h,cl,18,q); add(h,smin(length(q-float3(0,-.565,.30))-.062,smin(cap(q,float3(0,-.565,.31),float3(.17,-.66,.33),.035,.060),cap(q,float3(0,-.565,.31),float3(-.17,-.64,.33),.035,.060),.03),.03),18,q); }
+  if(ty==7){ // smooth bob, round glasses
+    float hr=smin(el(q-float3(0,.12,-.05),float3(.545,.545,.51)),rbox(q-float3(0,-.18,-.10),float3(.50,.30,.36),.2),.12); float op2=el(q-float3(0,-.10,.55),float3(.375,.47,.50)); hr=smax(hr,-op2,.05); hr=max(hr,-(d+.03)); hr+=.010*cos(atan2(q.x,q.z)*26.); add(h,hr,3,q);
+    float gl=length(float2(length(e.xy)-.196,e.z-.115+.25*abs(e.x)*e.x))-.015; gl=min(gl,cap(a,float3(0,.12,.545),float3(.03,.115,.53),.014,.014)); add(h,gl,13,q); }
   if(ty==2){ // a mop of rolled curls
     float hr=1e5; for(int i=0;i<13;i++){ float an=i*2.39996,y=1-i*.085; float r=sqrt(max(1-y*y,0.)); float3 cp=float3(cos(an)*r*.43,.16+y*.40,sin(an)*r*.40-.06); if(cp.z>.22&&cp.y<.42) cp.y=.44; float3 k=q-cp; float dd=length(k)-.165; hr=smin(hr,dd,.045); } add(h,hr,3,q); }
   return h; }
@@ -96,15 +111,17 @@ static H puppet(float3 p,int i,UP u){
   float3 t=q; t.yz=rot(t.yz,-c[4]); t.xy=rot(t.xy,c[5]);
   // upper body
   float bb=length(t-float3(0,.28,0))-.66; if(bb<.12){
-    float3 s=t*float3(1,1,1.12); float to=cap(s,float3(0,.03,0),float3(0,.44,0),ty==0?.40:.36,.26)*.9; add(h,to,4,t);
+    float3 s=t*float3(1,1,1.12); bool und=ty==5||ty==6; float to=cap(s,float3(0,.03,0),float3(0,.44,0),ty==0?.40:(ty==7?.42:.36),ty==7?.31:.26)*.9; if(und||ty==4) to=smin(to,el(t-float3(0,.10,.13),float3(.33,.27,.31)),.1); if(ty==7) to+=.016*cos(t.y*42.); add(h,to,4,t);
     add(h,cap(t,float3(0,.5,0),float3(0,.80,.03),.125,.13),1,t);
-    if(ty<2){ float cl=cap(t,float3(.19,.60,.04),float3(-.10,.16,.355),.052,.048); float cr=cap(t,float3(-.19,.60,.04),float3(.10,.16,.345),.052,.048); add(h,min(cl,cr),5,t); add(h,smax(to-.035,abs(t.y-.09)-.062,.03),6,t); }
+    if(und){ float ho=max(abs(length(t.xz*float2(1.,1.15))-.20)-.025,abs(t.y-.56)-.03)-.012; add(h,ho*.8,5,t); for(int i=0;i<3;i++) add(h,length(t-float3(0,.44-.145*i,.285+.10*i-.018*i*i))-.026,13,t); }
+    else if(ty==7){ float3 k=t-float3(0,.60,.03); add(h,(length(float2(length(k.xz*float2(1.,1.1))-.225,k.y))-.092)*.9,5,t); add(h,rbox(t-float3(.13,.36,.36),float3(.075,.20,.045),.035),5,t); }
+    else if(ty<2||ty==3||ty==4){ float cl=cap(t,float3(.19,.60,.04),float3(-.10,.16,.355),.052,.048); float cr=cap(t,float3(-.19,.60,.04),float3(.10,.16,.345),.052,.048); add(h,min(cl,cr),5,t); add(h,smax(to-.035,abs(t.y-.09)-.062,.03),6,t); }
     else { add(h,smax(cap(s,float3(0,.52,.0),float3(0,.60,.01),.20,.185)*.9,-1.,.01),5,t); }
     if(ty==1){ float3 w=t-float3(0,.60,-.03); w.y-=.20*w.x*w.x*2.; add(h,rbox(w,float3(.60,.050,.17),.045),8,t); add(h,min(cap(float3(abs(t.x),t.yz),float3(.20,.62,.13),float3(.12,.10,.345),.075,.055),1e4),8,t); add(h,length((float3(abs(t.x),t.yz)-float3(.20,.42,.315))/float3(1,1,.6))-.045,13,t); }
     if(ty==0){ add(h,rbox(t-float3(0,.20,.385),float3(.115,.105,.03),.022),13,t); } }
   // arms
   for(int k=0;k<2;k++){ float sd=k==0?1.:-1.; float3 S=float3(.31*sd,.50,.0),E=F3(20+6*k),Hh=F3(23+6*k); float3 w=normalize(Hh-E); float bd=cap(t,E,Hh,.4,.4); float b2=cap(t,S,E,.3,.3); if(min(bd,b2)>.15){ h.d=min(h.d,max(min(bd,b2),.12)); continue; }
-    float r=ty==2?.115:.125; float3 cu=mix(E,Hh,.70); float a=smin(cap(t,S,E,r+.02,r),cap(t,E,cu,r,ty==2?.105:.165),.06); if(ty<2) a=smax(a,-cap(t,cu,Hh+w*.4,.125,.2),.02); add(h,a,4,t); if(ty==2) add(h,smax(cap(t,E,Hh,.125,.125),abs(dot(t-cu,w))-.045,.02),5,t);
+    float r=ty==2?.115:(ty==7?.15:.125); if(ty==5||ty==6){ float sk=smin(cap(t,S,E,.085,.070),cap(t,E,Hh,.070,.052),.05); add(h,sk,1,t+float3(3*sd,0,0)); add(h,cap(t,S,mix(S,E,.42),.135,.125),4,t); add(h,smin(cap(t,mix(E,Hh,.7),Hh,.056,.052),handSD(t,Hh,w,-sd,c[32+k]),.03),1,(t-Hh)+float3(3*sd,1,0)); continue; } float3 cu=mix(E,Hh,.70); float a=smin(cap(t,S,E,r+.02,r),cap(t,E,cu,r,ty==2?.105:.165),.06); if(ty<2) a=smax(a,-cap(t,cu,Hh+w*.4,.125,.2),.02); add(h,a,4,t); if(ty==2) add(h,smax(cap(t,E,Hh,.125,.125),abs(dot(t-cu,w))-.045,.02),5,t);
     add(h,smin(cap(t,cu,Hh,.062,.055),handSD(t,Hh,w,-sd,c[32+k]),.03),1,(t-Hh)+float3(3*sd,1,0)); }
   // head
   float3 hp=t-float3(0,.72,.02); hp.xz=rot(hp.xz,c[6]); hp.yz=rot(hp.yz,-c[7]); hp.xy=rot(hp.xy,c[8]); hp-=float3(0,.44,.03); float hb=length(hp-float3(0,-.05,0))-.95; if(hb<.1) h=mn(h,headSD(hp,ty,c)); else h.d=min(h.d,hb);
@@ -112,7 +129,11 @@ static H puppet(float3 p,int i,UP u){
   if(ty==0){ float lp=smin(el(l-float3(0,.0,.10),float3(.66,.22,.50)),smin(el(l-float3(.40,-.03,.22),float3(.30,.17,.24)),el(l-float3(-.40,-.03,.22),float3(.30,.17,.24)),.08),.10); add(h,lp,7,l); add(h,cyl(l-float3(0,-.20,.06),.80,.10,.09),12,l); }
   else if(ty==1){ float3 a=float3(abs(l.x),l.yz); float hk=smin(cap(a,float3(.10,-.02,0),float3(.25,-.44,.01),.26,.285),1e4,.01); hk=smax(hk,-(l.y+.54),.03); hk+=.012*cos(atan2(a.x-.2,l.z)*11.); add(h,hk*.9,7,l); add(h,el(a-float3(.24,-.575,.13),float3(.12,.055,.21)),1,l+float3(6,0,0)); add(h,rbox(a-float3(.24,-.625,.12),float3(.135,.028,.24),.025),11,l); add(h,cap(a,float3(.24,-.52,.22),float3(.14,-.58,.10),.022,.022),11,l);
     float3 g=l-float3(.36,.06,.12); float sh=cap(g,float3(0,.02,.12),float3(.10,-.30,-.95),.052,.040); add(h,sh,11,l); }
-  else { float3 a=float3(abs(l.x),l.yz); float lg=smin(cap(a,float3(.16,-.02,.05),float3(.22,.0,.60),.18,.15),cap(a,float3(.22,.0,.60),float3(.22,-.45,.66),.145,.12),.05); add(h,lg,7,l); add(h,el(a-float3(.22,-.52,.76),float3(.12,.09,.22)),11,l); }
+  else if(ty==3){ for(int k=0;k<2;k++){ float sd=k==0?1.:-1.; float am=min(abs(c[18]),1.),ph=c[18]+(k==0?0.:3.14159); float sw=sin(ph)*am,up=max(cos(ph),0.)*am; float3 ft=float3(.17*sd,-.55+.24*up,.52*sw),kn=float3(.19*sd,-.24+.12*up,.24*sw+.13*am+.03); float3 hp0=float3(.15*sd,-.02,0); add(h,smin(cap(l,hp0,kn,.185,.135),cap(l,kn,ft,.135,.095),.05),7,l); float3 fo=l-ft-float3(0,-.045,.07); fo.yz=rot(fo.yz,-.7*sw); add(h,el(fo,float3(.095,.062,.18)),11,l); } }
+  else if(ty==4){ float sk=cap(l*float3(1,1,1.08),float3(0,.0,0),float3(0,-.46,0),.36,.43)*.92; sk=smax(sk,-(l.y+.50),.03); sk+=.012*cos(atan2(l.x,l.z)*13.)*smoothstep(0.,-.4,l.y); add(h,sk,7,l); float3 a=float3(abs(l.x),l.yz); add(h,el(a-float3(.17,-.575,.24),float3(.10,.05,.17)),1,l+float3(6,0,0)); add(h,rbox(a-float3(.17,-.625,.22),float3(.115,.024,.21),.02),11,l); }
+  else if(ty==5){ float3 a=float3(abs(l.x),l.yz); add(h,smin(el(l-float3(0,.0,.05),float3(.36,.20,.31)),cap(a,float3(.15,-.04,0),float3(.18,-.24,.0),.19,.175),.06),4,l); add(h,smin(cap(a,float3(.18,-.24,0),float3(.18,-.55,0),.075,.062),el(a-float3(.18,-.59,.09),float3(.095,.055,.17)),.05),1,l+float3(6,0,0)); }
+  else if(ty==6){ float3 a=float3(abs(l.x),l.yz); add(h,smin(el(l-float3(0,-.02,.05),float3(.42,.20,.33)),cap(a,float3(.16,-.04,.08),float3(.40,-.06,.26),.18,.15),.06),4,l); float s1=cap(l,float3(.50,-.09,.32),float3(-.10,-.13,.50),.085,.066),s2=cap(l,float3(-.50,-.08,.30),float3(.10,-.11,.40),.085,.066); add(h,smin(min(s1,s2),min(el(l-float3(-.20,-.13,.53),float3(.15,.06,.085)),el(l-float3(.20,-.11,.43),float3(.15,.06,.085))),.03),1,l+float3(6,0,0)); }
+  else { float3 a=float3(abs(l.x),l.yz); float lg=smin(cap(a,float3(.16,-.02,.05),float3(.22,.0,.60),.18,.15),cap(a,float3(.22,.0,.60),float3(.22,-.45,.66),.145,.12),.05); add(h,lg,7,l); add(h,el(a-float3(.22,-.52,.76),float3(.12,.09,.22)),11,l); if(ty==7) add(h,smin(el(l-float3(0,.04,.14),float3(.46,.19,.40)),cap(a,float3(.17,.02,.1),float3(.23,.03,.50),.20,.185),.08)+.0*l.x,4,l); }
   // sword (belongs to the samurai's upper body)
   if(ty==1){ float3 o=SWP,w=SWD; float3 g=t-o; float z=dot(g,w); float3 s=normalize(cross(w,float3(0,.05,1))),n=cross(s,w); float3 k=float3(dot(g,s),dot(g,n),z); add(h,cap(k,float3(0,0,-.17),float3(0,0,.17),.040,.038)+.004*cos(z*90.),11,k); add(h,cyl(k.xzy-float3(0,.19,0),.078,.016,.012),13,k);
     if(SWON>.5){ float zz=z-.19; float cv=.10*zz*zz; float3 b=float3(k.x-cv,k.y,zz-.62); float bl=rbox(b,float3(.044*(1-.25*smoothstep(.35,.62,b.z)),.016,.62),.012); bl=smax(bl,(b.z-.56)*.7+(b.x)*.7,.01); add(h,bl,17,k); } }
@@ -125,6 +146,7 @@ static float petals(float3 q,float s,float n){ float a=atan2(q.z,q.x),k=6.28318/
 static void flowers(float3 p,thread H& h,UP u){ if(HEAV<.01) return; if(p.y>.62){ h.d=min(h.d,p.y-.50); return; } float cs=.46; for(int j=0;j<=1;j++) for(int i=0;i<=1;i++){ float2 g=floor(p.xz/cs-.5)+float2(i,j); float r1=h21(g+3.1),r2=h21(g+8.7),r3=h21(g+1.9); float2 ce=(g+.5+.42*(float2(r1,r2)-.5))*cs; if(ce.y>2.1||ce.y<-1.35) continue; if(length(ce-float2(-.92,.05))<.55||length(ce-float2(1.0,.1))<.92) continue; float dl=length(ce-float2(.1,.3)); float gr=clamp(HEAV*4.2-dl*1.05-r3*.5,0.,1.); if(gr<=0) continue; gr=gr*(1.+.35*sin(gr*3.14159)); float ht=(.16+.16*r3)*gr; float3 q=p-float3(ce.x,0,ce.y); add(h,cap(q,float3(0),float3(.03*(r1-.5),ht,0),.017,.014),106,q); q.y-=ht; q.yz=rot(q.yz,-.55); float s=(1.05+.5*r2)*gr; float3 qq=q; qq.xz=rot(q.xz,r1*3.); add(h,petals(qq,s,5)*.75,r3>.62?127:(r3>.3?105:128),qq); add(h,el(q-float3(0,.03*s,0),float3(.045,.03,.045)*s),107,q); } }
 static void flames(float3 p,thread H& h,UP u){ if(HELL<.26) return; float3 q=p-float3(FLCX,0,FLCZ); float R=length(q.xz); float bd=max(max(.50-R,R-1.5),p.y-1.6*HELL); if(bd>.35){ h.d=min(h.d,bd-.2); return; } for(int ring=0;ring<2;ring++){ float N=ring==0?9:13,k=6.28318/N,rr=ring==0?.86:1.24; float a=atan2(q.z,q.x)+ring*.3; float id=floor(a/k); for(int j=-1;j<=1;j++){ float ii=id+j; float r=h21(float2(fmod(ii+N*4,N)+3.,ring+2.)); float an=(ii+.5)*k-ring*.3; float2 ce=float2(cos(an),sin(an))*(rr+.10*(r-.5)); if(ce.y>.42&&ring==0) continue; float hg=clamp((HELL-.25)*2.9-r*1.1,0.,1.)*(.45+.75*r+(ce.y<0?.35:-.12))*(1+.10*sin(TIME*11.+r*40.)); if(ce.y>.42) hg*=.5; add(h,flame(q-float3(ce.x,0,ce.y),hg,r,u),104,q); } } }
 
+#define F3P(i) float3(u[PU+i],u[PU+i+1],u[PU+i+2])
 static H map(float3 p,UP u){
   H h; h.d=1e5; h.m=100; h.q=p;
   if(SCN==2){ // ---- phone close-up: phone lies in the xy plane, screen towards +z ----
@@ -139,8 +161,27 @@ static H map(float3 p,UP u){
     add(h,cap(q,float3(1.7,-3.,-.5),float3(-1.4,-1.8,-.55),.85,.62),123,q);
     if(PFIRE>.01){ for(int i=0;i<9;i++){ float r=h21(float2(i,4.)); add(h,flame(q-float3(-1.0+.25*i,1.80,.02+.12*(r-.5)),PFIRE*(.45+.55*r)*(1+.12*sin(TIME*11.+r*40.)),r,u),104,q); } }
     return h; }
-  add(h,p.y,100,p);
-  if(SCN==0){
+  if(SCN>=4){ // sky backdrop with clay stars, the moon
+    add(h,p.z+6.,130,p); if(p.z<-5.2){ float2 g=floor(p.xy/.62); float2 rr=float2(h21(g+2.3),h21(g+7.9)); if(h21(g+4.4)>.42){ float3 st=float3((g+.5+.55*(rr-.5))*.62,-5.96); add(h,length(p-st)-(.022+.034*rr.x*rr.y),131,p); } }
+    if(MOONR>.01){ float3 q=p-MOONC; float b=length(q)-MOONR; if(b<.3){ float3 n=q/MOONR; float cr=0.; const float4 C[7]={float4(-.35,.35,.87,.24),float4(.30,.10,.95,.17),float4(.05,-.42,.90,.22),float4(-.52,-.18,.83,.13),float4(.42,.52,.74,.13),float4(.55,-.30,.78,.11),float4(-.08,.68,.73,.10)}; for(int i=0;i<7;i++){ float k=length(n-normalize(C[i].xyz)); cr+=.055*smoothstep(C[i].w,C[i].w*.55,k)-.022*smoothstep(.05,.0,abs(k-C[i].w*1.05)); } add(h,(b+cr*MOONR)*.85,132,q); } else h.d=min(h.d,b*.9); }
+    if(SCN==4){ float gr=el(p-float3(0,-2.6,-.6),float3(7.,2.62,3.6)); add(h,gr,133,p); float m1=el(p-float3(-3.0,-.7,-5.3),float3(2.5,2.9,.9)),m2=el(p-float3(3.4,-1.1,-5.2),float3(2.6,2.6,.8)); add(h,smin(m1,m2,.4)*.9,134,p);
+      float3 hq=p-float3(-2.05,.0,-2.5); if(length(hq-float3(0,.5,0))<1.7){ add(h,rbox(hq-float3(0,.36,0),float3(.52,.44,.42),.05),102,hq); float3 rf=hq-float3(0,.98,0); float3 ar=float3(abs(rf.x),rf.yz); ar.xy=rot(ar.xy,.72); add(h,rbox(ar-float3(.36,.10,0),float3(.52,.09,.62),.07),135,ar); add(h,rbox(hq-float3(.12,.42,.42),float3(.15,.17,.03),.02),136,hq); } else h.d=min(h.d,max(length(hq-float3(0,.5,0))-1.4,.15));
+      for(int i=0;i<3;i++){ float3 tq=p-(i==0?float3(2.35,-.05,-2.4):(i==1?float3(3.05,-.2,-3.0):float3(-3.3,-.2,-3.1))); float b=length(tq-float3(0,.9,0))-1.15; if(b>.2){ h.d=min(h.d,b); continue; } add(h,cap(tq,float3(0),float3(0,.5,0),.08,.07),102,tq.yxz); float pn=1e5; for(int j=0;j<3;j++) pn=smin(pn,cap(tq,float3(0,.50+.42*j,0),float3(0,.92+.42*j,0),.50-.12*j,.10),.05); add(h,pn*.85,114,tq); } }
+    else { add(h,p.y,137,p); for(int i=0;i<5;i++){ float r=h21(float2(i,3.)); float3 bq=p-float3(-3.9+1.95*i,0,-4.05-.25*r); float bh=1.25+1.35*r-(i==2?.9:0.); add(h,rbox(bq-float3(0,bh*.5,0),float3(.80,bh*.5+.06,.4),.06),138,float3(bq.x+i*7.,bq.y,bq.z)); }
+      float3 b=p-float3(0,.0,-.42); for(int i=0;i<3;i++){ add(h,rbox(b-float3(0,.47,-.18+.24*i),float3(1.45,.045,.10),.03),139,b); add(h,rbox(b-float3(0,.78+.20*i,-.42-.03*i),float3(1.45,.075,.04),.03),139,b+float3(i,0,0)); } float3 ab=float3(abs(b.x)-1.15,b.yz); add(h,min(rbox(ab-float3(0,.22,.05),float3(.05,.25,.34),.03),rbox(ab-float3(0,.75,-.48),float3(.05,.55,.045),.03)),140,ab);
+      float3 lq=p-float3(1.95,0,-1.1); add(h,min(cap(lq,float3(0),float3(0,2.95,0),.075,.05),min(cap(lq,float3(0,2.95,0),float3(-.32,3.16,.1),.05,.04),cyl(lq-float3(0,.07,0),.17,.07,.04))),140,lq); add(h,el(lq-float3(-.42,3.0,.12),float3(.20,.17,.20)),103,lq); add(h,cap(lq,float3(-.42,3.16,.12),float3(-.42,3.10,.12),.09,.20),140,lq);
+      if(CLOTH>2.5){ float3 x=p-(F3P(0)+float3(0,.40,.44)); float bx=rbox(x,float3(.34,.21,.24),.03); bx=max(bx,-rbox(x-float3(0,.10,0),float3(.29,.21,.19),.02)); add(h,bx,141,x); add(h,cap(x,float3(-.13,-.05,.0),float3(-.13,.10,.0),.085,.11),115,x); for(int i=0;i<5;i++){ float3 e=x-float3(-.13,.14,0); e.xz=rot(e.xz,i*1.26); e.xy=rot(e.xy,-.55); add(h,el(e-float3(0,.15,0),float3(.055,.15,.022)),114,e); } float3 fr=x-float3(.14,.16,.02); fr.xy=rot(fr.xy,-.25); add(h,rbox(fr,float3(.105,.14,.022),.015),125,fr); add(h,rbox(fr-float3(0,0,.014),float3(.075,.108,.018),.008),113,fr+9.); } }
+    float cx=mix(.15,3.9,AUX); if(SCN==5&&AUX<.99&&MOONR>.01){ float3 q=p-MOONC-float3(cx,-.12,1.55); float cl=smin(smin(el(q,float3(1.35,.46,.3)),length(q-float3(.55,.34,0))-.52,.12),smin(length(q-float3(-.42,.42,0))-.60,length(q-float3(-1.02,.05,0))-.40,.12),.12); add(h,cl,142,q*.7); }
+  } else add(h,p.y,SCN==3?143:100,p);
+  if(SCN>=4){}
+  else if(SCN==3){ // a bare hut
+    add(h,p.z+1.75,144,p); float3 dq=p-float3(1.55,1.12,-1.75); if(p.z<-1.){ for(int i=0;i<4;i++) add(h,rbox(p-float3(-2.7+1.5*i+(i==3?.6:0.),3.2,-1.68),float3(.085,3.4,.09),.035),102,p.yxz); add(h,min(rbox(p-float3(0,2.62,-1.66),float3(3.4,.10,.10),.04),rbox(p-float3(0,3.95,-1.62),float3(3.4,.13,.13),.05)),102,p);
+      add(h,rbox(p-float3(1.05,1.25,-1.70),float3(.66,1.27,.02),.01),145,dq); float3 sd=p-float3(1.05-1.18*min(AUX,1.),1.25,-1.62); add(h,rbox(sd,float3(.64,1.25,.03),.02),146,sd); float3 as=sd; as.x=abs(fract(sd.x/.42+.5)-.5)*.42; float ay=abs(fract(sd.y/.5+.5)-.5)*.5; float gb=max(min(as.x,ay)-.016,max(max(abs(sd.x)-.64,abs(sd.y)-1.25),abs(sd.z-.03)-.02)); add(h,gb*.8,102,sd);
+      float3 wq=p-float3(-1.62,1.85,-1.70); add(h,rbox(wq,float3(.46,.42,.03),.02),145,wq); float3 aw=float3(abs(wq.x),abs(wq.y),wq.z); add(h,min(min(rbox(aw-float3(.48,0,.03),float3(.05,.5,.05),.03),rbox(aw-float3(0,.44,.03),float3(.52,.05,.05),.03)),rbox(wq-float3(0,0,.03),float3(.03,.42,.03),.015)),102,wq); }
+    float3 ch=p-(LAMP>.01?float3(-1.95,.0,-1.05):float3(-.95,.0,.05)); if(length(ch-float3(0,.4,0))<1.6){ float bx=rbox(ch-float3(0,.29,0),float3(.50,.29,.32),.04); bx=max(bx,-rbox(ch-float3(0,.45,0),float3(.43,.38,.25),.03)); add(h,bx,147,ch); float3 ld=ch-float3(0,.58,-.32); ld.yz=rot(ld.yz,1.9*clamp(AUX-1.,0.,1.)); add(h,rbox(ld-float3(0,.03,.32),float3(.53,.045,.35),.035),147,ld); add(h,rbox(ch-float3(0,.44,.33),float3(.07,.08,.02),.015),13,ch); } else h.d=min(h.d,max(length(ch-float3(0,.4,0))-1.35,.12));
+    float3 bw=p-float3(.95,.0,.75); add(h,max(el(bw-float3(0,.15,0),float3(.21,.16,.21)),-el(bw-float3(0,.21,0),float3(.17,.15,.17))),102,bw);
+    if(STEAM>.01){ float f=STEAM; float3 mq=p-float3(-.95+.34*sin(f*6.5),.72+1.75*f,.22+.12*f); mq.xz=rot(mq.xz,.5*sin(f*4.)); float wa=.30+.60*sin(f*26.); float3 aq=float3(abs(mq.x),mq.yz); aq.xy=rot(aq.xy,-wa); add(h,el(aq-float3(.085,0,0),float3(.095,.014,.075)),148,mq); add(h,el(mq,float3(.022,.022,.075)),102,mq); } }
+  else if(SCN==0){
     float wz=p.z+1.75; add(h,wz,101,p); if(p.z<-.9){ // back wall with beams, round window, lanterns
       float3 a=float3(abs(p.x),p.yz); add(h,rbox(a-float3(2.35,2.,-1.62),float3(.17,2.6,.17),.05),102,p.yxz); add(h,rbox(p-float3(0,3.55,-1.62),float3(3.6,.16,.18),.05),102,p); add(h,rbox(p-float3(0,.16,-1.66),float3(3.6,.16,.12),.04),102,p);
       float3 w=p-float3(.0,2.25,-1.72); float r=length(w.xy); add(h,length(float2(r-.88,w.z))-.075,102,float3(atan2(w.y,w.x)*1.,r,w.z)); if(r<.9){ add(h,max(r-.88,abs(w.z)-.045),113,w); add(h,smin(cap(w,float3(-.55,-.75,.06),float3(.05,-.1,.06),.06,.045),cap(w,float3(.05,-.1,.06),float3(-.12,.35,.06),.045,.03),.05),102,w.yxz); add(h,min(min(el(w-float3(-.16,.40,.09),float3(.34,.13,.07)),el(w-float3(.30,.02,.09),float3(.30,.11,.07))),el(w-float3(-.42,-.12,.09),float3(.24,.10,.07))),114,w); } }
@@ -158,7 +199,9 @@ static H map(float3 p,UP u){
   }
   h=mn(h,puppet(p,0,u)); h=mn(h,puppet(p,1,u));
   if(PHONE>.5&&PHONE<1.5){ UP c=u+PU; float3 t=p-F3(0); t.xz=rot(t.xz,c[3]); t.yz=rot(t.yz,-c[4]); t-=(F3(23)+F3(29))*.5+float3(0,.10,.10); t.yz=rot(t.yz,.45); add(h,rbox(t,float3(.125,.235,.026),.024),116,t); add(h,rbox(t+float3(0,0,.016),float3(.108,.215,.016),.012),117,t); }
-  if(STEAM>.01){ UP c=u+PU; float3 b=F3(0)+float3(0,1.22,0); for(int s=-1;s<=1;s+=2) for(int i=0;i<4;i++){ float f=fract(STEAM*1.6+i*.25); float3 o=b+float3(0,.02,0); float2 dx=float2(.50+.55*f,0); dx=float2(cos(-c[3])*dx.x,-sin(-c[3])*dx.x*-1.); o+=float3(dx.x*s,.05+.42*f*f+.03*i,dx.y*s*-1.); add(h,length(p-o)-(.045+.10*f)*smoothstep(1.,.7,f)*smoothstep(0.,.1,f),110,p-o); } }
+  if(CLOTH>.5&&CLOTH<2.5){ UP c=u+PU+(CLOTH>1.5?36:0); float3 t=p-F3(0); t.xz=rot(t.xz,c[3]); t.yz=rot(t.yz,-c[4]); t.xy=rot(t.xy,c[5]); t-=(F3(23)+F3(29))*.5+float3(0,.07,.05); add(h,smin(rbox(t,float3(.25,.055,.17),.05),rbox(t-float3(.01,.095,.0),float3(.225,.05,.155),.048),.02),149,t); add(h,rbox(t-float3(0,.05,.0),float3(.045,.118,.18),.03),150,t); }
+  if(SCN==3&&LAMP>.01){ float3 q=p-LAMPP; if(length(q)<.6){ add(h,(el(q,float3(.17,.20,.17))+.006*cos(q.y*70.))*.85,103,q); add(h,min(cyl(q-float3(0,.20,0),.08,.022,.012),cyl(q+float3(0,.20,0),.08,.022,.012)),102,q); add(h,cap(q,float3(0,.2,0),float3(0,.40,0),.010,.010),102,q); } else h.d=min(h.d,max(length(q)-.42,.1)); }
+  if(STEAM>.01&&SCN<2){ UP c=u+PU; float3 b=F3(0)+float3(0,1.22,0); for(int s=-1;s<=1;s+=2) for(int i=0;i<4;i++){ float f=fract(STEAM*1.6+i*.25); float3 o=b+float3(0,.02,0); float2 dx=float2(.50+.55*f,0); dx=float2(cos(-c[3])*dx.x,-sin(-c[3])*dx.x*-1.); o+=float3(dx.x*s,.05+.42*f*f+.03*i,dx.y*s*-1.); add(h,length(p-o)-(.045+.10*f)*smoothstep(1.,.7,f)*smoothstep(0.,.1,f),110,p-o); } }
   return h; }
 
 // ---- clay surface: thumb dents, tool strokes, fingerprints ----
@@ -168,6 +211,14 @@ static float3 pick(int t,float3 a,float3 b,float3 c){ return t==0?a:(t==1?b:c); 
 static Mat mat(H h,float3 p,UP u){
   Mat m; m.a=.5; m.ro=.55; m.sss=.25; m.sp=.55; m.bump=1.; m.e=0; float id=h.m; float3 q=h.q;
   if(id<90){ int i=id>40?1:0; UP c=u+PU+36*i; int ty=int(c[35]); int k=int(id-40*i+.5); float fl=c[34];
+    if(ty>2){ float3 sk=ty==3?float3(.50,.21,.10):(ty==7?float3(.55,.25,.13):float3(.62,.28,.14)); bool und=ty==5||ty==6;
+      if(k==1){ m.a=sk; if(ty==3) m.a=mix(m.a,float3(.26,.15,.12),.55*smoothstep(.10,-.16,q.y+.10*abs(q.x))*step(abs(q.x),1.)*step(-.60,q.y)); if(ty>3&&abs(q.x)<1.) m.a=mix(m.a,float3(.80,.20,.13),.55*smoothstep(.17,.04,length(float3(abs(q.x),q.yz)-float3(.28,-.17,.36)))); m.sss=.55; m.sp=.6; return m; }
+      if(k==3){ m.a=ty==7?float3(.022,.020,.045):(ty==3?float3(.02):float3(.16,.13,.12)); m.a*=.75+.5*n3(q*float3(60,14,60)); m.ro=.7; m.sp=.35; m.bump=1.6; return m; }
+      if(k==4||k==7){ float pa=smoothstep(.46,.50,n2(q.xy*4.2+7.)); m.a=ty==3?float3(.050,.055,.085):(und?float3(.82,.76,.64):(ty==7?(k==4?float3(.62,.055,.045):float3(.045,.06,.13)):mix(float3(.30,.29,.10),float3(.46,.27,.10),pa*step(.35,abs(q.x)+.2*q.y)))); if(k==7&&ty==4) m.a=mix(float3(.27,.26,.09),float3(.44,.25,.09),step(.72,n2(floor(q.xy*4.)*3.1))); m.ro=.75; m.sp=.4; return m; }
+      if(k==5){ m.a=ty==3?float3(.13,.14,.19):(und?float3(.70,.64,.52):(ty==7?float3(.80,.45,.04):float3(.70,.62,.46))); m.ro=.7; return m; }
+      if(k==6){ m.a=ty==3?float3(.40,.05,.04):float3(.52,.36,.15); return m; }
+      if(k==11){ m.a=ty==7?float3(.16,.07,.03):float3(.04,.03,.03); return m; }
+      if(k==18){ float an=atan2(q.x,q.z+.02); float2 g=float2(an*4.4,q.y*8.2); g.x+=.5*fmod(floor(g.y)+20.,2.); float d2=length(fract(g)-.5); m.a=mix(float3(.80,.80,.76),float3(.045,.12,.34),smoothstep(.20,.24,d2)); m.ro=.7; m.sp=.4; return m; } }
     if(k==1){ m.a=pick(ty,float3(.62,.27,.13),float3(.56,.215,.085),float3(.40,.165,.075)); m.a=mix(m.a,float3(.78,.045,.025),(abs(q.x)>1.6?0.:1.)*fl*(ty==1?.92:.75)); m.a=mix(m.a,m.a*float3(1.15,.72,.65),.5*smoothstep(.22,.05,length(float3(abs(q.x),q.yz)-float3(.27,-.18,.33)))); m.sss=.55; m.sp=.6; }
     else if(k==2){ float3 e=float3(abs(q.x),q.yz)-float3(.187,.10,.385); float s=q.x<0?-1.:1.; e.x*=s; float3 g=normalize(float3(c[9],c[10],1.)); float dt=dot(normalize(e),g); m.a=mix(float3(.86,.82,.72),float3(.012),smoothstep(.930,.940,dt)); m.bump=.25; m.ro=dt>.92?.2:.35; m.sp=1.; m.sss=.2; }
     else if(k==3){ m.a=pick(ty,float3(.8),float3(.018,.016,.02),float3(.10,.035,.018)); m.a*=.75+.5*n3(q*float3(60,14,60)); m.ro=.75; m.sp=.3; m.bump=1.8; }
@@ -201,24 +252,36 @@ static Mat mat(H h,float3 p,UP u){
   else if(k==118) m.a=float3(.52,.58,.68); else if(k==129) m.a=float3(.24,.28,.36); else if(k==119){ m.a=float3(.84,.07,.035); m.e=float3(.25,.01,.0); } else if(k==120){ m.a=float3(.05,.40,.85); m.a=mix(m.a,float3(.88,.10,.03),PFIRE); m.e=m.a*.25; }
   else if(k==121) m.a=float3(.90,.87,.80); else if(k==122){ m.a=float3(.72,.36,.24); m.ro=.3; m.bump=.4; }
   else if(k==123){ m.a=mix(float3(.42,.175,.08),float3(.66,.075,.03),.45*PFIRE); m.sss=.55; m.bump=1.35; }
+  else if(k==130){ float y=clamp(p.y/7.5,0.,1.); m.a=0; float3 s=mix(float3(.16,.13,.34),float3(.018,.030,.115),smoothstep(0.,.75,y)); s*=.82+.42*n3(float3(p.xy*float2(.8,2.4)+1.6*n2(p.xy*.5),1.)); if(MOONR>.01){ float d=length(p.xy-(MOONC.xy+(MOONC.xy-float2(0,1.6))*.13))-MOONR; s+=float3(.30,.34,.42)*.62*exp(-max(d,0.)*1.05)*(SCN==5?(.35+.65*AUX):1.); } m.e=s; m.a=s*.35; m.bump=1.4; }
+  else if(k==131){ m.a=.9; m.e=float3(1.,.92,.68)*(.75+.5*sin(TIME*3.+p.x*9.)); } else if(k==132){ m.a=float3(.90,.84,.62); m.e=float3(1.,.93,.70)*(.62+.30*n3(q*2.2)); m.ro=.9; m.bump=1.4; m.sp=.1; }
+  else if(k==133){ m.a=mix(float3(.045,.15,.085),float3(.09,.23,.10),n2(p.xz*2.4)); m.bump=2.2; m.ro=.9; m.sp=.2; } else if(k==134){ m.a=float3(.075,.09,.24); m.ro=.9; m.bump=1.6; } else if(k==135){ m.a=float3(.34,.22,.085)*(.7+.6*n3(q*float3(8,30,46))); m.bump=2.; m.ro=.9; }
+  else if(k==136){ m.a=.5; m.e=float3(1.,.55,.16)*1.1; } else if(k==137){ float2 g=abs(fract(p.xz*float2(1.1,1.5)+float2(.5*fmod(floor(p.z*1.5)+40.,2.),0))-.5); m.a=float3(.20,.20,.27)*mix(1.,.45,smoothstep(.465,.485,max(g.x,g.y))); m.ro=.6; }
+  else if(k==138){ int bi=int(floor((q.x+1.)/7.+.1)); float2 g=float2(fract(q.x/.40+.5),fract(q.y/.46)); float2 gi=float2(floor(q.x/.40+.5),floor(q.y/.46)); bool wi=abs(g.x-.5)<.27&&abs(g.y-.5)<.30&&q.z>.3; float on=step(.45,h21(gi+bi*3.7)); m.a=mix(float3(.10,.085,.21),float3(.17,.10,.22),h21(float2(bi,9.))); if(wi){ m.a=float3(.05,.06,.12); m.e=float3(1.,.60,.20)*.62*on; } m.bump=1.3; }
+  else if(k==139){ m.a=float3(.36,.14,.05)*(.7+.6*n3(q*float3(5,50,50))); m.ro=.55; } else if(k==140){ m.a=float3(.035,.07,.075); m.ro=.4; } else if(k==141){ m.a=float3(.52,.31,.14); m.ro=.9; m.sp=.2; } else if(k==142){ m.a=float3(.26,.28,.42); m.e=float3(.05,.06,.10); m.ro=.9; m.sss=.7; }
+  else if(k==143){ m.a=mix(float3(.30,.16,.075),float3(.38,.21,.10),step(.5,fract(p.x*1.15)))*(.75+.4*n3(p*float3(34,1,3))); m.a*=mix(.35,1.,smoothstep(.0,.03,.5-abs(fract(p.x*1.15*1.)-.5)+.0)); m.ro=.65; } else if(k==144){ m.a=float3(.52,.30,.13)*(.85+.3*n3(p*2.1)); m.bump=1.3; m.ro=.9; }
+  else if(k==145){ float3 s=mix(float3(.10,.14,.36),float3(.03,.05,.17),clamp(q.y*.6+.5,0.,1.)); float2 g=floor(p.xy/.27); if(h21(g+1.7)>.62) s+=float3(1.,.92,.7)*smoothstep(.035,.018,length(p.xy-(g+.5+.5*(float2(h21(g),h21(g+5.))-.5))*.27)); m.a=0; m.e=s; } else if(k==146){ m.a=float3(.72,.66,.52); m.e=float3(.10,.13,.22)*.5; m.ro=.9; }
+  else if(k==147){ m.a=float3(.27,.095,.035)*(.7+.6*n3(q*float3(5,40,40))); m.ro=.45; } else if(k==148){ m.a=float3(.78,.70,.52); } else if(k==149){ m.a=mix(float3(.30,.29,.10),float3(.46,.27,.10),step(.6,n2(floor(q.xz*7.)*3.1))); m.ro=.8; } else if(k==150) m.a=float3(.52,.36,.15);
   return m; }
 
 static float3 nrm(float3 p,float e,UP u){ float2 k=float2(1,-1); return normalize(k.xyy*map(p+k.xyy*e,u).d+k.yyx*map(p+k.yyx*e,u).d+k.yxy*map(p+k.yxy*e,u).d+k.xxx*map(p+k.xxx*e,u).d); }
-static float shadow(float3 o,float3 d,float mx,float k,UP u){ float r=1,t=.03; for(int i=0;i<34;i++){ float h=map(o+d*t,u).d; r=min(r,k*h/t); if(r<.01||t>mx) break; t+=clamp(h,.03,.35); } r=clamp(r,0.,1.); return r*r*(3-2*r); }
+static float shadow(float3 o,float3 d,float mx,float k,UP u){ float r=1,t=.018+.05*h31(o*913.7+d); for(int i=0;i<34;i++){ float h=map(o+d*t,u).d; r=min(r,k*h/t); if(r<.01||t>mx) break; t+=clamp(h,.03,.35); } r=clamp(r,0.,1.); return r*r*(3-2*r); }
 static float ao(float3 p,float3 n,UP u){ float s=0,w=1; for(int i=1;i<=4;i++){ float h=.045*i*i*.55+.015; s+=(h-map(p+n*h,u).d)*w; w*=.62; } return clamp(1-1.9*s,0.,1.); }
 
 static float3 shade(float3 o,float3 d,UP u,float jit){
-  float t=.05; H h; bool hit=false; for(int i=0;i<140;i++){ h=map(o+d*t,u); if(h.d<.0007*t+.0003){ hit=true; break; } t+=h.d*.92; if(t>16) break; }
+  float t=.05; H h; bool hit=false; for(int i=0;i<140;i++){ h=map(o+d*t,u); if(h.d<.0007*t+.0003){ hit=true; break; } t+=h.d*.92; if(t>(SCN>3?26.:16.)) break; }
   float3 bg=SCN==2?mix(float3(.055,.16,.15),float3(.13,.30,.27),clamp(d.y*1.6+.5,0.,1.)):float3(.3,.15,.08); if(SCN==2) bg=mix(bg,float3(.30,.03,.01),PFIRE*.8); if(!hit) return bg;
   float3 p=o+d*t; Mat m=mat(h,p,u); float3 n0=nrm(p,max(.0012,.0007*t),u),n=n0;
   { float e=.0035; float3 q=h.q; float b=clayH(q,SEED); float3 up=abs(n.y)<.9?float3(0,1,0):float3(1,0,0),a=normalize(cross(up,n)),c=cross(n,a); float ba=clayH(q+a*e,SEED)-b,bc=clayH(q+c*e,SEED)-b; float amt=.030*m.bump; n=normalize(n-(a*ba+c*bc)/e*amt); m.a*=.90+.20*b*.8; }
   float3 key=normalize(SCN==2?float3(-.45,.75,.85):float3(-.55,.95,.85)); float3 kc=mix(float3(1.,.91,.78)*1.95,float3(1.,.24,.08)*1.35,HELL); kc=mix(kc,float3(1.,.84,.62)*2.25,HEAV); if(SCN==2) kc=mix(kc,float3(1.,.35,.15)*1.8,PFIRE*.75);
+  float3 nc=SCN==3?float3(.55,.70,1.05)*.95:float3(.55,.70,1.05)*1.30; kc=mix(kc,nc,NIGHT); if(SCN==3) key=normalize(mix(key,float3(.65,.9,.35),NIGHT)); if(SCN>3) key=normalize(float3(-.50,.85,.75));
   float a=ao(p,n0,u); float nl=dot(n,key); float sh=nl>-.35?shadow(p+n0*.012,key,5.,5.5,u):0.; float wr=max((nl+m.sss*.45)/(1+m.sss*.45),0.);
   float3 c=m.a*kc*wr*mix(float3(sh),pow(float3(sh),float3(.75,1.,1.1)),m.sss);
   float3 amT=mix(float3(.52,.60,.68),float3(.22,.04,.05),HELL),amB=mix(float3(.40,.26,.16),float3(.75,.16,.03),HELL); amT=mix(amT,float3(.80,.66,.62),HEAV); if(SCN==2) { amT=mix(float3(.45,.60,.66),float3(.4,.10,.07),PFIRE*.7); amB=mix(float3(.20,.28,.30),float3(.3,.05,.02),PFIRE); }
+  amT=mix(amT,float3(.20,.28,.56),NIGHT); amB=mix(amB,float3(.13,.12,.26),NIGHT);
   c+=m.a*mix(amB,amT,.5+.5*n.y)*a*.62;
-  float3 fl=normalize(float3(.9,.25,.65)); c+=m.a*mix(float3(.40,.46,.55),float3(.7,.10,.03),HELL)*max(dot(n,fl)*.7+.3,0.)*a*.42;                      // fill card
-  float3 rm=normalize(float3(.55,.55,-.75)); c+=(m.a*.7+.05)*mix(float3(1.,.86,.66),float3(1.6,.30,.05),HELL)*pow(1-max(dot(n,-d),0.),2.6)*max(dot(n,rm)*.6+.4,0.)*a*1.0;   // rim
+  if(LAMP>.01){ float3 v=LAMPP-p; float r2=dot(v,v); v/=sqrt(r2); float ls=1.; c+=m.a*float3(1.,.60,.24)*LAMP*max(dot(n,v)*.8+.2,0.)*ls/(.30+r2)*3.0*mix(.6,1.,a); }
+  float3 fl=normalize(float3(.9,.25,.65)); c+=m.a*mix(mix(float3(.40,.46,.55),float3(.7,.10,.03),HELL),float3(.20,.26,.46),NIGHT)*max(dot(n,fl)*.7+.3,0.)*a*.42;                      // fill card
+  float3 rm=normalize(float3(.55,.55,-.75)); c+=(m.a*.7+.05)*mix(mix(float3(1.,.86,.66),float3(1.6,.30,.05),HELL),float3(.75,.95,1.45)*1.25,NIGHT)*pow(1-max(dot(n,-d),0.),2.6)*max(dot(n,rm)*.6+.4,0.)*a*1.0;   // rim
   if(HELL>.01||(PFIRE>.01&&SCN==1)){ float3 lp=HELL>.01?float3(FLCX,.45,FLCZ+.75):u[PU]+float3(0,1.,.6); float3 v=lp-p; float r2=dot(v,v); c+=m.a*float3(1.9,.52,.08)*max(HELL,PFIRE*.35)*(.85+.15*sin(TIME*13.))*max(dot(n,v/sqrt(r2))*.75+.25,0.)/(.35+r2)*a*1.5; }
   if(GLOW>.01&&SCN==1){ UP q=u+PU; float3 lp=float3(q[0],q[1]+.55,q[2]+.55); float3 v=lp-p; float r2=dot(v,v); c+=m.a*float3(.45,.7,1.1)*GLOW*max(dot(n,v/sqrt(r2)),0.)/(.25+r2)*.35*a; }
   float3 hv=normalize(key-d); float g=mix(260.,9.,sqrt(m.ro)); c+=kc*sh*m.sp*.040*(g+8.)/12.*pow(max(dot(n,hv),0.),g)*max(nl,0.); float3 rr=reflect(d,n); float fr=pow(1-max(dot(n,-d),0.),5.); c+=(mix(amB,amT,clamp(rr.y*.8+.5,0.,1.))*.8+smoothstep(.80,.93,dot(rr,normalize(float3(-.6,.7,.55))))*kc*.6*(1-m.ro))*(.035+.35*fr*(1-m.ro))*m.sp*a*(m.ro<.2?2.6:1.);

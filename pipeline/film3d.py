@@ -70,6 +70,10 @@ def pop_captions(img, t):
 def _letter(ch, col, sz, seed):
     """one hand-rolled clay letter: puffy height from a distance transform, lit from the top left."""
     f = ImageFont.truetype(ROUND, sz); w = int(f.getlength(ch)) + 90; h_ = sz + 110; m = Image.new("L", (w, h_), 0); ImageDraw.Draw(m).text((w / 2, h_ / 2), ch, font=f, fill=255, anchor="mm", stroke_width=9, stroke_fill=255)
+    if ch == "S":                                                                          # the font's S closes up when puffed and reads as 8: draw an open one
+        bx = m.getbbox(); m = Image.new("L", (w, h_), 0); d_ = ImageDraw.Draw(m); r = sz * .097; x0, y0, x1, y1 = bx[0] + r - sz * .04, bx[1] + r - sz * .06, bx[2] - r + sz * .04, bx[3] - r + sz * .06; cx, rx, ry = (x0 + x1) / 2, (x1 - x0) / 2, (y1 - y0) / 4
+        P = [(cx + rx * math.cos(q), y0 + ry - ry * math.sin(q)) for q in np.linspace(math.radians(38), math.radians(270), 60)] + [(cx + rx * math.cos(q), y1 - ry - ry * math.sin(q)) for q in np.linspace(math.radians(90), math.radians(-142), 60)]
+        for x_, y_ in P: d_.ellipse((x_ - r, y_ - r, x_ + r, y_ + r), fill=255)
     rg = np.random.default_rng(seed); lo = lambda s, n: cv2.resize(rg.standard_normal((n, n)).astype(np.float32), (w, h_), interpolation=cv2.INTER_CUBIC) * s
     yy, xx = np.mgrid[0:h_, 0:w].astype(np.float32); a = cv2.remap(np.asarray(m, np.float32) / 255, xx + lo(4, 5), yy + lo(4, 5), cv2.INTER_LINEAR); a = np.clip(cv2.GaussianBlur(a, (0, 0), 3) * 3 - 1, 0, 1)
     d = cv2.distanceTransform((a > .5).astype(np.uint8), cv2.DIST_L2, 5); R = 27.; q = np.clip(d / R, 0, 1); z = R * np.sqrt(np.clip(1 - (1 - q) ** 2, 0, 1)) + lo(1.6, 14) + lo(.55, 44); z = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 2.0)
