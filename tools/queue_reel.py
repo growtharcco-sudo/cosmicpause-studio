@@ -98,3 +98,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    if os.path.exists(os.path.join(ROOT, ".autoclean")): subprocess.run([sys.executable, os.path.join(ROOT, "tools", "clean_posted.py"), "--yes"])   # posted Reels leave the Mac

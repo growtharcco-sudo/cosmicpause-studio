@@ -10,3 +10,6 @@ voices Kokoro af_heart (pause) and am_michael (cosmic); 1080x1920; Instagram AI 
 synthetic-content disclosure stay on.
 If the owner replies "skip", create `queue/<id>/SKIP`, commit and push.
 Never put tokens or passwords in files or chat: they live only in GitHub Secrets.
+
+Storage rule (owner, 22 Dec 2026): once a Reel is live on BOTH Instagram and YouTube for 1 hour, its video, cover and sheet leave the Mac.
+`tools/clean_posted.py` does this with safety checks (`--yes` to delete); `tools/queue_reel.py` runs it after every use when `.autoclean` exists. Never delete waiting Reels.

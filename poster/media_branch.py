@@ -4,7 +4,7 @@ It is rebuilt as a single fresh commit every time, so its history never grows.
   python poster/media_branch.py add <id> <video.mp4> <cover.png>   # queue a video
   python poster/media_branch.py prune                               # drop everything already posted
 """
-import os, shutil, subprocess, sys, tempfile
+import atexit, os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -23,7 +23,7 @@ def _url():
 
 def _checkout():
     url = _url()
-    tmp = tempfile.mkdtemp()
+    tmp = tempfile.mkdtemp(); atexit.register(shutil.rmtree, tmp, ignore_errors=True)      # never leave video copies behind
     r = sh("git", "clone", "--depth", "1", "--branch", "media", url, tmp, check=False)
     if r.returncode:                               # first run: no media branch yet
         shutil.rmtree(tmp); os.makedirs(tmp)

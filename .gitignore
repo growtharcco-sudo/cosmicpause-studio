@@ -10,3 +10,4 @@ __pycache__/
 .DS_Store
 client_secret*.json
 clips/
+.autoclean
