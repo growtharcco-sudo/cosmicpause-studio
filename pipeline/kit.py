@@ -70,6 +70,7 @@ def rows(text, f, width):
 
 
 def layout_check(spec):
+    if spec.get("film") and spec.get("captions") == "pop": return []        # clay films: own shots, 2 to 4 words at a time
     from fonts import font
     probs = []
     fmt = spec.get("format")

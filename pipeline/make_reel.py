@@ -83,6 +83,7 @@ def cover(frame, spec, out):
     from PIL import Image, ImageDraw
     import numpy as np, cv2
     from fonts import font
+    if spec.get("cover", {}).get("baked"): Image.fromarray(frame).save(out); return          # clay title is already in the picture
     if spec.get("film"):                                  # 3D film: big white title on the picture
         from PIL import ImageFilter
         im = Image.fromarray(frame); sh = Image.new("L", (W, H), 0); kw = dict(font=font("semibold", 104), anchor="mm", align="center", spacing=22)
