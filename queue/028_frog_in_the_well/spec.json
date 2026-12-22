@@ -1,0 +1,129 @@
+{
+ "id": "028_frog_in_the_well",
+ "format": "story",
+ "lines": [
+  {
+   "say": "A frog lived in an old well, and he loved it.",
+   "gap": 0.9
+  },
+  {
+   "say": "No one here is my match, he told a turtle from the sea.",
+   "cap": "\"No one here is my match,\" he told a turtle from the sea.",
+   "gap": 0.5
+  },
+  {
+   "say": "Come in and see!",
+   "cap": "\"Come in and see!\"",
+   "gap": 0.7
+  },
+  {
+   "say": "The turtle tried. Before one leg was in, the other was stuck.",
+   "gap": 1.0
+  },
+  {
+   "say": "So it backed out, and told him about the sea.",
+   "gap": 0.7
+  },
+  {
+   "say": "A thousand fathoms would not reach the bottom.",
+   "cap": "\"A thousand fathoms would not reach the bottom.\"",
+   "gap": 0.8
+  },
+  {
+   "say": "Years of flood don't fill it. Years of drought don't shrink it.",
+   "cap": "\"Years of flood don't fill it. Years of drought don't shrink it.\"",
+   "gap": 0.9
+  },
+  {
+   "say": "The frog had nothing to say.",
+   "gap": 1.3
+  },
+  {
+   "say": "Today, a well can fit in one hand.",
+   "gap": 0.7
+  },
+  {
+   "say": "It shows you more of what you already like.",
+   "gap": 0.6
+  },
+  {
+   "say": "And slowly, you start to call it the world.",
+   "gap": 0.9
+  },
+  {
+   "say": "But the sea is still out there.",
+   "gap": 1.1
+  },
+  {
+   "say": "When did you last look past the edge of your well?",
+   "gap": 0.9
+  },
+  {
+   "say": "Let yourself be surprised.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 12,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "frog_well",
+   "visit": 1,
+   "stuck": 3
+  },
+  {
+   "at": 4,
+   "kind": "sea_tale",
+   "deep": 5,
+   "flood": 6,
+   "hush": 7
+  },
+  {
+   "at": 8,
+   "kind": "today_phone",
+   "more": 9,
+   "world": 10,
+   "sea": 11
+  },
+  {
+   "at": 12,
+   "kind": "shore",
+   "hop": 13
+  }
+ ],
+ "cover": {
+  "title": "The frog\nin the well"
+ },
+ "sources": [
+  {
+   "claim": "Zhuangzi, 'Autumn Floods': the frog of the old well boasts to the turtle of the eastern sea that none of the creatures around him are his match and invites it in; before the turtle's left leg is down its right has stuck fast, so it draws back and describes the sea: a thousand fathoms would not measure its depth, nine years of flood in ten did not add to it, seven years of drought in eight did not narrow it; the frog is astonished and does not know what to say (Herbert A. Giles, Chuang Tzu: Mystic, Moralist, and Social Reformer)",
+   "url": "https://www.gutenberg.org/ebooks/59709",
+   "fetched": "2026-12-22"
+  }
+ ],
+ "math": [
+  {
+   "expr": "17",
+   "expect": "17",
+   "note": "The frog and the turtle are in Zhuangzi chapter 17, 'Autumn Floods'"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-24T14:00:00+05:30",
+  "instagram_caption": "A frog was sure his old well was the best place there could be. Then a turtle told him about the sea, and he had nothing to say. 🐸🌊\n\nThis is the frog in the well, from the Zhuangzi, one of the great books of Daoism.\n\nThere was nothing wrong with the well. It just wasn't the whole world. A feed that keeps showing you what you already like can be a well too.\n\nWhen did something last surprise you and change how you see things?\n\n#thecosmicpause #zhuangzi #daoism #perspective #wisdom",
+  "youtube_title": "The Frog in the Well: Is Your World This Small? 🐸",
+  "youtube_description": "A frog in an old well boasts to a turtle from the eastern sea. The turtle tries to come in, gets stuck, and tells him about the sea instead. Then the same story, today: a well that fits in one hand. A retelling of the frog in the well, from the Zhuangzi.\n\nSources:\n• Zhuangzi, \"Autumn Floods\", in Herbert A. Giles, \"Chuang Tzu: Mystic, Moralist, and Social Reformer\" (Project Gutenberg)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zhuangzi #wisdom #Shorts",
+  "youtube_tags": [
+   "frog in the well",
+   "zhuangzi",
+   "chuang tzu",
+   "daoism",
+   "taoist story",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ },
+ "film": "frog"
+}
