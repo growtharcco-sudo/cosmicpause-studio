@@ -1,0 +1,109 @@
+{
+ "id": "037_heaven_or_hell",
+ "format": "story",
+ "film": "gates",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A samurai asks a monk: is there really a heaven and a hell?",
+   "cap": "A samurai asks a monk: \"Is there really a heaven and a hell?\"",
+   "gap": 0.55
+  },
+  {
+   "say": "Who are you? asks the monk. I am a samurai!",
+   "cap": "\"Who are you?\" asks the monk. \"I am a samurai!\"",
+   "gap": 0.5
+  },
+  {
+   "say": "You? A soldier? You have the face of a beggar!",
+   "cap": "\"You? A soldier? You have the face of a beggar!\"",
+   "gap": 0.7
+  },
+  {
+   "say": "The samurai goes red. He grabs his sword.",
+   "gap": 0.5
+  },
+  {
+   "say": "Oh, you have a sword! It's probably too dull to cut off my head.",
+   "cap": "\"Oh, you have a sword! It's probably too dull to cut off my head.\"",
+   "gap": 0.45
+  },
+  {
+   "say": "Up goes the sword.",
+   "gap": 0.8
+  },
+  {
+   "say": "And the monk says, very softly: here open the gates of hell.",
+   "cap": "And the monk says, very softly: \"Here open the gates of hell.\"",
+   "gap": 1.2
+  },
+  {
+   "say": "The samurai stops. He sees it. He puts the sword away, and bows.",
+   "gap": 0.8
+  },
+  {
+   "say": "And here, says the monk, open the gates of heaven.",
+   "cap": "\"And here,\" says the monk, \"open the gates of heaven.\"",
+   "gap": 1.3
+  },
+  {
+   "say": "You carry a sword too. It fits in your pocket.",
+   "gap": 0.6
+  },
+  {
+   "say": "One rude message, and your face goes hot. Your thumb is over send.",
+   "gap": 0.6
+  },
+  {
+   "say": "That is the gate.",
+   "gap": 0.9
+  },
+  {
+   "say": "Take one breath. Put it down.",
+   "gap": 1.1
+  },
+  {
+   "say": "Which gate did you open today?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 9,
+ "close": 13,
+ "scenes": [],
+ "cover": {
+  "title": "Heaven\nor hell?",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'The Gates of Paradise', story 57 of the 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): the soldier Nobushige asks the Zen master Hakuin whether there is really a paradise and a hell; Hakuin says his face looks like that of a beggar and that his sword is probably too dull to cut off his head; as Nobushige draws it Hakuin says 'Here open the gates of hell!'; the samurai sheathes his sword and bows, and Hakuin says 'Here open the gates of paradise'",
+   "url": "https://ashidakim.com/zenkoans/57thegatesofparadise.html",
+   "fetched": "2026-12-23"
+  }
+ ],
+ "math": [
+  {
+   "expr": "57",
+   "expect": "57",
+   "note": "'The Gates of Paradise' is story 57 of the 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-25T14:00:00+05:30",
+  "instagram_caption": "He asked a monk about heaven and hell. The monk called him a beggar. 😤⚔️🌸\n\nThis is \"The Gates of Paradise\", an old Zen story about the samurai Nobushige and the master Hakuin.\n\nHell opened the moment the sword came out. Heaven opened the moment it went back. Same room, same minute, same man.\n\nMost of us carry that sword in a pocket now. It has a send button.\n\nWhat helps you put it down before you press send?\n\n#thecosmicpause #zenstories #claymation #anger #mindfulness",
+  "youtube_title": "The Samurai Who Asked About Heaven and Hell ⚔️🌸",
+  "youtube_description": "A samurai asks a monk if heaven and hell are real. The monk insults him, and the answer arrives with the sword. Then the same gate, today: a thumb over the send button. A clay style animated retelling of \"The Gates of Paradise\", from the 101 Zen Stories.\n\nSources:\n• \"The Gates of Paradise\", 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "samurai and monk",
+   "heaven and hell",
+   "hakuin",
+   "clay animation",
+   "anger",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
