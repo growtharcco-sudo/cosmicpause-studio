@@ -1,0 +1,102 @@
+{
+ "id": "038_moon_thief",
+ "format": "story",
+ "film": "moon",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A thief breaks into a monk's hut.",
+   "gap": 0.45
+  },
+  {
+   "say": "But there is nothing in it to steal.",
+   "gap": 0.6
+  },
+  {
+   "say": "And then, the monk comes home.",
+   "gap": 0.8
+  },
+  {
+   "say": "You came a long way to see me, he says. You should not leave with empty hands.",
+   "cap": "\"You came a long way to see me,\" he says. \"You should not leave with empty hands.\"",
+   "gap": 0.5
+  },
+  {
+   "say": "Please. Take my clothes.",
+   "cap": "\"Please. Take my clothes.\"",
+   "gap": 0.9
+  },
+  {
+   "say": "The thief is so confused, he takes them, and runs.",
+   "gap": 0.9
+  },
+  {
+   "say": "The monk sits down, with nothing left, and looks up at the moon.",
+   "gap": 0.6
+  },
+  {
+   "say": "Poor man, he says. I wish I could give him this beautiful moon.",
+   "cap": "\"Poor man,\" he says. \"I wish I could give him this beautiful moon.\"",
+   "gap": 1.3
+  },
+  {
+   "say": "Some days, life takes things from you.",
+   "gap": 0.4
+  },
+  {
+   "say": "A plan. A job. A good mood.",
+   "gap": 0.8
+  },
+  {
+   "say": "But look up.",
+   "gap": 1.0
+  },
+  {
+   "say": "Nobody took the moon.",
+   "gap": 1.1
+  },
+  {
+   "say": "What do you have that no one can steal?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 8,
+ "close": 12,
+ "scenes": [],
+ "cover": {
+  "title": "Nothing\nto steal",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'The Moon Cannot Be Stolen', story 9 of the 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): a thief visits the Zen master Ryokan's little hut and finds nothing to steal; Ryokan returns and catches him, says he has come a long way and should not return empty-handed, and gives him his clothes; the bewildered thief takes them and slinks away; Ryokan sits naked watching the moon and says 'Poor fellow, I wish I could have given him this beautiful moon'",
+   "url": "https://ashidakim.com/zenkoans/09themooncannotbestolen.html",
+   "fetched": "2026-12-23"
+  }
+ ],
+ "math": [
+  {
+   "expr": "9",
+   "expect": "9",
+   "note": "'The Moon Cannot Be Stolen' is story 9 of the 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-25T14:00:00+05:30",
+  "instagram_caption": "The thief found nothing to steal. So the monk gave him the clothes he was wearing. 🌕🥷\n\nThis is \"The Moon Cannot Be Stolen\", an old Zen story about the monk Ryokan, who lived in a little hut at the foot of a mountain.\n\nHe lost his clothes that night and still felt like the rich one. The thief walked home under the same moon.\n\nSome days take a lot from you. Look for the thing they left behind.\n\nWhat do you have that no one can steal?\n\n#thecosmicpause #zenstories #claymation #gratitude #moon",
+  "youtube_title": "The Thief Who Found Nothing to Steal 🌕🥷",
+  "youtube_description": "A thief breaks into a monk's hut and finds nothing. The monk comes home, says he should not leave with empty hands, and gives him the clothes he is wearing. Then the same moon, today, after a bad day. A clay style animated retelling of \"The Moon Cannot Be Stolen\", from the 101 Zen Stories.\n\nSources:\n• \"The Moon Cannot Be Stolen\", 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "ryokan",
+   "the moon cannot be stolen",
+   "monk and thief",
+   "clay animation",
+   "gratitude",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
