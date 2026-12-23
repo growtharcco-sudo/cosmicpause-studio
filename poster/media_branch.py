@@ -51,7 +51,9 @@ def add(vid, video, cover):
         tmp = _checkout()
         d = os.path.join(tmp, vid); os.makedirs(d, exist_ok=True)
         shutil.copy(video, os.path.join(d, "video.mp4")); shutil.copy(cover, os.path.join(d, "cover.png"))
-        _publish(tmp)
+        try: _publish(tmp)
+        except subprocess.CalledProcessError as e:          # GitHub refuses a push while another run is updating the branch
+            print("push refused, retrying:", (e.stderr or "").strip()[-200:]); time.sleep(20); continue
         time.sleep(5)
         chk = _checkout()
         if os.path.exists(os.path.join(chk, vid, "video.mp4")): print("media branch has", vid); return
