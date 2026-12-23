@@ -51,6 +51,8 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
              a second boat with someone inside ("person2", "bump2") sparks shouting ("shout") until "calm".
   lute       "Sona Sutta" (AN 6.55): a lute appears ("lute"); strings pulled too tight ("tight"), too loose
              ("loose"), then tuned in golden harmony ("tuned").
+  raft       "Alagaddupama Sutta" (MN 22): traveller crosses a river on a reed raft ("build", "cross"), tries
+             to hoist it onto his back ("lift"), then leaves it on the shore ("leave").
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -1569,6 +1571,50 @@ def sc_lute(t, al, cv, a, b):
             m = np.zeros((H, W), np.uint8); cv2.circle(m, (580, cy), 170, 255, -1)
             gold_add(cv, cv2.GaussianBlur(m, (0, 0), 38).astype(np.float32) / 255, 0.28 * la * w_tuned)
 
+def draw_raft(cv, cx, cy, s, al, rot=0.0):
+    """a simple log-and-reed raft centred at (cx, cy)."""
+    if al <= 0: return
+    plank = np.array([(-90, -8), (90, -8), (82, 10), (-82, 10)], np.float64)
+    fill(cv["thin"], xf(plank, cx, cy, s, rot), 0.35 * al)
+    stroke(cv["line"], xf([(-90, -8), (90, -8)], cx, cy, s, rot), al, max(2, 6 * s))
+    stroke(cv["line"], xf([(-82, 10), (82, 10)], cx, cy, s, rot), al, max(2, 5 * s))
+    for lx in (-54, -18, 18, 54):
+        stroke(cv["line"], xf([(lx, -10), (lx, 12)], cx, cy, s, rot), al, max(2, 4 * s))
+
+def sc_raft(t, al, cv, a, b):
+    """Alagaddupama Sutta (MN 22): cross a river on a raft ("build", "cross"), hoist it onto your back
+    ("lift"), then set it down on the shore ("leave")."""
+    e = t - a; sc = scene("raft")
+    tb = line_t(sc.get("build", 2)); tc = line_t(sc.get("cross", 3))
+    tli = line_t(sc.get("lift", 6)); tle = line_t(sc.get("leave", 7))
+    WY = 1130
+    stroke(cv["line"], [(40, WY - 14), (245, WY - 14), (285, WY + 18)], al, 5, 4)        # near shore (left)
+    stroke(cv["line"], [(740, WY + 18), (780, WY - 14), (1040, WY - 14)], al, 5, 4)      # safe shore (right)
+    stroke(cv["thin"], [(270, WY + 12), (755, WY + 12)], 0.55 * al, 3)                    # river surface
+    for k in range(4):
+        rx = 310 + ((k * 105 + t * 22) % 380); ry = WY + 28 + (k % 2) * 18
+        stroke(cv["thin"], [(rx, ry), (rx + 65, ry)], 0.4 * al, 2)
+    # crossing & shore motion
+    cr = float(sm(tc, tc + 2.6, t))
+    ra = al * float(sm(tb - 0.3, tb + 0.5, t))
+    bob = 4 * math.sin(t * 2.2) * (1 - float(sm(0.85, 1.0, cr)))
+    rx_ = 340 + (795 - 340) * cr; ry_ = (WY + 2 + bob) - 16 * float(sm(0.8, 1.0, cr))
+    lift_u = float(sm(tli, tli + 1.0, t)) * (1 - float(sm(tle, tle + 1.0, t)))
+    # traveller position: starts on left shore, rides raft, steps onto right shore, then walks slightly right
+    vx = 180 + (340 - 180) * float(sm(tb + 0.2, tc, t)) + (795 - 340) * cr + 95 * float(sm(tle + 0.3, tle + 1.6, t))
+    vy = (WY - 14) + 12 * float(sm(tb + 0.2, tc, t)) * (1 - float(sm(0.8, 1.0, cr))) + bob
+    ph = (t * 6.5) if (tle + 0.3 < t < tle + 1.6) else None
+    villager(cv, vx, vy, 2.2, 1, al, ph=ph)
+    # raft position: rises overhead during lift, then rests back on shore
+    raft_x = rx_ + 15 * lift_u - 45 * float(sm(tle + 0.2, tle + 1.0, t))
+    raft_y = ry_ - 225 * lift_u
+    if ra > 0.005:
+        draw_raft(cv, raft_x, raft_y, 0.95, ra, rot=-0.06 * lift_u)
+    calm = float(sm(tle + 0.4, tle + 1.6, t))
+    if calm > 0:
+        m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(vx), int(vy - 120)), 150, 255, -1)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 36).astype(np.float32) / 255, 0.3 * al * calm)
+
 KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_today_phone, "shore": sc_shore,
          "mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
@@ -1577,7 +1623,7 @@ KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_t
          "saiweng": sc_saiweng, "today_news": sc_today_news,
          "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
          "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
-         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute,
+         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute, "raft": sc_raft,
          "cradle": sc_cradle, "seed_ask": sc_seed_ask, "doors": sc_doors, "today_windows": sc_today_windows, "together": sc_together}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6), "shore": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
