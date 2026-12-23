@@ -53,6 +53,8 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
              ("loose"), then tuned in golden harmony ("tuned").
   raft       "Alagaddupama Sutta" (MN 22): traveller crosses a river on a reed raft ("build", "cross"), tries
              to hoist it onto his back ("lift"), then leaves it on the shore ("leave").
+  broken_pail "No Water, No Moon" (101 Zen Stories, #29): moonlit night; a bamboo-bound water pail holds a
+             reflected moon until "break" (line), when the bottom falls out and water spills.
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -1615,6 +1617,55 @@ def sc_raft(t, al, cv, a, b):
         m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(vx), int(vy - 120)), 150, 255, -1)
         gold_add(cv, cv2.GaussianBlur(m, (0, 0), 36).astype(np.float32) / 255, 0.3 * al * calm)
 
+def sc_broken_pail(t, al, cv, a, b):
+    """101 Zen Stories #29: Chiyono carries water in a bamboo-bound pail reflecting the moon until "break"
+    (line), when the bamboo snaps, the bottom falls out, and the reflection disappears."""
+    e = t - a; sc = scene("broken_pail")
+    tw = line_t(sc.get("walk", 1)); th = line_t(sc.get("hold", 4)); tb = line_t(sc.get("break", 5))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    # full moon high in the night sky
+    cv2.circle(cv["line"], (790 * 4, 460 * 4), 56 * 4, int(255 * 0.85 * al), 4, cv2.LINE_AA, 2)
+    m_moon = np.zeros((H, W), np.uint8); cv2.circle(m_moon, (790, 460), 56, 255, -1)
+    gold_add(cv, cv2.GaussianBlur(m_moon, (0, 0), 34).astype(np.float32) / 255, (0.35 + 0.35 * float(sm(tb + 0.5, tb + 2.0, t))) * al)
+    # figure on the left watching the pail
+    vx = 180 + 70 * float(sm(tw, tw + 2.0, t))
+    ph = (t * 5.0) if (tw < t < tw + 2.0) else None
+    villager(cv, vx, 1150, 2.2, 1, al, ph=ph)
+    # close-up wooden pail bound with bamboo at centre (560, 860)
+    px, py = 560, 840
+    brk = float(sm(tb, tb + 1.1, t))
+    shake = 4 * math.sin(t * 36) * float(sm(th, th + 0.4, t)) * (1 - float(sm(tb, tb + 0.4, t)))
+    cx = px + shake
+    stroke(cv["line"], [(cx - 105, py - 95), (cx - 88, py + 90)], al, 7, 6)
+    stroke(cv["line"], [(cx + 105, py - 95), (cx + 88, py + 90)], al, 7, 6)
+    stroke(cv["line"], np.stack([cx + 105 * np.cos(ANG), py - 95 + 16 * np.sin(ANG)], 1), al, 5)
+    # bamboo binding hoop: snaps at tb
+    gap_ = 28 * brk
+    stroke(cv["line"], [(cx - 98, py + 12), (cx - gap_, py + 12 + 12 * brk)], al, 6)
+    stroke(cv["line"], [(cx + gap_, py + 12 + 12 * brk), (cx + 98, py + 12)], al, 6)
+    # bottom board: intact until tb, then drops toward ground
+    by_ = py + 90 + 185 * brk
+    stroke(cv["line"], [(cx - 88, by_), (cx + 88, by_)], al * (1 - 0.3 * brk), 7, 6)
+    # water + moon reflection inside pail: vanishes at tb
+    wat_al = al * (1 - float(sm(tb, tb + 0.5, t)))
+    if wat_al > 0.01:
+        stroke(cv["thin"], np.stack([cx + 95 * np.cos(ANG), py - 55 + 14 * np.sin(ANG)], 1), 0.7 * wat_al, 3)
+        cv2.circle(cv["thin"], (int(cx * 4), int((py - 55) * 4)), 24 * 4, int(255 * 0.85 * wat_al), 3, cv2.LINE_AA, 2)
+        m_ref = np.zeros((H, W), np.uint8); cv2.circle(m_ref, (int(cx), py - 55), 24, 255, -1)
+        gold_add(cv, cv2.GaussianBlur(m_ref, (0, 0), 10).astype(np.float32) / 255, 0.55 * wat_al)
+    # spilling water drops from tb
+    if t > tb:
+        sp = float(sm(tb, tb + 1.4, t))
+        for k in range(11):
+            dx = (k - 5) * 18 + 8 * math.sin(k * 2.1)
+            dy = (py + 90) + (250 + (k % 3) * 20) * min(sp, 1.0)
+            drop_al = al * float(sm(0, 0.2, sp) * (1 - sm(0.7, 1.0, sp)))
+            if drop_al > 0.01:
+                stroke(cv["thin"], [(cx + dx, min(dy, 1140)), (cx + dx, min(dy + 22, 1148))], 0.85 * drop_al, 3)
+        if sp > 0.35:
+            puddle = float(sm(0.35, 1.0, sp))
+            stroke(cv["thin"], np.stack([cx + 140 * puddle * np.cos(ANG), 1152 + 12 * np.sin(ANG)], 1), 0.55 * al * (1 - 0.3 * puddle), 3)
+
 KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_today_phone, "shore": sc_shore,
          "mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
@@ -1623,7 +1674,7 @@ KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_t
          "saiweng": sc_saiweng, "today_news": sc_today_news,
          "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
          "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
-         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute, "raft": sc_raft,
+         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute, "raft": sc_raft, "broken_pail": sc_broken_pail,
          "cradle": sc_cradle, "seed_ask": sc_seed_ask, "doors": sc_doors, "today_windows": sc_today_windows, "together": sc_together}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6), "shore": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
