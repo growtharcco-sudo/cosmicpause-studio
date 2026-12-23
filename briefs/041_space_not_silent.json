@@ -1,0 +1,92 @@
+{
+ "id": "041_space_not_silent",
+ "format": "cosmic",
+ "lines": [
+  {
+   "say": "You've been told there is no sound in space.",
+   "gap": 0.8
+  },
+  {
+   "say": "That's mostly true, because most of space is empty.",
+   "gap": 0.8
+  },
+  {
+   "say": "Yet inside the Perseus galaxy cluster...",
+   "gap": 0.4
+  },
+  {
+   "say": "NASA found sound waves rippling from a black hole.",
+   "gap": 0.9
+  },
+  {
+   "say": "One note, fifty-seven octaves below middle C.",
+   "cap": "One note, 57 octaves below middle C.",
+   "gap": 1.1
+  },
+  {
+   "say": "NASA shifted it up one hundred and forty-four quadrillion times...",
+   "cap": "NASA shifted it up 144 quadrillion times...",
+   "gap": 0.4
+  },
+  {
+   "say": "so human ears could finally hear it.",
+   "gap": 1.4
+  },
+  {
+   "say": "Even the darkest places in the cosmos carry a frequency.",
+   "gap": 1.7
+  },
+  {
+   "say": "You are surrounded by music too low to hear.",
+   "gap": 1.1
+  },
+  {
+   "say": "Quiet isn't empty.",
+   "gap": 0.8
+  },
+  {
+   "say": "Slow down enough to feel it.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 9,
+ "cover": {
+  "title": "Even black holes\nhum a note"
+ },
+ "sources": [
+  {
+   "claim": "Astronomers using NASA's Chandra X-ray Observatory found pressure waves from the black hole at the center of the Perseus galaxy cluster rippling through hot gas at a note 57 octaves below middle C; NASA scaled them upward by 57 and 58 octaves (144 quadrillion and 288 quadrillion times higher than their original frequency)",
+   "url": "https://www.nasa.gov/universe/new-nasa-black-hole-sonifications-with-a-remix/",
+   "fetched": "2026-12-24"
+  }
+ ],
+ "math": [
+  {
+   "expr": "57",
+   "expect": "57",
+   "note": "octaves below middle C for the Perseus black hole sound wave (NASA)"
+  },
+  {
+   "expr": "round(2 ** 57 / 1e15)",
+   "expect": "144",
+   "note": "scaling up 57 octaves multiplies frequency by ~144 quadrillion (NASA)"
+  }
+ ],
+ "post": {
+  "slot": "evening",
+  "post_at": "2026-12-26T20:00:00+05:30",
+  "instagram_caption": "You've been told space is completely silent. Not quite. ✨\n\nWhile most of space is a vacuum, NASA explains that the Perseus galaxy cluster is filled with hot gas where real sound waves travel. Using the Chandra X-ray Observatory, astronomers found pressure waves from its central black hole at a pitch 57 octaves below middle C, and NASA scaled them up by 144 quadrillion times so human ears could hear them.\n\nEven the darkest places in the cosmos carry a quiet frequency. Silence isn't empty.\n\nWhat helps you slow down enough to notice what's quiet around you?\n\n#thecosmicpause #universe #blackhole #space #frequency",
+  "youtube_title": "Even Black Holes Hum a Frequency (57 Octaves Below Middle C) ✨",
+  "youtube_description": "Most of space is a vacuum, so sound cannot travel there. Yet inside the gas-filled Perseus galaxy cluster, NASA's Chandra X-ray Observatory detected real pressure waves rippling out from a supermassive black hole at 57 octaves below middle C. NASA scaled the frequency upward 144 quadrillion times so humans could hear it. Even the darkest places in the universe carry a quiet frequency.\n\nSources:\n• NASA, \"New NASA Black Hole Sonifications with a Remix\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#blackhole #space #Shorts",
+  "youtube_tags": [
+   "black hole sound",
+   "perseus cluster",
+   "nasa sonification",
+   "frequency",
+   "universe",
+   "spirituality",
+   "the cosmic pause"
+  ]
+ }
+}

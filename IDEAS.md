@@ -35,3 +35,4 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-23 · 036_not_too_tight (story): The Buddha and the Lute (Sona Sutta, AN 6.55)
 - 2026-12-24 · 039_the_raft (story): The Parable of the Raft (Alagaddupama Sutta, MN 22)
 - 2026-12-24 · 040_resonance_frequency (pause): Your body's real resonance frequency (0.1 Hz)
+- 2026-12-24 · 041_space_not_silent (cosmic): Even black holes hum a note (NASA Perseus cluster)
