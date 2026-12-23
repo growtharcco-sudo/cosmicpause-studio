@@ -1,0 +1,144 @@
+{
+ "id": "039_the_raft",
+ "format": "story",
+ "lines": [
+  {
+   "say": "A traveller came to a wide, dangerous river.",
+   "gap": 0.6
+  },
+  {
+   "say": "There was no bridge, and no ferry.",
+   "gap": 0.6
+  },
+  {
+   "say": "So he tied reeds and branches into a raft...",
+   "gap": 0.4
+  },
+  {
+   "say": "and paddled safely to the other shore.",
+   "gap": 0.9
+  },
+  {
+   "say": "Once on dry land, he looked back at it.",
+   "gap": 0.6
+  },
+  {
+   "say": "This raft saved my life, he thought.",
+   "cap": "\"This raft saved my life,\" he thought.",
+   "gap": 0.5
+  },
+  {
+   "say": "Should I lift it onto my back and carry it everywhere?",
+   "cap": "\"Should I lift it onto my back and carry it everywhere?\"",
+   "gap": 1.1
+  },
+  {
+   "say": "No, said the Buddha.",
+   "cap": "\"No,\" said the Buddha.",
+   "gap": 0.6
+  },
+  {
+   "say": "A raft is for crossing over, not for holding onto.",
+   "gap": 1.5
+  },
+  {
+   "say": "You built survival habits to cross a hard season.",
+   "gap": 0.6
+  },
+  {
+   "say": "Guarding yourself. Staying small. Expecting the worst.",
+   "gap": 0.9
+  },
+  {
+   "say": "They got you across. Thank them for that.",
+   "gap": 0.9
+  },
+  {
+   "say": "Then look around: you're on safe ground now.",
+   "gap": 0.9
+  },
+  {
+   "say": "You made it across the river.",
+   "gap": 0.7
+  },
+  {
+   "say": "You can leave the raft on the shore.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 13,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "raft",
+   "build": 2,
+   "cross": 3,
+   "lift": 6,
+   "leave": 7
+  },
+  {
+   "at": 9,
+   "kind": "today_labels",
+   "labels_line": 10,
+   "labels": [
+    {
+     "text": "Guard up",
+     "word": "guarding"
+    },
+    {
+     "text": "Stay small",
+     "word": "staying"
+    },
+    {
+     "text": "Fear worst",
+     "word": "worst"
+    }
+   ],
+   "remark": "Stay safe."
+  },
+  {
+   "at": 13,
+   "kind": "letgo",
+   "release": 14,
+   "labels": [
+    "Guard up",
+    "Stay small",
+    "Fear worst"
+   ]
+  }
+ ],
+ "cover": {
+  "title": "Leave the raft\non the shore"
+ },
+ "sources": [
+  {
+   "claim": "Alagaddupama Sutta (MN 22): a traveller facing a great expanse of water with no bridge or ferry ties grass, twigs, branches, and leaves into a raft and crosses to safety on the further shore; he should not hoist the raft onto his head or back to carry wherever he goes, but leave it on dry land; the teaching is compared to a raft, for crossing over, not for holding onto (Thanissaro Bhikkhu translation)",
+   "url": "https://www.accesstoinsight.org/tipitaka/mn/mn.022.than.html",
+   "fetched": "2026-12-24"
+  }
+ ],
+ "math": [
+  {
+   "expr": "22",
+   "expect": "22",
+   "note": "Majjhima Nikaya sutta 22 (MN 22), Access to Insight"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-26T14:00:00+05:30",
+  "instagram_caption": "A traveller tied branches into a raft to cross a dangerous river. Once safely across, he asked: \"Should I hoist this onto my back and carry it everywhere?\" No. A raft is for crossing over, not for holding onto. 🪵🌊\n\nThis is the Parable of the Raft from the Alagaddupama Sutta (MN 22) in the Pali Canon.\n\nWe all build survival habits to get through hard seasons. Guarding up, staying small, expecting the worst. They got you across. You don't have to carry them on dry land.\n\nWhat old habit helped you survive, that you're ready to leave on the shore?\n\n#thecosmicpause #buddha #buddhism #lettinggo #mindfulness",
+  "youtube_title": "The Parable of the Raft: Let Go of What Got You Here 🪵",
+  "youtube_description": "A traveller ties branches and reeds into a raft to cross a dangerous river. Safe on the far shore, he wonders if he should carry the heavy raft on his back forever. The Buddha's teaching from the Alagaddupama Sutta (MN 22): a raft is for crossing over, not for holding onto. Then the same lesson, today: the survival habits that got you through a hard season.\n\nSources:\n• Access to Insight, \"Alagaddupama Sutta: The Water-Snake Simile\" (MN 22), translated by Thanissaro Bhikkhu\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#buddhism #lettinggo #Shorts",
+  "youtube_tags": [
+   "parable of the raft",
+   "alagaddupama sutta",
+   "buddha",
+   "buddhist story",
+   "letting go",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
