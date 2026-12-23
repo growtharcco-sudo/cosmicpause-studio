@@ -30,3 +30,11 @@ def flat(d, n=0):
     return o + [0.] * max(0, n - len(o))
 def uniforms(scene, a=None, b=None):
     d = dict(KEYS); d.update(scene); return flat(d, N_SCENE) + flat(a or PUP) + flat(b or PUP)
+
+# props for sets 6 (cliff) and 7 (office): they live in the slot of puppet b, so b must stay empty there
+TIGER = dict(pos=(0, -99, 0), yaw=0, pitch=0, mouth=0, stride=0, gx=0, gy=0, lid=.12, hy=0)
+def rot(x, y, a): return math.cos(a) * x - math.sin(a) * y, math.sin(a) * x + math.cos(a) * y
+def world(d, v):                                         # a point of the upper body of pose d, in world space
+    x, y, z = v; x, y = rot(x, y, -d["roll"]); y, z = rot(y, z, d["lean"]); x, z = rot(x, z, -d["yaw"]); return tuple(p + q for p, q in zip(d["pos"], (x, y, z)))
+def props(berry=(0, 0, 0), bs=0, grip=(0, 0, 0), chew=0, ta=None, tb=None, mice=0, plant=1, clock=0):
+    return dict(berry=berry, bs=bs, grip=grip, chew=chew, **{"a_" + k: v for k, v in {**TIGER, **(ta or {})}.items()}, **{"b_" + k: v for k, v in {**TIGER, **(tb or {})}.items()}, mice=mice, plant=plant, clock=clock, z1=0, z2=0, ty=-1)
