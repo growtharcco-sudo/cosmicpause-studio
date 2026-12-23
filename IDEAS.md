@@ -8,7 +8,6 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - **You are mostly space**: Every atom in your body... is almost entirely empty space. If an atom were the size of a stadium...
 
 ## Pause (morning)
-- **Every ending is an opening**: Something in your life is ending. Maybe a chapter. A place.
 - **One small thank you**: Before you scroll away... think of one small thing. Warm water.
 
 ## Used
@@ -36,3 +35,4 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-24 · 039_the_raft (story): The Parable of the Raft (Alagaddupama Sutta, MN 22)
 - 2026-12-24 · 040_resonance_frequency (pause): Your body's real resonance frequency (0.1 Hz)
 - 2026-12-24 · 041_space_not_silent (cosmic): Even black holes hum a note (NASA Perseus cluster)
+- 2026-12-24 · 042_every_ending_opening (pause): Every ending is an opening
