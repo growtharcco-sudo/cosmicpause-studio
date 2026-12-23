@@ -36,3 +36,4 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-24 · 040_resonance_frequency (pause): Your body's real resonance frequency (0.1 Hz)
 - 2026-12-24 · 041_space_not_silent (cosmic): Even black holes hum a note (NASA Perseus cluster)
 - 2026-12-24 · 042_every_ending_opening (pause): Every ending is an opening
+- 2026-12-24 · 043_no_water_no_moon (story): No Water, No Moon (101 Zen Stories, #29)

@@ -1,0 +1,142 @@
+{
+ "id": "043_no_water_no_moon",
+ "format": "story",
+ "lines": [
+  {
+   "say": "For years, the Zen nun Chiyono searched for peace.",
+   "gap": 0.7
+  },
+  {
+   "say": "One moonlit night, she carried water in an old bamboo pail.",
+   "gap": 0.8
+  },
+  {
+   "say": "In the water, the bright moon shone clearly.",
+   "gap": 0.7
+  },
+  {
+   "say": "The bamboo strips were weakening, about to break.",
+   "gap": 0.6
+  },
+  {
+   "say": "This way and that, she tried to save the old pail.",
+   "gap": 0.8
+  },
+  {
+   "say": "Suddenly, the bamboo snapped, and the bottom fell out.",
+   "gap": 1.1
+  },
+  {
+   "say": "All the water spilled into the night.",
+   "gap": 0.7
+  },
+  {
+   "say": "No more water in the pail, she wrote.",
+   "cap": "\"No more water in the pail,\" she wrote.",
+   "gap": 0.5
+  },
+  {
+   "say": "No more moon in the water.",
+   "cap": "\"No more moon in the water.\"",
+   "gap": 1.6
+  },
+  {
+   "say": "Today, you hold tightly to an old plan or role.",
+   "gap": 0.6
+  },
+  {
+   "say": "Patching every crack so nothing falls apart.",
+   "gap": 0.9
+  },
+  {
+   "say": "Sometimes, the pail has to break...",
+   "gap": 0.4
+  },
+  {
+   "say": "for you to look up at the real sky.",
+   "gap": 1.1
+  },
+  {
+   "say": "You weren't losing the light.",
+   "gap": 0.7
+  },
+  {
+   "say": "You were only holding a reflection.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 13,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "broken_pail",
+   "walk": 1,
+   "hold": 4,
+   "break": 5
+  },
+  {
+   "at": 9,
+   "kind": "today_labels",
+   "labels_line": 10,
+   "labels": [
+    {
+     "text": "Patch cracks",
+     "word": "patching"
+    },
+    {
+     "text": "Hold tight",
+     "word": "nothing"
+    },
+    {
+     "text": "Keep control",
+     "word": "apart"
+    }
+   ],
+   "remark": "Hold tight."
+  },
+  {
+   "at": 13,
+   "kind": "letgo",
+   "release": 14,
+   "labels": [
+    "Patch cracks",
+    "Hold tight",
+    "Keep control"
+   ]
+  }
+ ],
+ "cover": {
+  "title": "No more water,\nno more moon"
+ },
+ "sources": [
+  {
+   "claim": "'No Water, No Moon', story 29 of 101 Zen Stories: the nun Chiyono studied Zen under Bukko of Engaku; one moonlit night while carrying water in an old pail bound with bamboo, the bamboo broke, the bottom fell out, and she was set free, writing: 'In this way and that I tried to save the old pail / Since the bamboo strip was weakening and about to break / Until at last the bottom fell out. / No more water in the pail! / No more moon in the water!'",
+   "url": "https://ashidakim.com/zenkoans/29nowaternomoon.html",
+   "fetched": "2026-12-24"
+  }
+ ],
+ "math": [
+  {
+   "expr": "29",
+   "expect": "29",
+   "note": "'No Water, No Moon' is story 29 in 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-26T14:00:00+05:30",
+  "instagram_caption": "For years, the Zen nun Chiyono tried to hold an old bamboo water pail together as the moon reflected inside it. One night the bamboo snapped, the bottom fell out, and the water vanished. \"No more water in the pail. No more moon in the water.\" 🌕🪣\n\nThis is \"No Water, No Moon\" (story 29 from 101 Zen Stories).\n\nSometimes we cling to an old plan or role, patching every crack so nothing breaks. Maybe what fell apart was only holding a reflection, so you could look up at the real sky.\n\nWhat old pail have you been trying too hard to hold together?\n\n#thecosmicpause #zenstories #lettinggo #mindfulness #wisdom",
+  "youtube_title": "No Water, No Moon: Why Things Have to Fall Apart Sometimes 🌕",
+  "youtube_description": "The Zen nun Chiyono carried water in an old bamboo pail, watching the moon shine inside it, trying every way to keep the weakening strips from breaking. One night the bamboo snapped, the bottom fell out, and the reflection vanished: \"No more water in the pail! No more moon in the water!\" Then the same story, today: patching every crack in an old plan. A retelling of \"No Water, No Moon\" from 101 Zen Stories.\n\nSources:\n• \"No Water, No Moon\" (story 29), 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #lettinggo #Shorts",
+  "youtube_tags": [
+   "no water no moon",
+   "chiyono",
+   "zen story",
+   "101 zen stories",
+   "letting go",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
