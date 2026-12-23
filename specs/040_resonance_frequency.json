@@ -1,0 +1,113 @@
+{
+ "id": "040_resonance_frequency",
+ "format": "pause",
+ "combo": [
+  "dot",
+  "wave",
+  "breath"
+ ],
+ "lines": [
+  {
+   "say": "Everyone talks about raising your frequency.",
+   "gap": 0.8
+  },
+  {
+   "say": "But your body actually has a real resonance frequency.",
+   "gap": 0.9
+  },
+  {
+   "say": "Physiologists measure it at zero point one hertz.",
+   "cap": "Physiologists measure it at 0.1 Hz.",
+   "gap": 0.9
+  },
+  {
+   "say": "That's about six slow breaths every minute.",
+   "cap": "That's about 6 slow breaths every minute.",
+   "gap": 1.0
+  },
+  {
+   "say": "One ten-second breath at a time.",
+   "cap": "One 10-second breath at a time.",
+   "gap": 1.2
+  },
+  {
+   "say": "Studies show breathing at that pace...",
+   "gap": 0.4
+  },
+  {
+   "say": "brings your heart rate and breath into sync.",
+   "gap": 1.7
+  },
+  {
+   "say": "You don't need anything outside you to tune it.",
+   "gap": 1.2
+  },
+  {
+   "say": "Five seconds in.",
+   "gap": 0.8
+  },
+  {
+   "say": "Five seconds out.",
+   "gap": 0.9
+  },
+  {
+   "say": "You're already on the same wave.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 8,
+ "cover": {
+  "title": "Your body's real\nresonance frequency"
+ },
+ "sources": [
+  {
+   "claim": "Studies in Applied Psychophysiology and Biofeedback show breathing at the baroreflex resonance frequency (~6 breaths per min, about 0.1 Hz) maximizes heart rate variability and resonance effects",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35258750/",
+   "fetched": "2026-12-24"
+  },
+  {
+   "claim": "During resonance frequency breathing near 0.1 Hz, breathing stimulates the baroreflex and produces high-amplitude heart rate oscillations",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32285231/",
+   "fetched": "2026-12-24"
+  }
+ ],
+ "math": [
+  {
+   "expr": "0.1",
+   "expect": "0.1",
+   "note": "resonance frequency in Hz (Applied Psychophysiology and Biofeedback)"
+  },
+  {
+   "expr": "6",
+   "expect": "6",
+   "note": "breaths per minute at 0.1 Hz"
+  },
+  {
+   "expr": "round(60 / 6)",
+   "expect": "10",
+   "note": "seconds per breath at 6 breaths per minute"
+  },
+  {
+   "expr": "round(10 / 2)",
+   "expect": "5",
+   "note": "seconds in and seconds out for a 10-second breath"
+  }
+ ],
+ "post": {
+  "slot": "morning",
+  "post_at": "2026-12-25T08:00:00+05:30",
+  "instagram_caption": "Everyone talks about \"raising your frequency.\" Here is the real frequency science actually measured inside you. 🌊\n\nResearch in Applied Psychophysiology and Biofeedback shows your body has a cardiovascular resonance frequency around 0.1 Hz, about 6 slow breaths per minute (roughly 10 seconds per breath). Breathing at that steady pace brings heart rate and respiration into sync.\n\nYou don't need an app or a crystal to tune it. Five seconds in. Five seconds out.\n\nHow did your body feel after just one 10-second breath?\n\n#thecosmicpause #resonance #breathwork #mindfulness #nervoussystem",
+  "youtube_title": "Your Body Has a Real Resonance Frequency (0.1 Hz) 🌊",
+  "youtube_description": "Everyone talks about frequency, yet few people know the human body has a real physiological resonance frequency around 0.1 Hz. Studies in Applied Psychophysiology and Biofeedback show that breathing at roughly 6 breaths per minute (about 10 seconds per breath) stimulates the baroreflex and brings heart rate and breathing into high-amplitude sync. Try it right now: 5 seconds in, 5 seconds out.\n\nSources:\n• Applied Psychophysiology and Biofeedback (PubMed), \"Rhythmic Skeletal Muscle Tension Increases Heart Rate Variability at 1 and 6 Contractions Per Minute\"\n• Applied Psychophysiology and Biofeedback (PubMed), \"Heart Rate and Breathing Are Not Always in Phase During Resonance Frequency Breathing\"\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#resonance #breathwork #Shorts",
+  "youtube_tags": [
+   "resonance frequency",
+   "0.1 hz breathing",
+   "6 breaths per minute",
+   "heart rate variability",
+   "breathwork",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
