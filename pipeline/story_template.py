@@ -55,6 +55,14 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
              to hoist it onto his back ("lift"), then leaves it on the shore ("leave").
   broken_pail "No Water, No Moon" (101 Zen Stories, #29): moonlit night; a bamboo-bound water pail holds a
              reflected moon until "break" (line), when the bottom falls out and water spills.
+  great_waves "Great Waves" (101 Zen Stories, #8): wrestler O-nami sits in a temple ("fear"); from "wave"
+             and "flood", rolling ocean waves rise across the temple until "calm" dawn.
+  useless_tree "The Useless Tree" (Zhuangzi, ch. 4): a vast, gnarled oak stands untouched ("walk_past"
+             line: carpenter walks off dismissing it); from "dream", useful timber trees become stumps
+             while golden shade warms the untouched oak.
+  real_miracle "The Real Miracle" (101 Zen Stories, #80): Bankei sits quietly while a boasting priest
+             describes writing across a river ("trick" line); at "eat", the flashy trick fades into
+             a simple steaming tea bowl and golden calm.
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -1666,6 +1674,115 @@ def sc_broken_pail(t, al, cv, a, b):
             puddle = float(sm(0.35, 1.0, sp))
             stroke(cv["thin"], np.stack([cx + 140 * puddle * np.cos(ANG), 1152 + 12 * np.sin(ANG)], 1), 0.55 * al * (1 - 0.3 * puddle), 3)
 
+def sc_great_waves(t, al, cv, a, b):
+    """101 Zen Stories #8: O-nami sits in a temple gripped by stage fright ("fear"); as he meditates
+    ("wave", "flood"), vast ocean waves sweep over the temple until "calm" dawn."""
+    e = t - a; sc = scene("great_waves")
+    tf = line_t(sc.get("fear", 1)); tw = line_t(sc.get("wave", 4))
+    tfl = line_t(sc.get("flood", 5)); tc = line_t(sc.get("calm", 7))
+    flood = float(sm(tw, tfl + 1.8, t))
+    calm = float(sm(tc, tc + 1.4, t))
+    temple_al = al * (1 - 0.72 * flood)
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    if temple_al > 0.01:
+        stroke(cv["thin"], [(170, 560), (540, 440), (910, 560)], 0.55 * temple_al, 4)
+        stroke(cv["thin"], [(220, 560), (220, 1150)], 0.4 * temple_al, 3)
+        stroke(cv["thin"], [(860, 560), (860, 1150)], 0.4 * temple_al, 3)
+        # small flower vase on the temple stand, swept away as flood rises
+        vx = 805 + 180 * float(sm(tfl, tfl + 1.6, t))
+        stroke(cv["thin"], [(vx - 16, 1150), (vx - 12, 1105), (vx + 12, 1105), (vx + 16, 1150)], 0.7 * temple_al, 3)
+        cv2.circle(cv["red"], (int(vx * 4), 1085 * 4), 9 * 4, int(255 * 0.8 * temple_al), -1, cv2.LINE_AA, 2)
+    draw_figure(cv, 540, 1005, 0.5, al, 1.0, heart=(calm > 0.2))
+    fear = float(sm(tf, tf + 0.4, t)) * (1 - float(sm(tw - 0.2, tw + 0.5, t)))
+    if fear > 0.01:
+        for k, (sx, sy) in enumerate(((435, 865), (645, 865))):
+            sharp(cv, sx + 4 * math.sin(t * 28 + k), sy, 0.4, 0.8 * al * fear)
+    if flood > 0.005:
+        xs = np.linspace(-30, 1110, 90)
+        for k in range(5):
+            base_y = 1130 - (45 + 62 * k) * flood
+            amp = (18 + 14 * k) * flood * (1 - 0.35 * calm)
+            ys = base_y + amp * np.sin(xs * 0.012 + t * (2.2 - 0.2 * k) + k * 1.1)
+            pts = np.stack([xs, ys], 1)
+            stroke(cv["line" if k < 3 else "thin"], pts, al * min(1.0, flood * 1.4) * (0.85 - 0.1 * k), 5 - k // 2)
+            if calm > 0.1 and k in (1, 3):
+                gold_stroke(cv, pts, 14, 0.45 * al * calm)
+    if calm > 0.05:
+        m = np.zeros((H, W), np.uint8); cv2.circle(m, (540, 960), 180, 255, -1)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 40).astype(np.float32) / 255, 0.3 * al * calm)
+
+def sc_useless_tree(t, al, cv, a, b):
+    """Zhuangzi ch. 4: a huge, gnarled oak stands beside a shrine; Carpenter Shih walks past ("walk_past"),
+    and from "dream" golden light warms the oak while straight useful trees lie felled as stumps."""
+    e = t - a; sc = scene("useless_tree")
+    tp = line_t(sc.get("walk_past", 2)); td = line_t(sc.get("dream", 5))
+    walk = float(sm(tp, tp + 2.2, t))
+    dream = float(sm(td, td + 1.6, t))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    # Giant gnarled ancient oak (center-right)
+    tx = 640.0
+    trunk_l = curve((tx - 65, 1150), (tx - 38, 1020), (tx - 58, 880), (tx - 32, 740), n=50)
+    trunk_r = curve((tx + 72, 1150), (tx + 42, 1010), (tx + 55, 870), (tx + 28, 740), n=50)
+    stroke(cv["line"], trunk_l, al, 8, 5); stroke(cv["line"], trunk_r, al, 8, 5)
+    for br in [
+        curve((tx - 32, 760), (tx - 150, 710), (tx - 250, 620), (tx - 290, 560), n=45),
+        curve((tx - 10, 745), (tx - 70, 620), (tx - 110, 515), n=40),
+        curve((tx + 20, 745), (tx + 120, 640), (tx + 225, 575), (tx + 275, 520), n=45),
+        curve((tx + 5, 760), (tx + 75, 670), (tx + 160, 700), n=35),
+    ]:
+        stroke(cv["line"], br, al, 7, 3)
+    for cx, cy, rx, ry in [(tx - 210, 610, 115, 70), (tx - 65, 535, 130, 82), (tx + 115, 550, 135, 80), (tx + 235, 625, 105, 65), (tx + 10, 625, 155, 85)]:
+        canopy = np.stack([cx + rx * np.cos(ANG), cy + ry * np.sin(ANG)], 1)
+        wash(cv["A"], canopy, 0.24 * al)
+    for lx, ly in [(tx - 240, 585), (tx - 110, 505), (tx + 60, 495), (tx + 195, 555), (tx + 255, 615)]:
+        cv2.circle(cv["red"], (int(lx * 4), int(ly * 4)), 6 * 4, int(255 * 0.78 * al), -1, cv2.LINE_AA, 2)
+    # Carpenter Shih and apprentice on the left walking past at walk_past
+    carp_al = al * (1 - walk)
+    if carp_al > 0.01:
+        villager(cv, 240 - 170 * walk, 1150, 2.7, -1 if walk > 0.15 else 1, carp_al)
+        person_stand(cv, 155 - 150 * walk, 1150, 2.0, -1 if walk > 0.15 else 1, carp_al)
+    # Straight timber trees beside it: straight before dream, felled stumps when dream arrives
+    if dream < 0.99:
+        st_al = al * (1 - dream) * 0.7
+        for sx in (370, 425):
+            stroke(cv["thin"], [(sx, 1150), (sx, 860)], st_al, 5, 3)
+            stroke(cv["thin"], [(sx, 930), (sx - 28, 885)], st_al, 3)
+            stroke(cv["thin"], [(sx, 900), (sx + 26, 855)], st_al, 3)
+    if dream > 0.02:
+        for sx in (340, 395):
+            stroke(cv["line"], [(sx - 12, 1150), (sx - 9, 1118), (sx + 11, 1112), (sx + 14, 1150)], 0.75 * al * dream, 4)
+        m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(tx), 720), 260, 255, -1)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 45).astype(np.float32) / 255, 0.35 * al * dream)
+        draw_figure(cv, tx - 135, 1105, 0.36, al * dream, 1.0, heart=True)
+
+def sc_real_miracle(t, al, cv, a, b):
+    """101 Zen Stories #80 (Bankei): boasting priest tells of writing across a river ("trick" line);
+    when Bankei answers ("eat" line), the flashy scroll fades into a warm steaming tea bowl."""
+    e = t - a; sc = scene("real_miracle")
+    tt = line_t(sc.get("trick", 2)); te = line_t(sc.get("eat", 5))
+    trick = float(sm(tt, tt + 0.8, t)) * (1 - float(sm(te - 0.1, te + 0.7, t)))
+    eat = float(sm(te, te + 1.1, t))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    draw_figure(cv, 320, 1020, 0.48, al, 1.0, heart=(eat > 0.25))
+    priest_al = al * (1 - eat)
+    if priest_al > 0.01:
+        villager(cv, 760, 1150, 2.7, -1, priest_al)
+    if trick > 0.01:
+        ta = al * trick
+        stroke(cv["thin"], [(850, 560), (945, 560), (945, 790), (850, 790), (850, 560)], 0.75 * ta, 3)
+        stroke(cv["line"], curve((495, 860), (665, 625), (895, 670), n=45), 0.75 * ta, 4, 2, trick)
+        cv2.circle(cv["red"], (898 * 4, 672 * 4), 10 * 4, int(255 * 0.85 * ta), -1, cv2.LINE_AA, 2)
+        xs = np.linspace(470, 930, 40)
+        stroke(cv["thin"], np.stack([xs, 1132 + 7 * np.sin(xs * 0.05 + t * 3)], 1), 0.6 * ta, 3)
+    if eat > 0.01:
+        draw_bowl(cv, 620, 1038, 0.44, 0.78 * eat, al * eat, glow=0.35 * eat)
+        for j in (-1, 0, 1):
+            phase = t * 1.4 + j * 1.1
+            pts = curve((620 + j * 24, 1018), (612 + j * 24 + 10 * math.sin(phase), 955), (626 + j * 24 - 10 * math.cos(phase), 885), n=25)
+            stroke(cv["thin"], pts, 0.45 * al * eat, 3, 1)
+        m = np.zeros((H, W), np.uint8); cv2.circle(m, (480, 980), 220, 255, -1)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 45).astype(np.float32) / 255, 0.28 * al * eat)
+
 KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_today_phone, "shore": sc_shore,
          "mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
@@ -1674,7 +1791,7 @@ KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_t
          "saiweng": sc_saiweng, "today_news": sc_today_news,
          "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
          "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
-         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute, "raft": sc_raft, "broken_pail": sc_broken_pail,
+         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute, "raft": sc_raft, "broken_pail": sc_broken_pail, "great_waves": sc_great_waves, "useless_tree": sc_useless_tree, "real_miracle": sc_real_miracle,
          "cradle": sc_cradle, "seed_ask": sc_seed_ask, "doors": sc_doors, "today_windows": sc_today_windows, "together": sc_together}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6), "shore": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
