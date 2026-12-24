@@ -63,6 +63,9 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
   real_miracle "The Real Miracle" (101 Zen Stories, #80): Bankei sits quietly while a boasting priest
              describes writing across a river ("trick" line); at "eat", the flashy trick fades into
              a simple steaming tea bowl and golden calm.
+  giver_thankful "The Giver Should Be Thankful" (101 Zen Stories, #53): a merchant sets a heavy
+             sack of gold before master Seisetsu ("give" line) and fumes waiting for thanks
+             ("hint" line) until Seisetsu's calm reply ("turn") warms the scene in gold.
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -1783,6 +1786,32 @@ def sc_real_miracle(t, al, cv, a, b):
         m = np.zeros((H, W), np.uint8); cv2.circle(m, (480, 980), 220, 255, -1)
         gold_add(cv, cv2.GaussianBlur(m, (0, 0), 45).astype(np.float32) / 255, 0.28 * al * eat)
 
+def sc_giver_thankful(t, al, cv, a, b):
+    """101 Zen Stories #53 (Seisetsu): wealthy merchant hands over a sack of 500 gold ryo ("give"),
+    waits stiffly for praise ("hint"), until Seisetsu replies 'The giver should be thankful' ("reply")."""
+    e = t - a; sc = scene("giver_thankful")
+    tg = line_t(sc.get("give", 1)); th = line_t(sc.get("hint", 3)); tr = line_t(sc.get("reply", 6))
+    give = float(sm(tg, tg + 0.9, t))
+    hint = float(sm(th, th + 0.6, t)) * (1 - float(sm(tr - 0.1, tr + 0.7, t)))
+    reply = float(sm(tr, tr + 1.0, t))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    draw_figure(cv, 300, 1020, 0.48, al, 1.0, heart=(reply > 0.2))
+    villager(cv, 770, 1150, 2.7, -1, al)
+    # Sack of gold moving from merchant toward center
+    sx = 690 - 150 * give
+    sy = 1092 - 42 * math.sin(math.pi * give)
+    sack = np.stack([sx + 48 * np.cos(ANG), sy + 52 * np.sin(ANG)], 1)
+    wash(cv["A"], sack, 0.18 * al)
+    stroke(cv["line"], sack, al, 5)
+    stroke(cv["line"], [(sx - 18, sy - 48), (sx + 18, sy - 48)], al, 5)
+    stroke(cv["line"], [(sx - 24, sy - 64), (sx, sy - 48), (sx + 24, sy - 64)], al, 4)
+    if hint > 0.01:
+        for k, (hx, hy) in enumerate(((735, 760), (815, 745))):
+            sharp(cv, hx + 3 * math.sin(t * 20 + k), hy, 0.36, 0.85 * al * hint)
+    if reply > 0.01:
+        m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(sx), int(sy)), 165, 255, -1)
+        gold_add(cv, cv2.GaussianBlur(m, (0, 0), 42).astype(np.float32) / 255, 0.38 * al * reply)
+
 KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_today_phone, "shore": sc_shore,
          "mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
@@ -1791,7 +1820,7 @@ KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_t
          "saiweng": sc_saiweng, "today_news": sc_today_news,
          "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
          "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
-         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute, "raft": sc_raft, "broken_pail": sc_broken_pail, "great_waves": sc_great_waves, "useless_tree": sc_useless_tree, "real_miracle": sc_real_miracle,
+         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute, "raft": sc_raft, "broken_pail": sc_broken_pail, "great_waves": sc_great_waves, "useless_tree": sc_useless_tree, "real_miracle": sc_real_miracle, "giver_thankful": sc_giver_thankful,
          "cradle": sc_cradle, "seed_ask": sc_seed_ask, "doors": sc_doors, "today_windows": sc_today_windows, "together": sc_together}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6), "shore": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
