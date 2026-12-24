@@ -66,6 +66,9 @@ Scene kinds (each holds until the next scene starts; the last one holds to the e
   giver_thankful "The Giver Should Be Thankful" (101 Zen Stories, #53): a merchant sets a heavy
              sack of gold before master Seisetsu ("give" line) and fumes waiting for thanks
              ("hint" line) until Seisetsu's calm reply ("turn") warms the scene in gold.
+  first_principle "The First Principle" (101 Zen Stories, #19): calligrapher Kosen paints sheet
+             after sheet under a critic's eye ("pile" line); once the critic steps out ("free" line),
+             one unguarded brushstroke glows like a masterpiece.
 The closing ensō + red dot + seal starts at topic["close"], around the centre of the frame.
 """
 import sys, os, json
@@ -1812,6 +1815,44 @@ def sc_giver_thankful(t, al, cv, a, b):
         m = np.zeros((H, W), np.uint8); cv2.circle(m, (int(sx), int(sy)), 165, 255, -1)
         gold_add(cv, cv2.GaussianBlur(m, (0, 0), 42).astype(np.float32) / 255, 0.38 * al * reply)
 
+def sc_first_principle(t, al, cv, a, b):
+    """101 Zen Stories #19 (Kosen): a calligrapher paints rejected sheets ("pile") while a bold pupil
+    watches and critiques; when the pupil steps out ("free"), one clean stroke glows warmly ("masterpiece")."""
+    e = t - a; sc = scene("first_principle")
+    tp = line_t(sc.get("pile", 2)); tf = line_t(sc.get("free", 5)); tm = line_t(sc.get("masterpiece", 7))
+    pile = float(sm(tp, tf - 0.3, t))
+    free = float(sm(tf, tf + 1.4, t))
+    mast = float(sm(tm, tm + 1.0, t))
+    stroke(cv["line"], [(40, 1150), (1040, 1150)], al, 5, 3, float(sm(-1.5, 0.6, e)))
+    draw_figure(cv, 300, 1020, 0.48, al, 1.0, heart=(free > 0.35))
+    # Low writing table & paper sheet
+    stroke(cv["line"], [(420, 1065), (670, 1065)], al, 5)
+    stroke(cv["line"], [(445, 1065), (445, 1150)], al, 4); stroke(cv["line"], [(645, 1065), (645, 1150)], al, 4)
+    # Stack of rejected sheets growing beside the table before free
+    n_sheets = int(round(1 + 7 * pile))
+    for k in range(n_sheets):
+        sy = 1144 - k * 8
+        stroke(cv["thin"], [(145, sy), (215, sy)], 0.65 * al, 3)
+    # Pupil standing on the right critiquing until free
+    pupil_al = al * (1 - free)
+    if pupil_al > 0.01:
+        villager(cv, 770 + 180 * free, 1150, 2.6, -1, pupil_al)
+        cr = float(sm(tp - 0.2, tp + 0.5, t)) * (1 - free)
+        if cr > 0.01:
+            for k, (hx, hy) in enumerate(((560, 860), (630, 825))):
+                sharp(cv, hx + 3 * math.sin(t * 18 + k), hy, 0.34, 0.8 * al * cr)
+    # Clean single calligraphy stroke appearing freely at free
+    if free > 0.01:
+        scroll = [(460, 1035), (480, 930), (620, 930), (640, 1035), (460, 1035)]
+        wash(cv["A"], np.array(scroll[:-1]), 0.14 * al * free)
+        stroke(cv["thin"], scroll, 0.65 * al * free, 3)
+        brush = curve((495, 1005), (520, 960), (570, 995), (605, 955), n=36)
+        stroke(cv["line"], brush, al * free, 8, 4, free)
+        if mast > 0.01:
+            gold_stroke(cv, brush, 14, 0.5 * al * mast)
+            m = np.zeros((H, W), np.uint8); cv2.circle(m, (550, 975), 175, 255, -1)
+            gold_add(cv, cv2.GaussianBlur(m, (0, 0), 42).astype(np.float32) / 255, 0.36 * al * mast)
+
 KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_today_phone, "shore": sc_shore,
          "mountain": sc_mountain, "meeting": sc_meeting, "pour": sc_pour, "empty": sc_empty,
          "rain_road": sc_rain_road, "crossing": sc_crossing, "carry": sc_carry, "walk_on": sc_walk_on,
@@ -1820,7 +1861,7 @@ KINDS = {"frog_well": sc_frog_well, "sea_tale": sc_sea_tale, "today_phone": sc_t
          "saiweng": sc_saiweng, "today_news": sc_today_news,
          "nap": sc_nap, "dream": sc_dream, "wake": sc_wake, "today_labels": sc_today_labels,
          "insult": sc_insult, "offer": sc_offer, "today_comment": sc_today_comment,
-         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute, "raft": sc_raft, "broken_pail": sc_broken_pail, "great_waves": sc_great_waves, "useless_tree": sc_useless_tree, "real_miracle": sc_real_miracle, "giver_thankful": sc_giver_thankful,
+         "elephant": sc_elephant, "today_dinner": sc_today_dinner, "two_arrows": sc_two_arrows, "empty_boat": sc_empty_boat, "lute": sc_lute, "raft": sc_raft, "broken_pail": sc_broken_pail, "great_waves": sc_great_waves, "useless_tree": sc_useless_tree, "real_miracle": sc_real_miracle, "giver_thankful": sc_giver_thankful, "first_principle": sc_first_principle,
          "cradle": sc_cradle, "seed_ask": sc_seed_ask, "doors": sc_doors, "today_windows": sc_today_windows, "together": sc_together}
 CLOSE_DOT = {"empty": (CUP[0], CUP[1] + 120), "letgo": (540, 880 - 20 * 0.6), "together": (540, 880 - 20 * 0.6), "shore": (540, 880 - 20 * 0.6)}   # where the red dot lands, by closing scene
 
