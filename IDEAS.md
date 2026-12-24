@@ -3,12 +3,9 @@
 Take the next open idea for the format, move it to Used with the date. Facts must be re-checked the same day (ROUTINE.md step 3).
 
 ## Cosmic (evening)
-- **You see almost none of the light**: Your eyes can only see... a tiny sliver of all the light there is. Radio waves.
-- **You began as one single cell**: You began as a single cell. Smaller than a grain of sand. And from that one cell...
 - **You are mostly space**: Every atom in your body... is almost entirely empty space. If an atom were the size of a stadium...
 
 ## Pause (morning)
-- **One small thank you**: Before you scroll away... think of one small thing. Warm water.
 
 ## Used
 - 2026-12-03 · 001_moon_sun (pause): The moon doesn't compete with the sun
@@ -37,3 +34,8 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-24 · 041_space_not_silent (cosmic): Even black holes hum a note (NASA Perseus cluster)
 - 2026-12-24 · 042_every_ending_opening (pause): Every ending is an opening
 - 2026-12-24 · 043_no_water_no_moon (story): No Water, No Moon (101 Zen Stories, #29)
+- 2026-12-24 · 044_great_waves (story): Great Waves (101 Zen Stories, #8)
+- 2026-12-24 · 045_small_thank_you (pause): One small thank you (Emmons & McCullough 2003)
+- 2026-12-24 · 046_sliver_of_light (cosmic): You see almost none of the light (NASA visible light 380-700 nm)
+- 2026-12-24 · 047_name_the_feeling (pause): Name what you feel to soften it (UCLA Lieberman et al. 2007)
+- 2026-12-24 · 048_one_single_cell (cosmic): You began as one single cell (MedlinePlus, PMC9596637, Bianconi 2013)

@@ -1,0 +1,99 @@
+{
+ "id": "043_two_tigers",
+ "format": "story",
+ "film": "tigers",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A man runs from a tiger.",
+   "gap": 0.35
+  },
+  {
+   "say": "He reaches a cliff, grabs a vine, and swings over the edge.",
+   "gap": 0.6
+  },
+  {
+   "say": "Above him, a tiger.",
+   "gap": 0.45
+  },
+  {
+   "say": "Below him, another tiger.",
+   "gap": 0.55
+  },
+  {
+   "say": "And then two mice start eating the vine.",
+   "gap": 1.0
+  },
+  {
+   "say": "He can't go up. He can't go down.",
+   "gap": 0.7
+  },
+  {
+   "say": "And right there, he sees a strawberry.",
+   "gap": 0.6
+  },
+  {
+   "say": "He picks it. He eats it.",
+   "gap": 0.7
+  },
+  {
+   "say": "And oh, how sweet it is.",
+   "gap": 1.3
+  },
+  {
+   "say": "You have tigers too. What happened yesterday. What might happen tomorrow.",
+   "gap": 0.5
+  },
+  {
+   "say": "And the clock keeps nibbling.",
+   "gap": 0.7
+  },
+  {
+   "say": "But this minute still has a strawberry in it.",
+   "gap": 1.0
+  },
+  {
+   "say": "What is your strawberry today?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 9,
+ "close": 12,
+ "scenes": [],
+ "cover": {
+  "title": "Two\ntigers",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'A Parable', story 18 of the 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): a man flees a tiger, comes to a precipice, catches the root of a wild vine and swings down over the edge; the tiger sniffs at him from above while another tiger waits below; two mice, one white and one black, gnaw the vine; he sees a luscious strawberry, holds the vine with one hand and plucks it with the other: 'How sweet it tasted!'",
+   "url": "https://ashidakim.com/zenkoans/18aparable.html",
+   "fetched": "2026-12-24"
+  }
+ ],
+ "math": [
+  {
+   "expr": "18",
+   "expect": "18",
+   "note": "'A Parable' is story 18 of the 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-28T14:00:00+05:30",
+  "instagram_caption": "A tiger above him. A tiger below him. Two mice eating the vine. And then he saw a strawberry. 🐅🍓\n\nThis is \"A Parable\", an old Zen story about a man who has every reason to panic, and still tastes something sweet.\n\nThe tigers did not go away. He just did not give them the whole moment.\n\nYour tigers may be yesterday and tomorrow. Your strawberry is somewhere in today: a warm cup, a good song, a face you love.\n\nWhat is your strawberry today?\n\n#thecosmicpause #zenstories #claymation #presentmoment #mindfulness",
+  "youtube_title": "Two Tigers, Two Mice and One Strawberry 🐅🍓",
+  "youtube_description": "A man hangs from a vine with a tiger above him, a tiger below him and two mice chewing the vine. Then he sees a strawberry. A clay style animated retelling of \"A Parable\", from the 101 Zen Stories, and what it can mean on a busy day.\n\nSources:\n• \"A Parable\", 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "tiger and strawberry",
+   "a parable",
+   "101 zen stories",
+   "clay animation",
+   "present moment",
+   "wisdom story",
+   "the cosmic pause"
+  ]
+ }
+}
