@@ -39,3 +39,4 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-24 · 046_sliver_of_light (cosmic): You see almost none of the light (NASA visible light 380-700 nm)
 - 2026-12-24 · 047_name_the_feeling (pause): Name what you feel to soften it (UCLA Lieberman et al. 2007)
 - 2026-12-24 · 048_one_single_cell (cosmic): You began as one single cell (MedlinePlus, PMC9596637, Bianconi 2013)
+- 2026-12-24 · 049_useless_tree (story): The Useless Tree (Zhuangzi, ch. 4)
