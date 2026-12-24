@@ -1,0 +1,152 @@
+{
+ "id": "051_giver_thankful",
+ "format": "story",
+ "lines": [
+  {
+   "say": "A rich merchant brought five hundred gold coins to a Zen master.",
+   "cap": "A rich merchant brought 500 gold coins to a Zen master.",
+   "gap": 0.6
+  },
+  {
+   "say": "In that time, three coins lasted a whole year.",
+   "cap": "In that time, 3 coins lasted a whole year.",
+   "gap": 0.7
+  },
+  {
+   "say": "Master Seisetsu took the sack and said nothing.",
+   "gap": 0.8
+  },
+  {
+   "say": "There are five hundred pieces in there, the man hinted.",
+   "cap": "\"There are 500 pieces in there,\" the man hinted.",
+   "gap": 0.7
+  },
+  {
+   "say": "Do you want me to thank you? Seisetsu asked.",
+   "cap": "\"Do you want me to thank you?\" Seisetsu asked.",
+   "gap": 0.6
+  },
+  {
+   "say": "Yes, you ought to, the merchant replied.",
+   "cap": "\"Yes, you ought to,\" the merchant replied.",
+   "gap": 0.8
+  },
+  {
+   "say": "Why should I? said the teacher softly.",
+   "cap": "\"Why should I?\" said the teacher softly.",
+   "gap": 0.6
+  },
+  {
+   "say": "The giver should be thankful.",
+   "gap": 1.5
+  },
+  {
+   "say": "Today, you give a favor, a kind word, your time.",
+   "gap": 0.6
+  },
+  {
+   "say": "Credit. Owed back. Did they notice?",
+   "gap": 0.9
+  },
+  {
+   "say": "Keeping score turns a gift into a quiet weight.",
+   "gap": 0.9
+  },
+  {
+   "say": "Give cleanly, just for the joy of having enough.",
+   "gap": 0.9
+  },
+  {
+   "say": "Offer what you can.",
+   "gap": 0.7
+  },
+  {
+   "say": "And let the gift go free.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 12,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "giver_thankful",
+   "give": 2,
+   "hint": 3,
+   "reply": 7
+  },
+  {
+   "at": 8,
+   "kind": "today_labels",
+   "labels_line": 9,
+   "labels": [
+    {
+     "text": "Credit",
+     "word": "Credit"
+    },
+    {
+     "text": "Owed back",
+     "word": "Owed"
+    },
+    {
+     "text": "Noticed?",
+     "word": "notice"
+    }
+   ],
+   "remark": "Owed back."
+  },
+  {
+   "at": 12,
+   "kind": "letgo",
+   "release": 13,
+   "labels": [
+    "Credit",
+    "Owed back",
+    "Noticed?"
+   ]
+  }
+ ],
+ "cover": {
+  "title": "Give without\nkeeping score"
+ },
+ "sources": [
+  {
+   "claim": "'The Giver Should Be Thankful', story 53 of 101 Zen Stories: wealthy Edo merchant Umezu Seibei donated 500 gold ryo (when 3 ryo could support someone for a year) to Zen master Seisetsu, grew dissatisfied receiving no thanks, and when he said Seisetsu ought to thank him, Seisetsu answered: 'Why should I? The giver should be thankful.'",
+   "url": "https://ashidakim.com/zenkoans/53thegivershouldbethankful.html",
+   "fetched": "2026-12-24"
+  }
+ ],
+ "math": [
+  {
+   "expr": "500",
+   "expect": "500",
+   "note": "500 gold ryo donated by Umezu Seibei (101 Zen Stories #53)"
+  },
+  {
+   "expr": "3",
+   "expect": "3",
+   "note": "3 gold ryo sufficed for a whole year in the tale"
+  },
+  {
+   "expr": "53",
+   "expect": "53",
+   "note": "'The Giver Should Be Thankful' is story 53 in 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-31T14:00:00+05:30",
+  "instagram_caption": "A wealthy merchant brought 500 gold coins to Zen master Seisetsu, when just 3 coins could last someone a whole year. Seisetsu accepted the sack without a big display of gratitude. Offended, the merchant asked if he wasn't going to thank him. Seisetsu answered calmly: \"The giver should be thankful.\" ✨\n\nThis is \"The Giver Should Be Thankful\" (story 53 from 101 Zen Stories).\n\nWhenever we quietly keep score after being kind, a free gift turns into an invisible debt. Giving cleanly sets both people free.\n\nWhere have you been waiting for thanks instead of enjoying the freedom of giving?\n\n#thecosmicpause #zenstories #generosity #mindfulness #innerpeace",
+  "youtube_title": "The Giver Should Be Thankful: A Zen Story About Giving ✨",
+  "youtube_description": "A merchant donated 500 gold ryo to Zen master Seisetsu and waited impatiently to be thanked. When the merchant insisted he ought to be grateful, Seisetsu replied: \"Why should I? The giver should be thankful.\" Then the same lesson today: giving without quietly keeping score. A retelling of \"The Giver Should Be Thankful\" from 101 Zen Stories.\n\nSources:\n• \"The Giver Should Be Thankful\" (story 53), 101 Zen Stories\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #generosity #Shorts",
+  "youtube_tags": [
+   "the giver should be thankful",
+   "seisetsu",
+   "zen story",
+   "101 zen stories",
+   "generosity",
+   "letting go",
+   "the cosmic pause"
+  ]
+ }
+}
