@@ -1,0 +1,136 @@
+{
+ "id": "050_real_miracle",
+ "format": "story",
+ "lines": [
+  {
+   "say": "A boasting priest interrupted Zen master Bankei.",
+   "gap": 0.6
+  },
+  {
+   "say": "He bragged about a teacher who performed wonders.",
+   "gap": 0.7
+  },
+  {
+   "say": "Standing on one bank, he wrote across a wide river...",
+   "gap": 0.4
+  },
+  {
+   "say": "straight onto paper held on the far shore.",
+   "gap": 0.9
+  },
+  {
+   "say": "Can you do anything like that? he asked.",
+   "cap": "\"Can you do anything like that?\" he asked.",
+   "gap": 0.9
+  },
+  {
+   "say": "Bankei smiled and answered softly.",
+   "gap": 0.7
+  },
+  {
+   "say": "My miracle is simpler.",
+   "gap": 0.7
+  },
+  {
+   "say": "When I feel hungry, I eat.",
+   "gap": 0.6
+  },
+  {
+   "say": "When I feel thirsty, I drink.",
+   "gap": 1.4
+  },
+  {
+   "say": "Today, you wait for fireworks before life feels real.",
+   "gap": 0.6
+  },
+  {
+   "say": "Big sign. Next year. Someday.",
+   "gap": 0.9
+  },
+  {
+   "say": "Yet you step right past the warm cup in your hands.",
+   "gap": 0.9
+  },
+  {
+   "say": "Be here for one ordinary sip.",
+   "gap": 0.8
+  },
+  {
+   "say": "That is the real miracle.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 6,
+ "close": 12,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "real_miracle",
+   "trick": 2,
+   "eat": 6
+  },
+  {
+   "at": 9,
+   "kind": "today_labels",
+   "labels_line": 10,
+   "labels": [
+    {
+     "text": "Big sign",
+     "word": "sign"
+    },
+    {
+     "text": "Next year",
+     "word": "year"
+    },
+    {
+     "text": "Someday",
+     "word": "Someday"
+    }
+   ],
+   "remark": "Someday."
+  },
+  {
+   "at": 12,
+   "kind": "letgo",
+   "release": 13,
+   "labels": [
+    "Big sign",
+    "Next year",
+    "Someday"
+   ]
+  }
+ ],
+ "cover": {
+  "title": "The miracle is\nin the ordinary"
+ },
+ "sources": [
+  {
+   "claim": "'The Real Miracle', story 80 of 101 Zen Stories: a Shinshu priest boasted his founder could hold a brush on one bank of a river and write the holy name across the air onto paper on the far bank; Zen master Bankei replied: 'My miracle is that when I feel hungry I eat, and when I feel thirsty I drink.'",
+   "url": "https://ashidakim.com/zenkoans/80therealmiracle.html",
+   "fetched": "2026-12-24"
+  }
+ ],
+ "math": [
+  {
+   "expr": "80",
+   "expect": "80",
+   "note": "'The Real Miracle' is story 80 in 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2026-12-31T14:00:00+05:30",
+  "instagram_caption": "A boasting priest interrupted Zen master Bankei to brag that his teacher could stand on one bank of a river and paint calligraphy through the air onto paper held on the far shore. Bankei simply smiled: \"My miracle is that when I feel hungry, I eat, and when I feel thirsty, I drink.\" 🍵\n\nThis is \"The Real Miracle\" (story 80 from 101 Zen Stories).\n\nSo often we hold our breath waiting for a huge sign or a breakthrough year, while stepping straight past the quiet magic of the cup already in our hands.\n\nWhat ordinary moment today would feel like a miracle if you actually slowed down for it?\n\n#thecosmicpause #zenstories #mindfulness #presence #slowliving",
+  "youtube_title": "The Real Miracle: A Zen Story About Being Present 🍵",
+  "youtube_description": "When a rival priest boasted of miraculous tricks across a river, Zen master Bankei replied: \"My miracle is that when I feel hungry I eat, and when I feel thirsty I drink.\" Then the same lesson today: waiting for big signs while missing the quiet moment right in front of us. A retelling of \"The Real Miracle\" from 101 Zen Stories.\n\nSources:\n• \"The Real Miracle\" (story 80), 101 Zen Stories\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #mindfulness #Shorts",
+  "youtube_tags": [
+   "the real miracle",
+   "bankei",
+   "zen story",
+   "101 zen stories",
+   "presence",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
