@@ -42,3 +42,4 @@ Take the next open idea for the format, move it to Used with the date. Facts mus
 - 2026-12-24 · 049_useless_tree (story): The Useless Tree (Zhuangzi, ch. 4)
 - 2026-12-24 · 050_real_miracle (story): The Real Miracle (101 Zen Stories, #80)
 - 2026-12-24 · 051_giver_thankful (story): The Giver Should Be Thankful (101 Zen Stories, #53)
+- 2026-12-24 · 052_first_principle (story): The First Principle (101 Zen Stories, #19)

@@ -1,0 +1,146 @@
+{
+ "id": "052_first_principle",
+ "format": "story",
+ "lines": [
+  {
+   "say": "Master Kosen painted calligraphy for a temple gate.",
+   "gap": 0.6
+  },
+  {
+   "say": "Beside him stood a bold student who judged every stroke.",
+   "gap": 0.7
+  },
+  {
+   "say": "Not good, the student said. Worse than before.",
+   "cap": "\"Not good,\" the student said. \"Worse than before.\"",
+   "gap": 0.8
+  },
+  {
+   "say": "Kosen tried again and again, eighty four sheets in a row.",
+   "cap": "Kosen tried again and again, 84 sheets in a row.",
+   "gap": 0.9
+  },
+  {
+   "say": "Then the student stepped outside for a moment.",
+   "gap": 0.7
+  },
+  {
+   "say": "Free from the critic, Kosen painted in peace.",
+   "gap": 0.8
+  },
+  {
+   "say": "When the student came back and saw that eighty fifth sheet...",
+   "cap": "When the student came back and saw that 85th sheet...",
+   "gap": 0.5
+  },
+  {
+   "say": "he breathed, a masterpiece.",
+   "cap": "he breathed, \"A masterpiece.\"",
+   "gap": 1.4
+  },
+  {
+   "say": "Today, you sit down to create, speak, or start fresh.",
+   "gap": 0.6
+  },
+  {
+   "say": "Watching me. Good enough? What will they say?",
+   "gap": 0.9
+  },
+  {
+   "say": "Your truest work hides behind the urge to perform.",
+   "gap": 0.9
+  },
+  {
+   "say": "Wait until the room inside you goes quiet.",
+   "gap": 0.8
+  },
+  {
+   "say": "Make it without an audience.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 11,
+ "scenes": [
+  {
+   "at": 0,
+   "kind": "first_principle",
+   "pile": 2,
+   "free": 4,
+   "masterpiece": 7
+  },
+  {
+   "at": 8,
+   "kind": "today_labels",
+   "labels_line": 9,
+   "labels": [
+    {
+     "text": "Watching me",
+     "word": "Watching"
+    },
+    {
+     "text": "Good enough?",
+     "word": "enough"
+    },
+    {
+     "text": "What if?",
+     "word": "What"
+    }
+   ],
+   "remark": "Good enough?"
+  },
+  {
+   "at": 11,
+   "kind": "letgo",
+   "release": 12,
+   "labels": [
+    "Watching me",
+    "Good enough?",
+    "What if?"
+   ]
+  }
+ ],
+ "cover": {
+  "title": "Your best work needs\nno audience"
+ },
+ "sources": [
+  {
+   "claim": "'The First Principle', story 19 of 101 Zen Stories: Zen master Kosen brushed 84 drafts of 'The First Principle' for Obaku temple while an opinionated pupil criticized every sheet; once the pupil stepped outside and Kosen painted free from distraction, the pupil called it 'A masterpiece'",
+   "url": "https://ashidakim.com/zenkoans/19thefirstprinciple.html",
+   "fetched": "2026-12-24"
+  }
+ ],
+ "math": [
+  {
+   "expr": "84",
+   "expect": "84",
+   "note": "84 criticized drafts painted by Kosen before the student stepped out"
+  },
+  {
+   "expr": "84 + 1",
+   "expect": "85",
+   "note": "the 85th sheet, painted without distraction, was called a masterpiece"
+  },
+  {
+   "expr": "19",
+   "expect": "19",
+   "note": "'The First Principle' is story 19 in 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-01T14:00:00+05:30",
+  "instagram_caption": "Zen master Kosen painted 84 drafts for a temple gate while a sharp-eyed student rejected every single one. Then the student stepped outside. Free from trying to please anyone, Kosen lifted his brush and painted in quiet peace. The student walked back in and called sheet 85 \"a masterpiece.\" ✨\n\nThis is \"The First Principle\" (story 19 from 101 Zen Stories).\n\nSo much of our best work gets blocked only because we feel someone grading every move before it even finishes. Let the critic leave the room.\n\nWhat would you make or try today if nobody was grading it?\n\n#thecosmicpause #zenstories #creativity #perfectionism #mindfulness",
+  "youtube_title": "84 Drafts Failed Until Nobody Was Watching (Zen Story) ✨",
+  "youtube_description": "Calligrapher Kosen painted 84 sheets for Obaku temple while a blunt pupil rejected each one. Once the pupil stepped outside, Kosen painted freely without an audience, and that 85th sheet was hailed as a masterpiece. Then the same lesson today: creating without performing for the inner critic. A retelling of \"The First Principle\" from 101 Zen Stories.\n\nSources:\n• \"The First Principle\" (story 19), 101 Zen Stories\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #perfectionism #Shorts",
+  "youtube_tags": [
+   "the first principle",
+   "kosen zen",
+   "zen story",
+   "101 zen stories",
+   "perfectionism",
+   "creativity",
+   "the cosmic pause"
+  ]
+ }
+}
