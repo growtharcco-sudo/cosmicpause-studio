@@ -18,7 +18,7 @@ def text(ns): return (msg(ns, "UTF8String", res=C.c_char_p) or b"").decode() if 
 
 
 class Renderer:
-    def __init__(self, src, w, h, n_uniforms=128):
+    def __init__(self, src, w, h, n_uniforms=208):
         self.w, self.h = w, h; self.dev = _m.MTLCreateSystemDefaultDevice(); err = P()
         opt = msg(msg(_o.objc_getClass(b"MTLCompileOptions"), "alloc"), "init")
         lib = msg(self.dev, "newLibraryWithSource:options:error:", nsstr(src), opt, C.byref(err), types=[P, P, P])
