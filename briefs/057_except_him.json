@@ -1,0 +1,102 @@
+{
+ "id": "057_except_him",
+ "format": "story",
+ "film": "except_him",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A farmer asks a priest to pray for his wife, who has died.",
+   "gap": 0.5
+  },
+  {
+   "say": "The priest prays. This blessing is for every living being.",
+   "cap": "The priest prays. \"This blessing is for every living being.\"",
+   "gap": 0.6
+  },
+  {
+   "say": "Every living being? asks the farmer.",
+   "cap": "\"Every living being?\" asks the farmer.",
+   "gap": 0.35
+  },
+  {
+   "say": "Everyone, says the priest.",
+   "cap": "\"Everyone,\" says the priest.",
+   "gap": 0.6
+  },
+  {
+   "say": "That is a beautiful teaching.",
+   "cap": "\"That is a beautiful teaching.",
+   "gap": 0.4
+  },
+  {
+   "say": "But please, make one exception.",
+   "cap": "But please, make one exception.\"",
+   "gap": 0.5
+  },
+  {
+   "say": "My neighbor. He is so rude to me.",
+   "cap": "\"My neighbor. He is so rude to me.\"",
+   "gap": 1.6
+  },
+  {
+   "say": "We do this too. Love and light to everyone!",
+   "cap": "We do this too. \"Love and light to everyone!\"",
+   "gap": 0.5
+  },
+  {
+   "say": "Except him. Except her. And that one from work.",
+   "gap": 1.0
+  },
+  {
+   "say": "You don't have to like them.",
+   "gap": 0.5
+  },
+  {
+   "say": "But could you wish them one good day?",
+   "gap": 1.4
+  },
+  {
+   "say": "So, who is your one exception? No names.",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 11,
+ "scenes": [],
+ "cover": {
+  "title": "Except\nhim",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'Reciting Sutras', story 24 of the 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): a farmer asks a Tendai priest to recite sutras for his wife, who had died; the priest says all sentient beings will benefit, and that a Buddhist wishes blessings for every living being; the farmer calls it a fine teaching but asks for one exception, a neighbor who is rough and mean to him",
+   "url": "https://ashidakim.com/zenkoans/24recitingsutras.html",
+   "fetched": "2026-12-26"
+  }
+ ],
+ "math": [
+  {
+   "expr": "24",
+   "expect": "24",
+   "note": "'Reciting Sutras' is story 24 of the 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-04T14:00:00+05:30",
+  "instagram_caption": "\"Bless every living being,\" said the priest. The farmer loved it. He just had one small request. 🙏😅\n\nThis is \"Reciting Sutras\", an old Zen story. The farmer is funny because he is honest. Most of us have a list like his, even if it is very short.\n\nYou don't have to like them, trust them or call them. You can keep your distance and still quietly wish them one good day. Try it once and notice how it feels.\n\nNo names, but who is your one exception?\n\n#thecosmicpause #zenstories #claymation #kindness #selfawareness",
+  "youtube_title": "\"Bless Everyone. Except My Neighbor.\" 🙏😅",
+  "youtube_description": "A priest blesses every living being. A farmer loves the idea, but asks for just one exception. A clay style animated retelling of \"Reciting Sutras\", from the 101 Zen Stories, and a gentle thought for today about the people we quietly leave out.\n\nSources:\n• \"Reciting Sutras\", 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "reciting sutras",
+   "101 zen stories",
+   "funny zen story",
+   "kindness",
+   "clay animation",
+   "loving kindness",
+   "the cosmic pause"
+  ]
+ }
+}
