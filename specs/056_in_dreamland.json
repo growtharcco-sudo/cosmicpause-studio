@@ -1,0 +1,101 @@
+{
+ "id": "056_in_dreamland",
+ "format": "story",
+ "film": "dreamland",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "Every afternoon, the schoolmaster takes a nap.",
+   "gap": 0.5
+  },
+  {
+   "say": "The children ask him why.",
+   "gap": 0.4
+  },
+  {
+   "say": "I go to dreamland, to meet the old sages.",
+   "cap": "\"I go to dreamland, to meet the old sages.\"",
+   "gap": 0.8
+  },
+  {
+   "say": "Then one hot day, the children nap too.",
+   "gap": 0.6
+  },
+  {
+   "say": "The schoolmaster is not happy.",
+   "gap": 0.5
+  },
+  {
+   "say": "But we went to dreamland, to meet the old sages!",
+   "cap": "\"But we went to dreamland, to meet the old sages!\"",
+   "gap": 0.5
+  },
+  {
+   "say": "Really? And what did they tell you?",
+   "cap": "\"Really? And what did they tell you?\"",
+   "gap": 0.6
+  },
+  {
+   "say": "We asked if you come there every afternoon.",
+   "cap": "\"We asked if you come there every afternoon.\"",
+   "gap": 0.45
+  },
+  {
+   "say": "They said they have never seen you.",
+   "cap": "\"They said they have never seen you.\"",
+   "gap": 1.7
+  },
+  {
+   "say": "Put that phone away, we tell them. From behind our own phone.",
+   "cap": "\"Put that phone away,\" we tell them. From behind our own phone.",
+   "gap": 0.7
+  },
+  {
+   "say": "Children hear our words. But they copy us.",
+   "gap": 1.0
+  },
+  {
+   "say": "What would a child learn from watching you today?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 9,
+ "close": 11,
+ "scenes": [],
+ "cover": {
+  "title": "Dream\nland",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'In Dreamland', story 40 of the 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): a schoolmaster naps every afternoon and tells the children he goes to dreamland to meet the old sages; on a hot day some children nap too and are scolded; they say they also went to dreamland to meet the sages; asked for the message, one replies that they asked the sages if the schoolmaster came there every afternoon, and the sages said they had never seen any such fellow",
+   "url": "https://ashidakim.com/zenkoans/40indreamland.html",
+   "fetched": "2026-12-26"
+  }
+ ],
+ "math": [
+  {
+   "expr": "40",
+   "expect": "40",
+   "note": "'In Dreamland' is story 40 of the 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-03T14:00:00+05:30",
+  "instagram_caption": "The teacher said he naps to meet the old sages. So the children went to check. 😴😂\n\nThis is \"In Dreamland\", an old story told by a disciple of the Zen teacher Soyen Shaku. The children did not argue. They just did what he did.\n\nIt happens at home too. We say one thing, our hands do another, and small eyes notice. No guilt here. Just one thing worth doing in front of them today.\n\nWhat would a child learn from watching you today?\n\n#thecosmicpause #zenstories #claymation #parenting #selfawareness",
+  "youtube_title": "The Children Caught Their Teacher's Little Lie 😴😂",
+  "youtube_description": "A schoolmaster naps every afternoon and says he is meeting the old sages in dreamland. Then the children take a nap too. A clay style animated retelling of \"In Dreamland\", from the 101 Zen Stories, and a gentle thought for today: children hear our words, but they copy us.\n\nSources:\n• \"In Dreamland\", 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "in dreamland",
+   "soyen shaku",
+   "101 zen stories",
+   "funny zen story",
+   "clay animation",
+   "parenting",
+   "the cosmic pause"
+  ]
+ }
+}
