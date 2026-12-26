@@ -1,0 +1,100 @@
+{
+ "id": "054_nothing_exists",
+ "format": "story",
+ "film": "nothing",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "Nothing exists, says the student.",
+   "cap": "\"Nothing exists,\" says the student.",
+   "gap": 0.45
+  },
+  {
+   "say": "No mind. No Buddha. Nothing to give, and nothing to receive.",
+   "cap": "\"No mind. No Buddha. Nothing to give, and nothing to receive.\"",
+   "gap": 0.6
+  },
+  {
+   "say": "The teacher sits quietly with his pipe. He says nothing.",
+   "gap": 0.7
+  },
+  {
+   "say": "And then... bonk!",
+   "gap": 1.1
+  },
+  {
+   "say": "Now the student is furious.",
+   "gap": 0.8
+  },
+  {
+   "say": "So the teacher asks. If nothing exists,",
+   "cap": "So the teacher asks: \"If nothing exists,",
+   "gap": 0.35
+  },
+  {
+   "say": "where did this anger come from?",
+   "cap": "where did this anger come from?\"",
+   "gap": 1.3
+  },
+  {
+   "say": "Today, it sounds like this. Nothing bothers me anymore.",
+   "cap": "Today, it sounds like this: \"Nothing bothers me anymore.\"",
+   "gap": 0.6
+  },
+  {
+   "say": "Until somebody reads your message, and does not reply.",
+   "gap": 1.1
+  },
+  {
+   "say": "That anger does not mean you failed.",
+   "gap": 0.5
+  },
+  {
+   "say": "It just shows you where to look.",
+   "gap": 0.9
+  },
+  {
+   "say": "So, what still gets to you?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 11,
+ "scenes": [],
+ "cover": {
+  "title": "Nothing\nexists?",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'Nothing Exists', story 82 of the 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): Yamaoka Tesshu, a young student of Zen, tells the master Dokuon that mind, Buddha and sentient beings do not exist, that there is no giving and nothing to be received; Dokuon, smoking quietly, says nothing, then suddenly whacks him with his bamboo pipe; the youth becomes quite angry; Dokuon asks 'If nothing exists, where did this anger come from?'",
+   "url": "https://ashidakim.com/zenkoans/82nothingexists.html",
+   "fetched": "2026-12-26"
+  }
+ ],
+ "math": [
+  {
+   "expr": "82",
+   "expect": "82",
+   "note": "'Nothing Exists' is story 82 of the 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-01T14:00:00+05:30",
+  "instagram_caption": "\"Nothing exists,\" said the student. The teacher had one very short reply. 🎋😅\n\nThis is \"Nothing Exists\", an old Zen story about the young Yamaoka Tesshu and the master Dokuon. The words were beautiful. Then came one small bonk, and out came the anger.\n\nWe all do this. We feel calm, until one message goes unanswered. That doesn't mean the calm was fake, or that you failed. It just shows you the next place to look, kindly.\n\nWhat still gets to you?\n\n#thecosmicpause #zenstories #claymation #anger #selfawareness",
+  "youtube_title": "He Said \"Nothing Exists\". Then His Teacher Went Bonk 😅",
+  "youtube_description": "A young student announces that nothing exists. His teacher answers with a bamboo pipe. A clay style animated retelling of \"Nothing Exists\", from the 101 Zen Stories, and a gentle thought for today: anger does not mean you failed, it just shows you where to look.\n\nSources:\n• \"Nothing Exists\", 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "nothing exists",
+   "yamaoka tesshu",
+   "101 zen stories",
+   "zen koan",
+   "clay animation",
+   "anger",
+   "the cosmic pause"
+  ]
+ }
+}
