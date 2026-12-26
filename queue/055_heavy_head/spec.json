@@ -1,0 +1,107 @@
+{
+ "id": "055_heavy_head",
+ "format": "story",
+ "film": "stone",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "Four monks are arguing about the mind.",
+   "gap": 0.55
+  },
+  {
+   "say": "So the old teacher points at a big stone.",
+   "gap": 0.4
+  },
+  {
+   "say": "Is that stone inside your mind, or outside?",
+   "cap": "\"Is that stone inside your mind, or outside?\"",
+   "gap": 0.7
+  },
+  {
+   "say": "One monk is very sure.",
+   "gap": 0.3
+  },
+  {
+   "say": "Everything is mind. So the stone is inside my mind.",
+   "cap": "\"Everything is mind. So the stone is inside my mind.\"",
+   "gap": 0.8
+  },
+  {
+   "say": "The teacher looks at him.",
+   "gap": 0.4
+  },
+  {
+   "say": "Then your head must feel very heavy.",
+   "cap": "\"Then your head must feel very heavy.\"",
+   "gap": 1.6
+  },
+  {
+   "say": "We do this too.",
+   "gap": 0.5
+  },
+  {
+   "say": "One rude comment. Last Tuesday.",
+   "gap": 0.5
+  },
+  {
+   "say": "And we are still carrying it around.",
+   "gap": 0.9
+  },
+  {
+   "say": "You don't have to win against the stone.",
+   "gap": 0.4
+  },
+  {
+   "say": "Just put it down.",
+   "gap": 1.5
+  },
+  {
+   "say": "What are you still carrying in your head?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 12,
+ "scenes": [],
+ "cover": {
+  "title": "Heavy\nhead?",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'The Stone Mind', story 76 of the 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): four traveling monks stop at the temple of the Chinese Zen teacher Hogen and argue about subjectivity and objectivity; Hogen asks whether a big stone is inside or outside their mind; one monk replies that everything is an objectification of mind, so the stone is inside his mind; Hogen observes that his head must feel very heavy if he is carrying around a stone like that in his mind",
+   "url": "https://ashidakim.com/zenkoans/76thestonemind.html",
+   "fetched": "2026-12-26"
+  }
+ ],
+ "math": [
+  {
+   "expr": "76",
+   "expect": "76",
+   "note": "'The Stone Mind' is story 76 of the 101 Zen Stories"
+  },
+  {
+   "expr": "4",
+   "expect": "4",
+   "note": "four traveling monks"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-02T14:00:00+05:30",
+  "instagram_caption": "\"The stone is inside my mind,\" said the monk. The teacher looked at him, a little worried. 🪨😅\n\nThis is \"The Stone Mind\", an old Zen story about the teacher Hogen and four traveling monks. It is a joke about clever answers, and we took one more small thought from it.\n\nSome things ended days ago, and we still carry them everywhere. You don't have to solve them all tonight. You can set one down, even for a minute.\n\nWhat are you still carrying in your head?\n\n#thecosmicpause #zenstories #claymation #overthinking #lettinggo",
+  "youtube_title": "\"The Stone Is Inside My Mind.\" The Teacher's Reply 😅🪨",
+  "youtube_description": "Four monks argue about the mind, and an old teacher points at a very big stone. A clay style animated retelling of \"The Stone Mind\", from the 101 Zen Stories, and a gentle thought for today about the things we keep carrying around in our heads.\n\nSources:\n• \"The Stone Mind\", 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "the stone mind",
+   "hogen",
+   "101 zen stories",
+   "zen koan",
+   "clay animation",
+   "overthinking",
+   "the cosmic pause"
+  ]
+ }
+}
