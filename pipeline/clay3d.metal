@@ -31,6 +31,10 @@ using namespace metal;
 #define LAMPP float3(u[35],u[36],u[37])
 #define AUX  u[38]                // hut: door and chest open 0..1 / street: cloud slides away
 #define FOUR u[201]               // hut: four puppets and a low step for the back row (2: only the lamp's paper dims with LAMP)
+#define PIPE u[202]               // bamboo pipe in the right hand: 1 puppet a, 2 puppet b; PIPED = its direction in the upper body's frame
+#define PIPED float3(u[203],u[204],u[205])
+#define BUMP u[206]               // a bump on the head of puppet a, 0..1
+#define STARS u[207]              // little stars circling over puppet a's head, 0..1
 #define CLOTH u[39]               // folded robe: 1 in puppet a's hands, 2 in puppet b's; street: 3 = box on the lap
 #define MOONC (SCN==4?float3(.55,3.55,-4.7):float3(.0,5.0,-4.7))
 #define PU 40                     // puppets start here, 36 floats each
@@ -134,7 +138,7 @@ static H puppet(float3 p,int i,UP u){
     float r=ty==2?.115:(ty==7?.15:.125); if(ty==5||ty==6){ float sk=smin(cap(t,S,E,.085,.070),cap(t,E,Hh,.070,.052),.05); add(h,sk,1,t+float3(3*sd,0,0)); add(h,cap(t,S,mix(S,E,.42),.135,.125),4,t); add(h,smin(cap(t,mix(E,Hh,.7),Hh,.056,.052),handSD(t,Hh,w,-sd,c[32+k]),.03),1,(t-Hh)+float3(3*sd,1,0)); continue; } float3 cu=mix(E,Hh,.70); float a=smin(cap(t,S,E,r+.02,r),cap(t,E,cu,r,ty==2?.105:.165),.06); if(ty<2||ty>11) a=smax(a,-cap(t,cu,Hh+w*.4,.125,.2),.02); add(h,a,4,t); if(ty==2) add(h,smax(cap(t,E,Hh,.125,.125),abs(dot(t-cu,w))-.045,.02),5,t);
     add(h,smin(cap(t,cu,Hh,.062,.055),handSD(t,Hh,w,-sd,c[32+k]),.03),1,(t-Hh)+float3(3*sd,1,0)); }
   // head
-  float3 hp=t-float3(0,.72,.02); hp.xz=rot(hp.xz,c[6]); hp.yz=rot(hp.yz,-c[7]); hp.xy=rot(hp.xy,c[8]); hp-=float3(0,.44,.03); float hb=length(hp-float3(0,-.05,0))-.95; if(hb<.1){ float3 hs=ty==13?float3(.88,1.13,.96):(ty==14?float3(1.12,.94,1.03):(ty==15?float3(.93,.91,.93):float3(1.))); H g=headSD(hp/hs,ty,c); g.d*=min(hs.x,min(hs.y,hs.z)); h=mn(h,g); } else h.d=min(h.d,hb);
+  float3 hp=t-float3(0,.72,.02); hp.xz=rot(hp.xz,c[6]); hp.yz=rot(hp.yz,-c[7]); hp.xy=rot(hp.xy,c[8]); hp-=float3(0,.44,.03); float hb=length(hp-float3(0,-.05,0))-.95; if(hb<.1){ float3 hs=ty==13?float3(.88,1.13,.96):(ty==14?float3(1.12,.94,1.03):(ty==15?float3(.93,.91,.93):float3(1.))); H g=headSD(hp/hs,ty,c); if(i==0&&BUMP>.01){ float3 k=hp/hs-float3(-.20,.455,.10); k.xy=rot(k.xy,-.42); add(g,smin(length(k-float3(0,.045*BUMP,0))-.135*BUMP,g.d+.012,.09),16,hp); } g.d*=min(hs.x,min(hs.y,hs.z)); h=mn(h,g); } else h.d=min(h.d,hb);
   // lower body
   if(ty==0||ty>11){ float lp=smin(el(l-float3(0,.0,.10),float3(.66,.22,.50)),smin(el(l-float3(.40,-.03,.22),float3(.30,.17,.24)),el(l-float3(-.40,-.03,.22),float3(.30,.17,.24)),.08),.10); add(h,lp,7,l); add(h,cyl(l-float3(0,-.20,.06),ty>11?.70:.80,.10,.09),12,l); }
   else if(ty==1){ float3 a=float3(abs(l.x),l.yz); float hk=smin(cap(a,float3(.10,-.02,0),float3(.25,-.44,.01),.26,.285),1e4,.01); hk=smax(hk,-(l.y+.54),.03); hk+=.012*cos(atan2(a.x-.2,l.z)*11.); add(h,hk*.9,7,l); add(h,el(a-float3(.24,-.575,.13),float3(.12,.055,.21)),1,l+float3(6,0,0)); add(h,rbox(a-float3(.24,-.625,.12),float3(.135,.028,.24),.025),11,l); add(h,cap(a,float3(.24,-.52,.22),float3(.14,-.58,.10),.022,.022),11,l);
@@ -150,6 +154,7 @@ static H puppet(float3 p,int i,UP u){
   h.m+=ID; return h; }
 
 static float flame(float3 p,float hh,float s,UP u){ if(hh<.02) return length(p)+.2; float y=clamp(p.y/hh,0.,1.); float2 o=float2(sin(y*4.2+s*6.+TIME*7.),cos(y*3.1+s*9.+TIME*6.))*.085*y*hh; float r=hh*.23*pow(max(1-y,0.),.75)*(1.+.7*sin(min(y*3.4,3.14)))*.8+.006; float d=length(float3(p.x-o.x,max(p.y-hh,0.)+min(p.y,0.),p.z-o.y))-r; return d*.62; }
+static float star(float3 q,float r,float hz){ float2 p=q.xy; const float2 k1=float2(.809017,-.587785),k2=float2(-k1.x,k1.y); p.x=abs(p.x); p-=2.*max(dot(k1,p),0.)*k1; p-=2.*max(dot(k2,p),0.)*k2; p.x=abs(p.x); p.y-=r; float2 ba=.5*float2(-k1.y,k1.x)-float2(0,1); float h=clamp(dot(p,ba)/dot(ba,ba),0.,r); float d=length(p-ba*h)*sign(p.y*ba.x-p.x*ba.y); float2 w=float2(d,abs(q.z)-hz); return min(max(w.x,w.y),0.)+length(max(w,0.))-.022; }   // rounded clay star
 static float petals(float3 q,float s,float n){ float a=atan2(q.z,q.x),k=6.28318/n; a=fmod(a+20*k+k*.5,k)-k*.5; float r=length(q.xz); float3 e=float3(cos(a)*r-.105*s,q.y-.018*s-.45*(r*r)/max(s,.1),sin(a)*r); return el(e,float3(.085,.024,.052)*s); }
 
 // 100 floor 101 wall 102 wood 103 lantern 104 flame 105 petal 106 stem 107 centre 108 cloud 110 steam 111 sofa 112 cushion 113 sky 114 leaf 115 pot 116 phone 117 screen 118 bubble 119 red bubble 120 send 121 arrow 122 nail 123 skin 124 rug 125 frame 126 sweater 127 blue petal
@@ -280,6 +285,9 @@ static H sets(float3 p,UP u){
 
   if(PHONE>.5&&PHONE<1.5){ UP c=u+PU; float3 t=p-F3(0); t.xz=rot(t.xz,c[3]); t.yz=rot(t.yz,-c[4]); t-=(F3(23)+F3(29))*.5+float3(0,.10,.10); t.yz=rot(t.yz,.45); add(h,rbox(t,float3(.125,.235,.026),.024),116,t); add(h,rbox(t+float3(0,0,.016),float3(.108,.215,.016),.012),117,t); }
   if(CLOTH>.5&&CLOTH<2.5){ UP c=u+PU+(CLOTH>1.5?36:0); float3 t=p-F3(0); t.xz=rot(t.xz,c[3]); t.yz=rot(t.yz,-c[4]); t.xy=rot(t.xy,c[5]); t-=(F3(23)+F3(29))*.5+float3(0,.07,.05); add(h,smin(rbox(t,float3(.25,.055,.17),.05),rbox(t-float3(.01,.095,.0),float3(.225,.05,.155),.048),.02),149,t); add(h,rbox(t-float3(0,.05,.0),float3(.045,.118,.18),.03),150,t); }
+  if(PIPE>.5){ UP c=u+PU+(PIPE>1.5?36:0); float3 t=p-F3(0); t.xz=rot(t.xz,c[3]); t.yz=rot(t.yz,-c[4]); t.xy=rot(t.xy,c[5]); float3 w=normalize(PIPED),a=F3(29)-w*.17,b=F3(29)+w*.83; float bd=cap(t,a,b,.16,.16); if(bd>.15) h.d=min(h.d,bd); else { float z=dot(t-a,w); float3 n=normalize(cross(cross(w,float3(0,1,.35)),w));
+    add(h,(cap(t,a+w*.10,b-w*.08,.040,.040)-.012*smoothstep(.035,.0,abs(fract(z/.19)-.5)*.19))*.9,193,float3(z,t.y,t.z)); add(h,cap(t,a,a+w*.10,.022,.036),13,t); add(h,cap(t,b-w*.09,b,.044,.040),13,t); add(h,cap(t,b,b+n*.075,.045,.066),13,t); } }
+  if(STARS>.01){ UP c=u+PU; float3 o=p-F3(0)-float3(0,1.86,.05); if(length(o)>.95) h.d=min(h.d,length(o)-.80); else for(int i=0;i<4;i++){ float an=TIME*4.6+i*1.5708; float3 q=o-float3(.56*cos(an),.05*sin(an*2.),.50*sin(an)); q.xy=rot(q.xy,TIME*3.+i); float s=.125*STARS+.001; add(h,star(q,s,.035*STARS)*.8,13,q); } }
   if(SCN==3&&FOUR>.5&&FOUR<1.5) add(h,rbox(p-float3(0,.44,-1.05),float3(1.75,.44,.72),.05),147,p-float3(0,.44,-1.05));
   if(SCN==3&&LAMP>.01){ float3 q=p-LAMPP; if(length(q)<.6){ add(h,(el(q,float3(.17,.20,.17))+.006*cos(q.y*70.))*.85,103,q); add(h,min(cyl(q-float3(0,.20,0),.08,.022,.012),cyl(q+float3(0,.20,0),.08,.022,.012)),102,q); add(h,cap(q,float3(0,.2,0),float3(0,.40,0),.010,.010),102,q); } else h.d=min(h.d,max(length(q)-.42,.1)); }
   if(STEAM>.01&&SCN<2){ UP c=u+PU; float3 b=F3(0)+float3(0,1.22,0); for(int s=-1;s<=1;s+=2) for(int i=0;i<4;i++){ float f=fract(STEAM*1.6+i*.25); float3 o=b+float3(0,.02,0); float2 dx=float2(.50+.55*f,0); dx=float2(cos(-c[3])*dx.x,-sin(-c[3])*dx.x*-1.); o+=float3(dx.x*s,.05+.42*f*f+.03*i,dx.y*s*-1.); add(h,length(p-o)-(.045+.10*f)*smoothstep(1.,.7,f)*smoothstep(0.,.1,f),110,p-o); } }
@@ -293,7 +301,7 @@ static Mat mat(H h,float3 p,UP u){
   Mat m; m.a=.5; m.ro=.55; m.sss=.25; m.sp=.55; m.bump=1.; m.e=0; float id=h.m; float3 q=h.q;
   if(id<90||id>230){ int i=id>230?int((id-160)/40+.01):(id>40?1:0); UP c=u+PU+36*i; int ty=int(c[35]); int k=int(id-(i<2?40*i:160+40*i)+.5); float fl=c[34];
     if(ty>2){ float3 sk=ty==3?float3(.50,.21,.10):(ty==7?float3(.55,.25,.13):float3(.62,.28,.14)); bool und=ty==5||ty==6;
-      if(k==1&&ty<12){ m.a=sk; if(ty==3) m.a=mix(m.a,float3(.26,.15,.12),.55*smoothstep(.10,-.16,q.y+.10*abs(q.x))*step(abs(q.x),1.)*step(-.60,q.y)); if(ty>3&&abs(q.x)<1.) m.a=mix(m.a,float3(.80,.20,.13),.55*smoothstep(.17,.04,length(float3(abs(q.x),q.yz)-float3(.28,-.17,.36)))); m.sss=.55; m.sp=.6; return m; }
+      if(k==1&&ty<12){ m.a=sk; if(ty==3) m.a=mix(m.a,float3(.26,.15,.12),.55*smoothstep(.10,-.16,q.y+.10*abs(q.x))*step(abs(q.x),1.)*step(-.60,q.y)); if(ty>3&&abs(q.x)<1.) m.a=mix(m.a,float3(.80,.20,.13),.55*smoothstep(.17,.04,length(float3(abs(q.x),q.yz)-float3(.28,-.17,.36)))); if(ty==7) m.a=mix(m.a,float3(.78,.045,.025),(abs(q.x)>1.6?0.:1.)*fl*.75); m.sss=.55; m.sp=.6; return m; }
       if(ty>11){ int j=ty-12; float3 v=float3(-1.);   // 12 round (saffron), 13 thin (teal), 14 wide (red), 15 small (blue)
         if(k==1) v=mix(j==0?float3(.66,.31,.16):(j==1?float3(.60,.30,.17):(j==2?float3(.50,.20,.095):float3(.68,.34,.19))),float3(.78,.045,.025),(abs(q.x)>1.6?0.:1.)*fl*.8);
         else if(k==3) v=j==1?float3(.10,.085,.08):float3(.030,.022,.020); else if(k==4||k==7){ v=j==0?float3(.86,.44,.03):(j==1?float3(.02,.33,.31):(j==2?float3(.60,.050,.040):float3(.085,.16,.50))); if(k==7) v*=.82; } else if(k==5) v=float3(.84,.76,.58); else if(k==6) v=j==0?float3(.50,.09,.04):(j==1?float3(.80,.42,.05):(j==2?float3(.10,.07,.09):float3(.85,.50,.10))); else if(k==12) v=float3(.40,.24,.12);
@@ -365,6 +373,7 @@ static Mat mat(H h,float3 p,UP u){
   else if(k==143){ m.a=mix(float3(.30,.16,.075),float3(.38,.21,.10),step(.5,fract(p.x*1.15)))*(.75+.4*n3(p*float3(34,1,3))); m.a*=mix(.35,1.,smoothstep(.0,.03,.5-abs(fract(p.x*1.15*1.)-.5)+.0)); m.ro=.65; } else if(k==144){ m.a=float3(.52,.30,.13)*(.85+.3*n3(p*2.1)); m.bump=1.3; m.ro=.9; }
   else if(k==145){ float3 s=mix(float3(.10,.14,.36),float3(.03,.05,.17),clamp(q.y*.6+.5,0.,1.)); float2 g=floor(p.xy/.27); if(h21(g+1.7)>.62) s+=float3(1.,.92,.7)*smoothstep(.035,.018,length(p.xy-(g+.5+.5*(float2(h21(g),h21(g+5.))-.5))*.27)); m.a=0; m.e=s; } else if(k==146){ m.a=float3(.72,.66,.52); m.e=float3(.10,.13,.22)*.5; m.ro=.9; }
   else if(k==147){ m.a=float3(.27,.095,.035)*(.7+.6*n3(q*float3(5,40,40))); m.ro=.45; } else if(k==148){ m.a=float3(.78,.70,.52); } else if(k==149){ m.a=mix(float3(.30,.29,.10),float3(.46,.27,.10),step(.6,n2(floor(q.xz*7.)*3.1))); m.ro=.8; } else if(k==150) m.a=float3(.52,.36,.15);
+  else if(k==193){ m.a=float3(.66,.47,.13)*(.8+.4*n3(q*float3(4,40,40))); m.a*=mix(.55,1.,smoothstep(.0,.03,abs(fract(q.x/.19)-.5)*.19)); m.ro=.4; }
   return m; }
 
 // one copy of the scene code for every ray: the puppets are drawn in one loop, which keeps the compile short

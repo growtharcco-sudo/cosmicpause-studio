@@ -36,9 +36,11 @@ TIGER = dict(pos=(0, -99, 0), yaw=0, pitch=0, mouth=0, stride=0, gx=0, gy=0, lid
 def rot(x, y, a): return math.cos(a) * x - math.sin(a) * y, math.sin(a) * x + math.cos(a) * y
 def world(d, v):                                         # a point of the upper body of pose d, in world space
     x, y, z = v; x, y = rot(x, y, -d["roll"]); y, z = rot(y, z, d["lean"]); x, z = rot(x, z, -d["yaw"]); return tuple(p + q for p, q in zip(d["pos"], (x, y, z)))
+def local(d, p):                                         # the inverse of world()
+    x, y, z = (q - o for q, o in zip(p, d["pos"])); x, z = rot(x, z, d["yaw"]); y, z = rot(y, z, -d["lean"]); x, y = rot(x, y, d["roll"]); return x, y, z
 def props(berry=(0, 0, 0), bs=0, grip=(0, 0, 0), chew=0, ta=None, tb=None, mice=0, plant=1, clock=0):
     return dict(berry=berry, bs=bs, grip=grip, chew=chew, **{"a_" + k: v for k, v in {**TIGER, **(ta or {})}.items()}, **{"b_" + k: v for k, v in {**TIGER, **(tb or {})}.items()}, mice=mice, plant=plant, clock=clock, z1=0, z2=0, ty=-1)
 
 # sets 8 (village) and 9 (street by day), and the hut (3): up to four puppets (hut: four=1, with a low step at the back), a baby, a bowl and speech bubbles. Types 12 to 15 are seated monks: round, thin, wide, small
-def crew(scene, a=None, b=None, c=None, d=None, baby=(0, 0, 0), size=0, byaw=0, broll=0, cry=0, sleep=0, bowl=(0, 0, 0), bowls=0, bub5=(0, 0, 0, 0, 0), four=0):
-    return uniforms(scene, a, b) + flat(c or PUP) + flat(d or PUP) + flat(dict(baby=baby, size=size, byaw=byaw, broll=broll, cry=cry, sleep=sleep, bowl=bowl, bowls=bowls, bub5=bub5, four=four))
+def crew(scene, a=None, b=None, c=None, d=None, baby=(0, 0, 0), size=0, byaw=0, broll=0, cry=0, sleep=0, bowl=(0, 0, 0), bowls=0, bub5=(0, 0, 0, 0, 0), four=0, pipe=(0, 0, 1, 0), bump=0, stars=0):
+    return uniforms(scene, a, b) + flat(c or PUP) + flat(d or PUP) + flat(dict(baby=baby, size=size, byaw=byaw, broll=broll, cry=cry, sleep=sleep, bowl=bowl, bowls=bowls, bub5=bub5, four=four, pipe=pipe, bump=bump, stars=stars))   # pipe: (1 puppet a / 2 puppet b, direction in the upper body's frame)
