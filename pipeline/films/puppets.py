@@ -39,6 +39,6 @@ def world(d, v):                                         # a point of the upper 
 def props(berry=(0, 0, 0), bs=0, grip=(0, 0, 0), chew=0, ta=None, tb=None, mice=0, plant=1, clock=0):
     return dict(berry=berry, bs=bs, grip=grip, chew=chew, **{"a_" + k: v for k, v in {**TIGER, **(ta or {})}.items()}, **{"b_" + k: v for k, v in {**TIGER, **(tb or {})}.items()}, mice=mice, plant=plant, clock=clock, z1=0, z2=0, ty=-1)
 
-# sets 8 (village) and 9 (street by day), and the hut (3): up to four puppets, a baby, a bowl and speech bubbles
-def crew(scene, a=None, b=None, c=None, d=None, baby=(0, 0, 0), size=0, byaw=0, broll=0, cry=0, sleep=0, bowl=(0, 0, 0), bowls=0, bub5=(0, 0, 0, 0, 0)):
-    return uniforms(scene, a, b) + flat(c or PUP) + flat(d or PUP) + flat(dict(baby=baby, size=size, byaw=byaw, broll=broll, cry=cry, sleep=sleep, bowl=bowl, bowls=bowls, bub5=bub5))
+# sets 8 (village) and 9 (street by day), and the hut (3): up to four puppets (hut: four=1, with a low step at the back), a baby, a bowl and speech bubbles. Types 12 to 15 are seated monks: round, thin, wide, small
+def crew(scene, a=None, b=None, c=None, d=None, baby=(0, 0, 0), size=0, byaw=0, broll=0, cry=0, sleep=0, bowl=(0, 0, 0), bowls=0, bub5=(0, 0, 0, 0, 0), four=0):
+    return uniforms(scene, a, b) + flat(c or PUP) + flat(d or PUP) + flat(dict(baby=baby, size=size, byaw=byaw, broll=broll, cry=cry, sleep=sleep, bowl=bowl, bowls=bowls, bub5=bub5, four=four))
