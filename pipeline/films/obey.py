@@ -28,7 +28,7 @@ A1 = dict(LAP, ty=12, pos=(-.98, .30, -1.05), yaw=.2, lid=.2, low=.2, smile=.2, 
 ME = dict(ty=7, pos=(0, .62, -.42), lid=.3, low=.3, mw=.15, smile=.3, brow=.2)
 LEFT, RIGHT = (W(3, "left") - .05, 1.05), (W(4, "right") + .10, 1.25)
 def walk(t):                                                                               # the visitor's path: enters, steps up, left, right
-    x, st = 0, 0
+    x, st = 2.05, 0
     for (at, du), x0, x1 in (((.15, W(0, "teacher") - .05), 2.05, 1.10), ((T["step"] + .1, .65), 1.45, .92), (LEFT, .92, -.98), (RIGHT, -.98, .98)):
         if t >= at: k = ease((t - at) / du); x = mix(x0, x1, k); st = (0 < (t - at) / du < 1) * (x1 - x0) / abs(x1 - x0) * (1 if abs(x1 - x0) > .3 else .5)
     return x, st
