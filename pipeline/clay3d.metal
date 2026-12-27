@@ -43,6 +43,8 @@ using namespace metal;
 #define PHONEB u[221]             // puppet b holds a phone too
 #define HEART(i) (222+4*(i))        // five clay hearts: xyz, size
 #define TMP(i) u[242+(i)]          // the little temper creature: feet xyz, size, yaw, gaze x, mood (1 furious, -1 meek), arms (0 down, 1 up)
+#define PHOFF float3(u[250],u[251],u[252])   // moves the phone that lies on the sofa
+#define DING u[253]               // that phone rings: lit screen and small yellow rays
 #define CLOTH u[39]               // folded robe: 1 in puppet a's hands, 2 in puppet b's; street: 3 = box on the lap
 #define MOONC (SCN==4?float3(.55,3.55,-4.7):float3(.0,5.0,-4.7))
 #define PU 40                     // puppets start here, 36 floats each
@@ -107,7 +109,7 @@ static H headSD(float3 q,int ty,UP c){   // q: head frame, face looks to +z
   if(ty==1){ // topknot, side hair, moustache
     float hr=el(q-float3(0,.09,-.035),float3(.458,.515,.452)); float cutp=max(q.z-.12+.55*max(q.y-.25,0.),-(q.y-.02+.25*q.z)); hr=smax(hr,cutp,.03); float crown=el(q-float3(0,.09,0),float3(.36,.8,.40)); hr=smax(hr,-(max(crown,-(q.y-.33))),.03); add(h,hr,3,q);
     float tk=smin(cap(q,float3(0,.55,-.20),float3(0,.70,-.12),.065,.055),cap(q,float3(0,.70,-.12),float3(0,.66,.10),.075,.055),.03); add(h,tk,3,q); add(h,cyl((q-float3(0,.63,-.165)),.078,.022,.012),5,q);
-    float tw=c[18]; float ms=smin(cap(a,float3(.015,-.215,.50),float3(.15,-.235,.45),.036,.036),cap(a,float3(.15,-.235,.45),float3(.27,-.31+.17*tw,.37),.034,.010),.03); add(h,ms,3,q); add(h,cap(q,float3(0,-.50,.35),float3(0,-.60,.38),.05,.018),3,q); }
+    float tw=max(c[18],-1.); float ms=smin(cap(a,float3(.015,-.215,.50),float3(.15,-.235,.45),.036,.036),cap(a,float3(.15,-.235,.45),float3(.27,-.31+.17*tw,.37),.034,.010),.03); add(h,ms,3,q); add(h,cap(q,float3(0,-.50,.35),float3(0,-.60,.38),.05,.018),3,q); }
   if(ty==3){ // dotted scarf tied under the chin
     float cl=smin(el(q-float3(0,.09,-.02),float3(.515,.555,.50)),el(q-float3(0,-.22,.0),float3(.475,.37,.44)),.2); float op2=el(q-float3(0,-.03,.50),float3(.395,.475,.46)); cl=smax(cl,-op2,.05); cl=max(cl,-(d+.03)); add(h,cl,18,q); add(h,smin(length(q-float3(0,-.565,.30))-.062,smin(cap(q,float3(0,-.565,.31),float3(.17,-.66,.33),.035,.060),cap(q,float3(0,-.565,.31),float3(-.17,-.64,.33),.035,.060),.03),.03),18,q); }
   if(ty==8){ // straw hat on short hair
@@ -148,7 +150,7 @@ static H puppet(float3 p,int i,UP u){
   // head
   float3 hp=t-float3(0,.72,.02); hp.xz=rot(hp.xz,c[6]); hp.yz=rot(hp.yz,-c[7]); hp.xy=rot(hp.xy,c[8]); hp-=float3(0,.44,.03); float hb=length(hp-float3(0,-.05,0))-.95; if(hb<.1){ float3 hs=ty==13?float3(.88,1.13,.96):(ty==14?float3(1.12,.94,1.03):(ty==15?float3(.93,.91,.93):float3(1.))); H g=headSD(hp/hs,ty,c); if(i==0&&BUMP>.01){ float3 k=hp/hs-float3(-.20,.455,.10); k.xy=rot(k.xy,-.42); add(g,smin(length(k-float3(0,.045*BUMP,0))-.135*BUMP,g.d+.012,.09),16,hp); } g.d*=min(hs.x,min(hs.y,hs.z)); h=mn(h,g); } else h.d=min(h.d,hb);
   // lower body
-  if(ty==0||ty>11||(ty==10&&c[18]<-5.)){ float lp=smin(el(l-float3(0,.0,.10),float3(.66,.22,.50)),smin(el(l-float3(.40,-.03,.22),float3(.30,.17,.24)),el(l-float3(-.40,-.03,.22),float3(.30,.17,.24)),.08),.10); add(h,lp,7,l); add(h,cyl(l-float3(0,-.20,.06),ty>11?.70:.80,.10,.09),12,l); }
+  if(ty==0||ty>11||((ty==10||ty==1)&&c[18]<-5.)){ float lp=smin(el(l-float3(0,.0,.10),float3(.66,.22,.50)),smin(el(l-float3(.40,-.03,.22),float3(.30,.17,.24)),el(l-float3(-.40,-.03,.22),float3(.30,.17,.24)),.08),.10); add(h,lp,7,l); add(h,cyl(l-float3(0,-.20,.06),ty>11?.70:.80,.10,.09),12,l); }
   else if(ty==1){ float3 a=float3(abs(l.x),l.yz); float hk=smin(cap(a,float3(.10,-.02,0),float3(.25,-.44,.01),.26,.285),1e4,.01); hk=smax(hk,-(l.y+.54),.03); hk+=.012*cos(atan2(a.x-.2,l.z)*11.); add(h,hk*.9,7,l); add(h,el(a-float3(.24,-.575,.13),float3(.12,.055,.21)),1,l+float3(6,0,0)); add(h,rbox(a-float3(.24,-.625,.12),float3(.135,.028,.24),.025),11,l); add(h,cap(a,float3(.24,-.52,.22),float3(.14,-.58,.10),.022,.022),11,l);
     float3 g=l-float3(.36,.06,.12); float sh=cap(g,float3(0,.02,.12),float3(.10,-.30,-.95),.052,.040); add(h,sh,11,l); }
   else if(ty==3||ty==8){ for(int k=0;k<2;k++){ float sd=k==0?1.:-1.; float am=min(abs(c[18]),1.),ph=c[18]+(k==0?0.:3.14159); float sw=sin(ph)*am,up=max(cos(ph),0.)*am; float3 ft=float3(.17*sd,-.55+.24*up,.52*sw),kn=float3(.19*sd,-.24+.12*up,.24*sw+.13*am+.03); float3 hp0=float3(.15*sd,-.02,0); add(h,smin(cap(l,hp0,kn,.185,.135),cap(l,kn,ft,.135,.095),.05),7,l); float3 fo=l-ft-float3(0,-.045,.07); fo.yz=rot(fo.yz,-.7*sw); add(h,el(fo,float3(.095,.062,.18)),11,l); } }
@@ -297,7 +299,7 @@ static H sets(float3 p,UP u){
     if(p.z<-.7){ float3 w=p-float3(-.95,2.55,-1.52); add(h,rbox(w,float3(.72,.82,.03),.02),113,w); float3 aw=float3(abs(w.x),abs(w.y),w.z); add(h,min(rbox(aw-float3(.74,0,.03),float3(.065,.9,.07),.03),min(rbox(aw-float3(0,.84,.03),float3(.8,.065,.07),.03),min(rbox(w-float3(0,0,.03),float3(.03,.84,.05),.02),rbox(w-float3(0,0,.03),float3(.74,.03,.05),.02)))),125,w);
       float3 fr=p-float3(1.05,2.55,-1.50); add(h,rbox(fr,float3(.40,.50,.04),.03),125,fr); add(h,rbox(fr-float3(0,0,.03),float3(.33,.43,.03),.01),113,fr+9.); add(h,length(fr-float3(0,.02,.055)-float3(0,0,-.06))-.19,107,fr); }
     float3 pl=p-float3(2.35,0,-.75); if(length(pl-float3(0,.8,0))<1.5){ add(h,cap(pl,float3(0,.08,0),float3(0,.42,0),.20,.27),115,pl); for(int i=0;i<7;i++){ float an=i*2.4,ti=.35+.10*i; float3 e=pl-float3(0,.45,0); e.xz=rot(e.xz,an); e.xy=rot(e.xy,-ti*.9+.9); add(h,smin(cap(e,float3(0),float3(0,.42,0),.018,.015),el(e-float3(0,.66,0),float3(.15,.30,.035)),.03),114,e); } } else h.d=min(h.d,max(length(pl-float3(0,.8,0))-1.3,.12));
-    if(PHONE>1.5){ float3 q2=p-float3(.62,.565,.02); q2.xz=rot(q2.xz,.4); add(h,rbox(q2,float3(.13,.028,.25),.025),116,q2); if(PBLOOM>.01){ float g=PBLOOM*(1+.35*sin(PBLOOM*3.14159)); float3 f=q2-float3(0,.02,0); add(h,cap(f,float3(0),float3(.03,.34*g,0),.018,.015),106,f); f.y-=.34*g; f.yz=rot(f.yz,-.7); add(h,petals(f,1.55*g,6)*.75,105,f); add(h,el(f-float3(0,.04,0),float3(.07,.045,.07)*g),107,f); } }
+    if(PHONE>1.5){ float3 q2=p-float3(.62,.565,.02)-PHOFF; q2.xz=rot(q2.xz,.4); if(DING>.01){ add(h,rbox(q2-float3(0,.026,0),float3(.108,.008,.215),.006),117,q2); float3 q3=p-float3(.62,.565,.02)-PHOFF; for(int i=-1;i<=1;i++){ float an=i*.62; float2 dr=float2(sin(an),cos(an)); float3 k0=float3(dr*(.36+.12*DING),.10),k1=float3(dr*(.42+.34*DING),.10); add(h,cap(q3,k0,k1,.042*DING,.030*DING),13,q3); } } add(h,rbox(q2,float3(.13,.028,.25),.025),116,q2); if(PBLOOM>.01){ float g=PBLOOM*(1+.35*sin(PBLOOM*3.14159)); float3 f=q2-float3(0,.02,0); add(h,cap(f,float3(0),float3(.03,.34*g,0),.018,.015),106,f); f.y-=.34*g; f.yz=rot(f.yz,-.7); add(h,petals(f,1.55*g,6)*.75,105,f); add(h,el(f-float3(0,.04,0),float3(.07,.045,.07)*g),107,f); } }
   }
 
   for(int j=0;j<2;j++) if(j==0?(PHONE>.5&&PHONE<1.5):(PHONEB>.5)){ UP c=u+PU+36*j; float pk=SIZE(j); float3 t=(p-F3(0))/pk; t.xz=rot(t.xz,c[3]); t.yz=rot(t.yz,-c[4]); t-=(F3(23)+F3(29))*.5+float3(0,.10,.10); t.yz=rot(t.yz,.45); add(h,rbox(t,float3(.125,.235,.026),.024)*pk,116,t); add(h,rbox(t+float3(0,0,.016),float3(.108,.215,.016),.012)*pk,117,t); }
