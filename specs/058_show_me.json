@@ -1,0 +1,104 @@
+{
+ "id": "058_show_me",
+ "format": "story",
+ "film": "temper",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A student has a terrible temper. And wants it gone.",
+   "gap": 0.7
+  },
+  {
+   "say": "Master, how do I fix it?",
+   "cap": "\"Master, how do I fix it?\"",
+   "gap": 0.6
+  },
+  {
+   "say": "How strange, says the master. Show it to me.",
+   "cap": "\"How strange,\" says the master. \"Show it to me.\"",
+   "gap": 2.0
+  },
+  {
+   "say": "I can't. Not right now.",
+   "cap": "\"I can't. Not right now.\"",
+   "gap": 0.45
+  },
+  {
+   "say": "Then when?",
+   "cap": "\"Then when?\"",
+   "gap": 0.45
+  },
+  {
+   "say": "I don't know. It just shows up!",
+   "cap": "\"I don't know. It just shows up!\"",
+   "gap": 0.7
+  },
+  {
+   "say": "Then it is not who you are.",
+   "cap": "\"Then it is not who you are.",
+   "gap": 0.4
+  },
+  {
+   "say": "You were not born with it.",
+   "cap": "You were not born with it.\"",
+   "gap": 1.1
+  },
+  {
+   "say": "So the next time you get angry, don't say, I am an angry person.",
+   "cap": "So the next time you get angry, don't say, \"I am an angry person.\"",
+   "gap": 0.5
+  },
+  {
+   "say": "Say, anger is visiting.",
+   "cap": "Say, \"Anger is visiting.\"",
+   "gap": 0.7
+  },
+  {
+   "say": "And visitors leave.",
+   "gap": 1.7
+  },
+  {
+   "say": "What small thing makes yours show up every time?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 8,
+ "close": 11,
+ "scenes": [],
+ "cover": {
+  "title": "Show\nme",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'Temper', story 75 of the 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): a Zen student tells Bankei he has an ungovernable temper and asks how to be rid of it; Bankei calls it something very strange and asks to see it; the student cannot show it now and says it arises unexpectedly; Bankei concludes it must not be his own true nature, since he did not have it when he was born",
+   "url": "https://ashidakim.com/zenkoans/75temper.html",
+   "fetched": "2026-12-27"
+  }
+ ],
+ "math": [
+  {
+   "expr": "75",
+   "expect": "75",
+   "note": "'Temper' is story 75 of the 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-05T14:00:00+05:30",
+  "instagram_caption": "\"I have a terrible temper.\" \"Interesting. Show it to me.\" 😡👀\n\nThis is \"Temper\", an old story about the Zen master Bankei. The student looks everywhere, but his anger is nowhere to be found. If it was really who he is, it would always be there.\n\nThe visitor idea is our own way of saying it today. You still say sorry for what you did when it came. But you are not your worst five minutes.\n\nBe honest: what small thing makes your anger show up every time?\n\n#thecosmicpause #zenstories #claymation #anger #selfawareness",
+  "youtube_title": "\"I Have a Terrible Temper.\" \"Show It to Me.\" 😡",
+  "youtube_description": "A student asks a Zen master to fix his terrible temper. The master only asks to see it. A clay style animated retelling of \"Temper\", from the 101 Zen Stories, and a gentle thought for today: anger visits, but it is not who you are.\n\nSources:\n• \"Temper\", 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "zen story",
+   "bankei",
+   "temper",
+   "101 zen stories",
+   "anger",
+   "clay animation",
+   "funny zen story",
+   "the cosmic pause"
+  ]
+ }
+}
