@@ -47,6 +47,7 @@ using namespace metal;
 #define DING u[253]               // that phone rings: lit screen and small yellow rays
 #define GKEY(i) u[254+(i)]        // golden clay key: xyz, size
 #define GCARD(i) u[258+(i)]       // calling card: xyz, size, fancy (0 plain, 1 flashy gold)
+#define GCOIN(i) u[263+(i)]       // cluster of clay gold coins: xyz, size
 #define CLOTH u[39]               // folded robe: 1 in puppet a's hands, 2 in puppet b's; street: 3 = box on the lap
 #define MOONC (SCN==4?float3(.55,3.55,-4.7):float3(.0,5.0,-4.7))
 #define PU 40                     // puppets start here, 36 floats each
@@ -179,6 +180,7 @@ static void goldkey(float3 p,thread H& h,UP u){ float s=GKEY(3); if(s<.01) retur
 static void goldcard(float3 p,thread H& h,UP u){ float s=GCARD(3); if(s<.01) return; float f=GCARD(4); float3 q=(p-float3(GCARD(0),GCARD(1),GCARD(2)))/s; float b=length(q)-1.05; if(b>.15){ h.d=min(h.d,b*s); return; }
   if(f>.5){ float fr=smin(rbox(q,float3(.66,.27,.038),.025),el(q-float3(0,.28,0),float3(.24,.10,.042)),.04); add(h,fr*s,199,q); add(h,rbox(q-float3(0,0,.018),float3(.54,.17,.032),.015)*s,125,q); add(h,min(rbox(q-float3(0,.055,.046),float3(.38,.024,.014),.008),rbox(q-float3(0,-.055,.046),float3(.28,.022,.014),.008))*s,129,q); }
   else { add(h,rbox(q,float3(.36,.22,.032),.022)*s,125,q); add(h,rbox(q-float3(0,0,.030),float3(.20,.020,.012),.006)*s,129,q); } }
+static void goldcoins(float3 p,thread H& h,UP u){ float s=GCOIN(3); if(s<.01) return; float3 q=(p-float3(GCOIN(0),GCOIN(1),GCOIN(2)))/s; float b=length(q)-.65; if(b>.15){ h.d=min(h.d,b*s); return; } float d=min(cyl(q-float3(-.08,.0,.0),.14,.032,.012),min(cyl(q-float3(.10,.06,.04),.14,.032,.012),cyl(q-float3(.01,.12,-.03),.14,.032,.012))); add(h,d*s,199,q); }
 static void stone(float3 p,thread H& h,UP u){ float R=STONER; if(R<.02) return; float3 q=(p-STONE)/R; float b=length(q)-1.12; if(b>.15){ h.d=min(h.d,b*R); return; } q.xz=rot(q.xz,u[212]); float d=el(q,float3(1.,.80,.92)); const float4 F[7]={float4(.80,.45,.40,.80),float4(-.70,.62,.35,.76),float4(.10,.30,.95,.80),float4(-.85,-.25,.46,.84),float4(.55,-.40,.73,.82),float4(.05,.98,.10,.70),float4(.30,.60,-.74,.80)}; for(int i=0;i<7;i++) d=smax(d,dot(q,normalize(F[i].xyz))-F[i].w,.10); d+=.05*(n3(q*2.3+3.)-.5)+.022*(n3(q*7.)-.5); add(h,d*.8*R,194,q); }
 static float petals(float3 q,float s,float n){ float a=atan2(q.z,q.x),k=6.28318/n; a=fmod(a+20*k+k*.5,k)-k*.5; float r=length(q.xz); float3 e=float3(cos(a)*r-.105*s,q.y-.018*s-.45*(r*r)/max(s,.1),sin(a)*r); return el(e,float3(.085,.024,.052)*s); }
 
@@ -408,7 +410,7 @@ static Mat mat(H h,float3 p,UP u){
   return m; }
 
 // one copy of the scene code for every ray: the puppets are drawn in one loop, which keeps the compile short
-__attribute__((noinline)) static H map(float3 p,UP u){ H h=sets(p,u); int np=SCN==2?0:((SCN==6||SCN==7)?1:((SCN==8||(SCN==3&&FOUR>.5&&FOUR<1.5))?4:2)); if((SCN==0||SCN==4)&&FOUR>.5) np=4; for(int i=0;i<np;i++){ float k=SIZE(i); float3 o=float3(u[PU+36*i],u[PU+36*i+1],u[PU+36*i+2]); H g=puppet(o+(p-o)/k,i,u); g.d*=k; h=mn(h,g); } if(SCN==3||SCN==8) baby(p,h,u); stone(p,h,u); zzz(p,h,u); hearts(p,h,u); temper(p,h,u); goldkey(p,h,u); goldcard(p,h,u); return h; }
+__attribute__((noinline)) static H map(float3 p,UP u){ H h=sets(p,u); int np=SCN==2?0:((SCN==6||SCN==7)?1:((SCN==8||(SCN==3&&FOUR>.5&&FOUR<1.5))?4:2)); if((SCN==0||SCN==4)&&FOUR>.5) np=4; for(int i=0;i<np;i++){ float k=SIZE(i); float3 o=float3(u[PU+36*i],u[PU+36*i+1],u[PU+36*i+2]); H g=puppet(o+(p-o)/k,i,u); g.d*=k; h=mn(h,g); } if(SCN==3||SCN==8) baby(p,h,u); stone(p,h,u); zzz(p,h,u); hearts(p,h,u); temper(p,h,u); goldkey(p,h,u); goldcard(p,h,u); goldcoins(p,h,u); return h; }
 static float3 nrm(float3 p,float e,UP u){ float2 k=float2(1,-1); return normalize(k.xyy*map(p+k.xyy*e,u).d+k.yyx*map(p+k.yyx*e,u).d+k.yxy*map(p+k.yxy*e,u).d+k.xxx*map(p+k.xxx*e,u).d); }
 static float shadow(float3 o,float3 d,float mx,float k,UP u){ float r=1,t=.018+.05*h31(o*913.7+d); for(int i=0;i<34;i++){ float h=map(o+d*t,u).d; r=min(r,k*h/t); if(r<.01||t>mx) break; t+=clamp(h,.03,.35); } r=clamp(r,0.,1.); return r*r*(3-2*r); }
 static float ao(float3 p,float3 n,UP u){ float s=0,w=1; for(int i=1;i<=4;i++){ float h=.045*i*i*.55+.015; s+=(h-map(p+n*h,u).d)*w; w*=.62; } return clamp(1-1.9*s,0.,1.); }
