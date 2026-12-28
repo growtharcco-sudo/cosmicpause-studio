@@ -1,0 +1,93 @@
+{
+ "id": "063_put_it_down",
+ "format": "story",
+ "film": "sack",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A laughing monk walked down the street with a giant heavy sack.",
+   "gap": 0.5
+  },
+  {
+   "say": "What is the meaning of Zen? a serious scholar asked.",
+   "cap": "\"What is the meaning of Zen?\" a serious scholar asked.",
+   "gap": 0.75
+  },
+  {
+   "say": "The old monk said nothing at all.",
+   "gap": 0.5
+  },
+  {
+   "say": "He just dropped that giant sack straight onto the ground.",
+   "gap": 0.95
+  },
+  {
+   "say": "Wait, said the scholar. Then what is living Zen?",
+   "cap": "\"Wait,\" said the scholar. \"Then what is living Zen?\"",
+   "gap": 0.85
+  },
+  {
+   "say": "The monk grinned, swung the sack right back on his shoulder...",
+   "gap": 0.45
+  },
+  {
+   "say": "and walked happily down the road.",
+   "gap": 1.65
+  },
+  {
+   "say": "We drag giant invisible sacks around all week too.",
+   "gap": 0.6
+  },
+  {
+   "say": "Deadlines, worries, yesterday's mistakes, all stuffed inside.",
+   "gap": 1.05
+  },
+  {
+   "say": "Set it down for one breath. It feels lighter when you pick it up.",
+   "gap": 1.05
+  },
+  {
+   "say": "What heavy bag could you set down today?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 10,
+ "scenes": [],
+ "cover": {
+  "title": "Put it\ndown",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'Happy Chinaman', story 12 of 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): Hotei walked the streets carrying a big linen sack; when another Zen master asked 'What is the significance of Zen?', Hotei plopped his sack onto the ground; when asked 'What is the actualization of Zen?', Hotei swung the sack back over his shoulder and continued on his way",
+   "url": "https://ashidakim.com/zenkoans/12happychinaman.html",
+   "fetched": "2026-12-28"
+  }
+ ],
+ "math": [
+  {
+   "expr": "12",
+   "expect": "12",
+   "note": "'Happy Chinaman' (Hotei) is story 12 of 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-09T14:00:00+05:30",
+  "instagram_caption": "\"What is the meaning of Zen?\" *THUMP.* He just dropped his giant heavy sack onto the ground. 🎒✨\n\nThis is \"Happy Chinaman\" (story 12 from the 101 Zen Stories), about the wandering monk Hotei. First put the weight down. Then pick life back up lightly.\n\nThe living room sack is our own addition today, because rest is not quitting, it is knowing how to set the load down for a breath.\n\nWhat heavy bag could you set down today?\n\n#thecosmicpause #zenstories #claymation #lettinggo #mindfulness",
+  "youtube_title": "The Monk Said Nothing. He Just Dropped His Heavy Bag 🎒",
+  "youtube_description": "A serious scholar asked the wandering monk Hotei to explain the whole meaning of Zen. Without saying a word, Hotei dropped his giant sack on the ground, then swung it back up with a grin. A clay style animated retelling of \"Happy Chinaman\" from 101 Zen Stories.\n\nSources:\n• \"Happy Chinaman\" (story 12), 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "hotei",
+   "laughing buddha",
+   "zen story",
+   "101 zen stories",
+   "letting go",
+   "clay animation",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
