@@ -1,0 +1,96 @@
+{
+ "id": "062_tight_fist",
+ "format": "story",
+ "film": "fist",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A man's wife refused to share even a single coin.",
+   "gap": 0.5
+  },
+  {
+   "say": "Master Mokusen visited her and shoved his tight fist right forward.",
+   "gap": 0.8
+  },
+  {
+   "say": "Suppose my fist stayed like this forever. What is it?",
+   "cap": "\"Suppose my fist stayed like this forever. What is it?\"",
+   "gap": 0.75
+  },
+  {
+   "say": "Deformed! she answered.",
+   "cap": "\"Deformed!\" she answered.",
+   "gap": 0.7
+  },
+  {
+   "say": "Then he popped his palm wide open. And like this?",
+   "cap": "Then he popped his palm wide open. \"And like this?\"",
+   "gap": 0.75
+  },
+  {
+   "say": "Another kind of deformity, she laughed.",
+   "cap": "\"Another kind of deformity,\" she laughed.",
+   "gap": 0.85
+  },
+  {
+   "say": "Good, smiled Mokusen. You already know. And she started sharing.",
+   "cap": "\"Good,\" smiled Mokusen. \"You already know.\" And she started sharing.",
+   "gap": 1.65
+  },
+  {
+   "say": "We squeeze life that tightly in our fists too.",
+   "gap": 0.6
+  },
+  {
+   "say": "Clinging to plans, worried money, or being right.",
+   "gap": 1.05
+  },
+  {
+   "say": "Unclench your hands. Nothing good grows in a tight fist.",
+   "gap": 1.05
+  },
+  {
+   "say": "What are you holding too tight today?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 10,
+ "scenes": [],
+ "cover": {
+  "title": "Tight\nfist",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'Mokusen's Hand', story 33 of 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): a husband complains his wife is stingy; Zen master Mokusen shows her his clenched fist and asks what it would be if always like that ('Deformed'), then opens his palm flat ('Another kind of deformity'); seeing she understands, he leaves, and she starts sharing with her husband",
+   "url": "https://ashidakim.com/zenkoans/33mokusenshand.html",
+   "fetched": "2026-12-28"
+  }
+ ],
+ "math": [
+  {
+   "expr": "33",
+   "expect": "33",
+   "note": "'Mokusen's Hand' is story 33 of 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-08T14:00:00+05:30",
+  "instagram_caption": "Master Mokusen shoved a tight trembling fist right in front of a stingy wife's face: \"What would you call this forever?\" \"Deformed.\" ✊✋\n\nThis is \"Mokusen's Hand\" (story 33 from 101 Zen Stories). Then he flattened his palm wide open and got the same answer. A living hand is meant to open as well as hold.\n\nThe living room moment is our own addition today, because we do the exact same thing with control, plans, and worry.\n\nWhat are you holding a little too tight today?\n\n#thecosmicpause #zenstories #claymation #lettinggo #mindfulness",
+  "youtube_title": "Why the Zen Master Shoved a Fist in Her Face ✊✋",
+  "youtube_description": "A husband asked Zen master Mokusen for help with a partner who refused to share anything. Mokusen said almost nothing: he just held out a clenched fist, then an open palm. A clay style animated retelling of \"Mokusen's Hand\" from 101 Zen Stories.\n\nSources:\n• \"Mokusen's Hand\" (story 33), 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "mokusens hand",
+   "zen story",
+   "101 zen stories",
+   "letting go",
+   "generosity",
+   "clay animation",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
