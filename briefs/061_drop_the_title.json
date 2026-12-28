@@ -1,0 +1,96 @@
+{
+ "id": "061_drop_the_title",
+ "format": "story",
+ "film": "card",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A proud governor marches into a quiet Zen temple.",
+   "gap": 0.5
+  },
+  {
+   "say": "He hands over his giant gold card: Governor of Kyoto.",
+   "cap": "He hands over his gold card: \"Governor of Kyoto.\"",
+   "gap": 0.8
+  },
+  {
+   "say": "The master takes one look. Tell him to get out.",
+   "cap": "The master takes one look. \"Tell him to get out.\"",
+   "gap": 1.0
+  },
+  {
+   "say": "Wait. Just a second, says the governor.",
+   "cap": "\"Wait. Just a second,\" says the governor.",
+   "gap": 0.65
+  },
+  {
+   "say": "He scratches out the fancy title, leaving only his name.",
+   "gap": 0.9
+  },
+  {
+   "say": "Ask your teacher again.",
+   "cap": "\"Ask your teacher again.\"",
+   "gap": 0.7
+  },
+  {
+   "say": "Oh, Kitagaki! Come right in!",
+   "cap": "\"Oh, Kitagaki! Come right in!\"",
+   "gap": 1.65
+  },
+  {
+   "say": "We walk into rooms holding our titles like shields too.",
+   "gap": 0.6
+  },
+  {
+   "say": "Waiting to be impressive instead of just arriving.",
+   "gap": 1.05
+  },
+  {
+   "say": "Set the badge down. Let people meet the real you.",
+   "gap": 1.0
+  },
+  {
+   "say": "Who are you without your titles?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 10,
+ "scenes": [],
+ "cover": {
+  "title": "No\ntitles",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'Calling Card', story 30 of 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): Kitagaki, Governor of Kyoto, calls upon Zen master Keichu with a card reading 'Kitagaki, Governor of Kyoto'; Keichu says 'Tell him to get out of here'; Kitagaki scratches out 'Governor of Kyoto' and sends it back; Keichu exclaims 'Oh, is that Kitagaki? I want to see that fellow'",
+   "url": "https://ashidakim.com/zenkoans/30callingcard.html",
+   "fetched": "2026-12-28"
+  }
+ ],
+ "math": [
+  {
+   "expr": "30",
+   "expect": "30",
+   "note": "'Calling Card' is story 30 of 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-07T14:00:00+05:30",
+  "instagram_caption": "Governor Kitagaki walks into a Zen temple holding out his fancy title. Master Keichu sends him straight back out. Then he crosses out the title, leaves only his name, and Keichu runs to welcome him in. 🪪✨\n\nThis is \"Calling Card\" (story 30 from the 101 Zen Stories).\n\nThe living room moment is our own addition today, because we still walk into rooms wearing our job titles, resumes, and follower counts like armor.\n\nWho are you without your titles?\n\n#thecosmicpause #zenstories #claymation #ego #selfawareness",
+  "youtube_title": "Why the Zen Master Threw Out the Governor's Card 🪪",
+  "youtube_description": "The Governor of Kyoto sent in his calling card to meet Zen master Keichu and got turned away at the door. When he scratched out his fancy title and sent in only his first name, Keichu welcomed him warmly. A clay style animated retelling of \"Calling Card\" from 101 Zen Stories.\n\nSources:\n• \"Calling Card\" (story 30), 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "calling card",
+   "zen story",
+   "101 zen stories",
+   "ego",
+   "titles",
+   "clay animation",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
