@@ -1,0 +1,95 @@
+{
+ "id": "060_better_light",
+ "format": "story",
+ "film": "light",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A man is crawling under a street lamp at night.",
+   "gap": 0.55
+  },
+  {
+   "say": "What did you lose? asks a passing friend.",
+   "cap": "\"What did you lose?\" asks a passing friend.",
+   "gap": 0.65
+  },
+  {
+   "say": "My house key, says Nasrudin. Come help me look!",
+   "cap": "\"My house key,\" says Nasrudin. \"Come help me look!\"",
+   "gap": 1.0
+  },
+  {
+   "say": "Wait. Did you drop it out here?",
+   "cap": "\"Wait. Did you drop it out here?\"",
+   "gap": 0.65
+  },
+  {
+   "say": "Oh no, I dropped it inside my dark house.",
+   "cap": "\"Oh no, I dropped it inside my dark house.\"",
+   "gap": 1.05
+  },
+  {
+   "say": "Then why are we looking under this street lamp?",
+   "cap": "\"Then why are we looking under this street lamp?\"",
+   "gap": 0.75
+  },
+  {
+   "say": "Simple. There is much more light out here.",
+   "cap": "\"Simple. There is much more light out here.\"",
+   "gap": 1.7
+  },
+  {
+   "say": "We do this every single night too.",
+   "gap": 0.55
+  },
+  {
+   "say": "Searching a bright phone screen for peace we dropped inside.",
+   "gap": 1.2
+  },
+  {
+   "say": "Look away from the glare. Check the quiet room within.",
+   "gap": 1.1
+  },
+  {
+   "say": "Where are you looking just because the light is brighter?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 10,
+ "scenes": [],
+ "cover": {
+  "title": "Better\nlight",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "Traditional Mulla Nasrudin Sufi teaching story 'There Is More Light Here' (collected by Idries Shah in The Exploits of the Incomparable Mulla Nasrudin): a neighbor finds Nasrudin searching under a streetlamp for his lost key, helps look, learns Nasrudin dropped it inside his own house, and asks why look outside; Nasrudin answers: 'Because there is more light here'",
+   "url": "https://en.wikibooks.org/wiki/Sufism/Nasrudin",
+   "fetched": "2026-12-28"
+  },
+  {
+   "claim": "Idries Shah Foundation, The Exploits of the Incomparable Mulla Nasrudin; also referenced on Wikipedia ('Streetlight effect', citing Idries Shah, The Sufis, 1964)",
+   "url": "https://en.wikipedia.org/wiki/Streetlight_effect",
+   "fetched": "2026-12-28"
+  }
+ ],
+ "math": [],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-07T14:00:00+05:30",
+  "instagram_caption": "\"Wait. Did you drop it out here?\" \"No, inside my dark house. There is just more light out here!\" 🔑💡\n\nThis classic Sufi teaching joke comes from the Mulla Nasrudin stories (\"There Is More Light Here\", collected by Idries Shah).\n\nThe phone is our own addition, because every night we scroll bright screens looking for ease that we actually dropped inside a quiet room. Nothing wrong with looking outside, as long as we remember where we left the key.\n\nWhere are you looking just because the light is brighter?\n\n#thecosmicpause #nasrudin #claymation #mindfulness #selfawareness",
+  "youtube_title": "Why He Looked Under the Streetlamp Instead of Home 🔑",
+  "youtube_description": "A passing friend helps Mulla Nasrudin search under a bright streetlamp for his lost key, only to learn he dropped it inside his dark house. A clay style animated retelling of the classic Sufi tale \"There Is More Light Here\", plus a gentle reminder for today about looking outside when the answer sits closer to home.\n\nSources:\n• Wikibooks, \"Sufism/Nasrudin\" (\"Nasreddin's keys\")\n• Wikipedia, \"Streetlight effect\" (citing Idries Shah, The Sufis)\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#sufi #claymation #Shorts",
+  "youtube_tags": [
+   "mulla nasrudin",
+   "streetlight effect",
+   "sufi story",
+   "funny wisdom story",
+   "clay animation",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
