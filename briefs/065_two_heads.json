@@ -1,0 +1,100 @@
+{
+ "id": "065_two_heads",
+ "format": "story",
+ "film": "coin",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "A brave warrior led an army one-tenth the enemy's size.",
+   "gap": 0.45
+  },
+  {
+   "say": "His soldiers were trembling. Wait! he shouted. Watch this coin.",
+   "cap": "His soldiers were trembling. \"Wait!\" he shouted. \"Watch this coin.\"",
+   "gap": 0.55
+  },
+  {
+   "say": "Heads we win! Tails we lose!",
+   "cap": "\"Heads we win! Tails we lose!\"",
+   "gap": 0.55
+  },
+  {
+   "say": "The golden coin spun in the air... and landed heads!",
+   "gap": 0.7
+  },
+  {
+   "say": "Suddenly fearless, his tiny squad charged forward and won.",
+   "gap": 0.65
+  },
+  {
+   "say": "Nobody can change destiny! his attendant gasped afterward.",
+   "cap": "\"Nobody can change destiny!\" his attendant gasped afterward.",
+   "gap": 0.75
+  },
+  {
+   "say": "Indeed not, smiled the warrior, slowly flipping that coin over.",
+   "cap": "\"Indeed not,\" smiled the warrior, slowly flipping that coin over.",
+   "gap": 0.5
+  },
+  {
+   "say": "Both sides were heads.",
+   "gap": 1.85
+  },
+  {
+   "say": "Before a scary start, we wait for a lucky sign.",
+   "gap": 0.55
+  },
+  {
+   "say": "Sometimes confidence means deciding beforehand to show up either way.",
+   "gap": 0.9
+  },
+  {
+   "say": "What scary step are you delaying right now?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 8,
+ "close": 10,
+ "scenes": [],
+ "cover": {
+  "title": "Both\nheads",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'In the Hands of Destiny', story 62 of 101 Zen Stories (transcribed by Nyogen Senzaki and Paul Reps): the Japanese warrior Nobunaga led one-tenth the enemy's men; he tossed a coin at a shrine saying heads meant victory and tails meant defeat; heads came, his eager soldiers won easily, and afterward he showed his attendant a doubled coin with heads facing either way",
+   "url": "https://ashidakim.com/zenkoans/62inthehandsofdestiny.html",
+   "fetched": "2026-12-29"
+  }
+ ],
+ "math": [
+  {
+   "expr": "1/10",
+   "expect": "0.1",
+   "note": "Nobunaga's army had one-tenth the number of men"
+  },
+  {
+   "expr": "62",
+   "expect": "62",
+   "note": "'In the Hands of Destiny' is story 62 of 101 Zen Stories"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-11T14:00:00+05:30",
+  "instagram_caption": "\"Heads we win. Tails we lose.\" *SPIN!* Then he flipped the coin over... BOTH sides were heads. 🪙✨\n\nThis classic Zen tale (\"In the Hands of Destiny\", story 62 from the 101 Zen Stories) follows the Japanese warrior Nobunaga, whose troops found instant courage from a coin toss.\n\nThe living room moment is our own addition today, because confidence rarely comes from luck, it comes from backing yourself before you start.\n\nWhat scary step are you delaying right now?\n\n#thecosmicpause #zenstories #claymation #courage #mindset",
+  "youtube_title": "The Warrior's Lucky Coin Had A Secret On The Back 🪙",
+  "youtube_description": "Facing an army ten times his size, the Japanese warrior Nobunaga tossed a coin: heads meant victory, tails meant defeat. It landed heads, his soldiers charged and won, and only afterward did he flip the coin over! A clay style animated retelling of \"In the Hands of Destiny\" from 101 Zen Stories.\n\nSources:\n• \"In the Hands of Destiny\" (story 62), 101 Zen Stories, transcribed by Nyogen Senzaki and Paul Reps\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#zen #claymation #Shorts",
+  "youtube_tags": [
+   "nobunaga",
+   "in the hands of destiny",
+   "zen story",
+   "101 zen stories",
+   "courage",
+   "clay animation",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
