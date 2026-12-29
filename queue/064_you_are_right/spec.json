@@ -1,0 +1,100 @@
+{
+ "id": "064_you_are_right",
+ "format": "story",
+ "film": "judge",
+ "captions": "pop",
+ "speed": 0.98,
+ "lines": [
+  {
+   "say": "Two angry neighbors take their fight straight to Judge Nasrudin.",
+   "gap": 0.45
+  },
+  {
+   "say": "The first yells his side. Nasrudin nods: You are right.",
+   "cap": "The first yells his side. Nasrudin nods: \"You are right.\"",
+   "gap": 0.85
+  },
+  {
+   "say": "The second yells louder. Nasrudin smiles: You are right.",
+   "cap": "The second yells louder. Nasrudin smiles: \"You are right.\"",
+   "gap": 0.9
+  },
+  {
+   "say": "Wait! A listener in the crowd jumps right up.",
+   "gap": 0.45
+  },
+  {
+   "say": "Both of them cannot be right! he shouts.",
+   "cap": "\"Both of them cannot be right!\" he shouts.",
+   "gap": 0.75
+  },
+  {
+   "say": "Nasrudin points straight at him...",
+   "gap": 0.45
+  },
+  {
+   "say": "You are right, too!",
+   "cap": "\"You are right, too!\"",
+   "gap": 1.8
+  },
+  {
+   "say": "We do the exact same thing when we scroll.",
+   "gap": 0.55
+  },
+  {
+   "say": "One post feels true. Wait... the exact opposite feels true.",
+   "gap": 0.95
+  },
+  {
+   "say": "Two sides can both hold one piece of the truth.",
+   "gap": 0.95
+  },
+  {
+   "say": "Which argument was simply not worth winning?",
+   "gap": 3.0
+  }
+ ],
+ "turn": 7,
+ "close": 10,
+ "scenes": [],
+ "cover": {
+  "title": "Right\ntoo",
+  "baked": true
+ },
+ "sources": [
+  {
+   "claim": "'Of any two options choose the third' (Sufism/Nasrudin, story 10 on Wikibooks): serving as temporary village judge, Nasrudin hears one side and says 'You are right'; he hears the second side and says 'You are right'; when a spectator objects 'But both cannot be right', Nasrudin replies 'You are right, too'",
+   "url": "https://en.wikibooks.org/wiki/Sufism/Nasrudin",
+   "fetched": "2026-12-29"
+  }
+ ],
+ "math": [
+  {
+   "expr": "2",
+   "expect": "2",
+   "note": "Two sides in the courtroom dispute"
+  },
+  {
+   "expr": "10",
+   "expect": "10",
+   "note": "Section 10 ('Of any two options choose the third') on Wikibooks Sufism/Nasrudin"
+  }
+ ],
+ "post": {
+  "slot": "midday",
+  "post_at": "2027-01-10T14:00:00+05:30",
+  "instagram_caption": "\"You are right.\" \"You are right.\" \"Both cannot be right!\" \"You are right, too!\" ⚖️✨\n\nThis classic Mullah Nasrudin judge tale (\"Of any two options choose the third\") shows how quick we are to nod along when two opposite sides sound convincing.\n\nThe phone-scrolling moment on the sofa is our own addition today, because peace often begins the second we stop needing one winner in every argument.\n\nWhich argument was simply not worth winning?\n\n#thecosmicpause #nasrudin #wisdomstory #claymation #perspective",
+  "youtube_title": "Judge Nasrudin Told Both Sides They Were Right ⚖️",
+  "youtube_description": "When Mullah Nasrudin fills in as village judge, he listens to the first neighbor and says, \"You are right.\" He listens to the second and says, \"You are right.\" Then someone in the crowd protests that both cannot be right! A clay style animated retelling of a classic Mullah Nasrudin tale.\n\nSources:\n• \"Of any two options choose the third\" (section 10), Sufism/Nasrudin, Wikibooks\n\nThe Cosmic Pause: things your soul already knows. A new reminder every day.\nInstagram: @thecosmicpause_daily\n\n#sufism #claymation #Shorts",
+  "youtube_tags": [
+   "mullah nasrudin",
+   "sufi story",
+   "wisdom story",
+   "both sides",
+   "perspective",
+   "clay animation",
+   "mindfulness",
+   "the cosmic pause"
+  ]
+ }
+}
