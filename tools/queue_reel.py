@@ -45,6 +45,7 @@ def slots():
             s = dt.datetime.combine(day + dt.timedelta(days=k), dt.time(h), IST)
             if s <= now or s > now + dt.timedelta(days=7): continue
             print(f"{s:%a %d %b %H:%M} IST  {name:8s} {t.get(s, '-- EMPTY --')}")
+    print("\nvideo missing online (would fail to post; queue it again):", run(sys.executable, "poster/media_branch.py", "missing", check=False).replace("\n", ", "))
 
 
 def git_commit_push(vid, msg, files):

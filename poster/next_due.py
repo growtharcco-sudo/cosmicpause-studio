@@ -8,5 +8,8 @@ for v in os.listdir(q) if os.path.isdir(q) else []:
     post = json.load(open(p))
     s = (dt.datetime.fromisoformat(post["post_at"]) - now).total_seconds()
     if post.get("breaking"): s = max(s, 1800 - (now - dt.datetime.fromisoformat(post["post_at"])).total_seconds())
+    try: err = json.load(open(os.path.join(q, v, "result.json"))).get("last_error")      # it failed before: try again an hour later, not every minute
+    except (OSError, ValueError): err = None
+    if err: s = max(s, 3600 - (now - dt.datetime.fromisoformat(err.split()[0])).total_seconds())
     best = s if best is None else min(best, s)
 print(-1 if best is None else max(0, int(best)))
