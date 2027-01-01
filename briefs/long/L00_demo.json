@@ -1,0 +1,104 @@
+{
+ "id": "L00_demo",
+ "voice": "af_heart",
+ "speed": 0.96,
+ "chapters": [
+  {
+   "id": "01_demo",
+   "title": "A very full head",
+   "film": "wide_demo",
+   "turn": 2,
+   "close": 3,
+   "lines": [
+    {
+     "say": "A proud man came to an old teacher with a very full head.",
+     "gap": 0.5
+    },
+    {
+     "say": "The teacher smiled, and said almost nothing.",
+     "gap": 0.6
+    },
+    {
+     "say": "We do this too. We scroll, and we nod, and nothing goes in.",
+     "gap": 0.6
+    },
+    {
+     "say": "So today, leave a little room.",
+     "gap": 1.0
+    }
+   ]
+  },
+  {
+   "id": "02_demo",
+   "title": "Too full",
+   "film": "wide_demo",
+   "turn": 2,
+   "close": 3,
+   "lines": [
+    {
+     "say": "A proud man came to an old teacher with a very full head.",
+     "gap": 0.5
+    },
+    {
+     "say": "The teacher smiled, and said almost nothing.",
+     "gap": 0.6
+    },
+    {
+     "say": "We do this too. We scroll, and we nod, and nothing goes in.",
+     "gap": 0.6
+    },
+    {
+     "say": "So today, leave a little room.",
+     "gap": 1.0
+    }
+   ]
+  },
+  {
+   "id": "03_demo",
+   "title": "A little room",
+   "film": "wide_demo",
+   "turn": 2,
+   "close": 3,
+   "lines": [
+    {
+     "say": "A proud man came to an old teacher with a very full head.",
+     "gap": 0.5
+    },
+    {
+     "say": "The teacher smiled, and said almost nothing.",
+     "gap": 0.6
+    },
+    {
+     "say": "We do this too. We scroll, and we nod, and nothing goes in.",
+     "gap": 0.6
+    },
+    {
+     "say": "So today, leave a little room.",
+     "gap": 1.0
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "claim": "'A Cup of Tea', story 1 of 101 Zen Stories",
+   "url": "https://ashidakim.com/zenkoans/1acupoftea.html",
+   "fetched": "2027-01-01"
+  }
+ ],
+ "math": [],
+ "thumbnail": {
+  "rows": [
+   "TOO",
+   "FULL"
+  ],
+  "x": 480
+ },
+ "post": {
+  "youtube_title": "Why Your Mind Feels So Full",
+  "youtube_description": "A short line about the video.\n\nChapters:\n{chapters}\n\nSources:\n- \"A Cup of Tea\", 101 Zen Stories, Nyogen Senzaki and Paul Reps\n\n#thecosmicpause #zenstories #clayanimation",
+  "youtube_tags": [
+   "zen stories"
+  ]
+ }
+}

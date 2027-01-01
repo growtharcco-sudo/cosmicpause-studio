@@ -7,8 +7,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE]
 from timing import LINES, WORDS, DUR, T_END, END_TEXT
 from fonts import font
 from gpu3d import Renderer
-W, H, FPS = 1080, 1920, 30
-TOPIC = json.load(open("topic.json")); film = importlib.import_module("films." + TOPIC["film"])
+WIDE = os.environ.get("WIDE") == "1"                                                     # 16:9 long videos (tools/wide.py); Reels stay 1080x1920
+W, H, FPS = (1920, 1080, 30) if WIDE else (1080, 1920, 30)
+CAP_W, CAP_N, CAP_Y = (1500, 26, 750) if WIDE else (900, 17, 1255)                       # caption width, letters at a time, top of the caption strip
+TOPIC = json.load(open("topic.json")); film = importlib.import_module("films." + TOPIC["film"]); END_TEXT = getattr(film, "END_TEXT", END_TEXT)
 F_CAP, F_END = font("semibold", 74), font("medium", 40)
 def sm(a, b, x): x = np.clip((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 
@@ -41,7 +43,7 @@ def _chunks():
     for i, tk in enumerate(toks):
         cur = []
         for tok, tt in tk:
-            if cur and (len(" ".join(c for c, _ in cur) + " " + tok) > 17 or cur[-1][0].rstrip('"')[-1] in ".?!,:"): out.append([cur, i]); cur = []
+            if cur and (len(" ".join(c for c, _ in cur) + " " + tok) > CAP_N or cur[-1][0].rstrip('"')[-1] in ".?!,:"): out.append([cur, i]); cur = []
             cur.append((tok, tt))
         out.append([cur, i])
     r = []
@@ -54,15 +56,15 @@ def pop_captions(img, t):
     if "_CH" not in globals(): _CH, _PF = _chunks(), _fat(88)
     txt = next((c for c in _CH if c[1] <= t < c[2]), None); f, al = _PF, 1.
     if txt is None:
-        if t < T_END + .9: return img
+        if t < T_END + .9 or (WIDE and film.SEAL_T > 900): return img                        # only the last chapter says goodbye
         txt, f, al = (END_TEXT, t, 0), _fat(44), float(sm(T_END + .9, T_END + 1.4, t))
     ws = txt[0].split(); d0 = ImageDraw.Draw(Image.new("L", (4, 4))); rows = [txt[0]]
-    if d0.textlength(txt[0], font=f) > 900: k = min(range(1, len(ws)), key=lambda q: abs(len(" ".join(ws[:q])) - len(" ".join(ws[q:])))); rows = [" ".join(ws[:k]), " ".join(ws[k:])]
+    if d0.textlength(txt[0], font=f) > CAP_W: k = min(range(1, len(ws)), key=lambda q: abs(len(" ".join(ws[:q])) - len(" ".join(ws[q:])))); rows = [" ".join(ws[:k]), " ".join(ws[k:])]
     m = Image.new("L", (W, 330), 0); d = ImageDraw.Draw(m); lh = 90 if f is _PF else 50
     for i, r_ in enumerate(rows): d.text((W / 2, 165 + (i - (len(rows) - 1) / 2) * lh), r_, font=f, fill=255, anchor="mm")
     a = np.asarray(m, np.float32) / 255 * al; k = 1 + .10 * max(0, 1 - (t - txt[1]) / .09) if f is _PF else 1
     if k > 1.001: a = cv2.warpAffine(a, np.float32([[k, 0, W / 2 * (1 - k)], [0, k, 165 * (1 - k)]]), (W, 330))
-    y0 = 1255; sh = np.clip(.85 * cv2.GaussianBlur(np.roll(a, 7, 0), (0, 0), 4) + .55 * cv2.GaussianBlur(np.roll(a, 9, 0), (0, 0), 16), 0, .85)[..., None]
+    y0 = CAP_Y; sh = np.clip(.85 * cv2.GaussianBlur(np.roll(a, 7, 0), (0, 0), 4) + .55 * cv2.GaussianBlur(np.roll(a, 9, 0), (0, 0), 16), 0, .85)[..., None]
     g = cv2.GaussianBlur(a, (0, 0), 3.2); hi = np.clip((g - np.roll(g, 5, 0)) * 1.1, -.35, .3)[..., None]; col = np.array([255, 214, 22], np.float32) * (1 + hi)
     if f is not _PF: col = np.array([255, 246, 224], np.float32)
     img = img.copy(); reg = img[y0:y0 + 330].astype(np.float32) * (1 - sh); img[y0:y0 + 330] = np.clip(reg * (1 - a[..., None]) + col * a[..., None], 0, 255).astype(np.uint8); return img
@@ -154,7 +156,7 @@ if __name__ == "__main__":
         for s in sys.argv[2:]: Image.fromarray(one(float(s))).save(f"tmp/still_{s}.png")
         sys.exit()
     cv_ = big(R.frame(film.cover() if hasattr(film, "cover") else film.frame(film.COVER_T), 12))
-    if getattr(film, "TITLE", None): cv_ = title(cv_, film.TITLE["t0"])
+    if getattr(film, "TITLE", None) and not WIDE: cv_ = title(cv_, film.TITLE["t0"])
     Image.fromarray(cv_).save("tmp/cover_raw.png")     # clean picture for the cover, no captions
     aud = "audio.wav"
     if hasattr(film, "ambience"):                          # quiet natural sound under the score
